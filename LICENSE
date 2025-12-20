@@ -1,0 +1,18 @@
+PROPRIETARY DATA AND ANALYTICS LICENSE
+Copyright © 2025 Mesude Türkmen and Zeren Kavaz. All Rights Reserved.
+
+1. OWNERSHIP AND COPYRIGHT This software, including its source code, database architecture, and user interface, is the exclusive property of the developers. All rights, title, and interest in and to the software are reserved. Unauthorized copying, modification, or distribution of this platform is strictly prohibited except as expressly authorized by this license.
+
+2. GRANT OF LICENSE The Licensor hereby grants a non-exclusive, non-transferable license to use the software solely for educational assessment and academic demonstration within the scope of a Database Management Systems course. Any commercial use of this betting and management platform is strictly prohibited.
+
+3. WAGERING AND ANALYTICS DISCLAIMER
+
+Simulation Purpose: Although the platform features a wagering system, it is intended for technical demonstration only. The developers do not hold a gambling license, and the software is not for real-money transactions.
+
+Liability: The developers shall not be held liable for any decisions made based on the provided e-sports analytics or the outcomes of the wagering interface.
+
+4. TECHNICAL COMPLIANCE To ensure relational database integrity, any modifications to the system must strictly adhere to the established naming conventions. All table names, column names, and aliases must be maintained in lowercase characters as per the project's technical requirements.
+
+5. LIMITATION OF LIABILITY THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
+
+ALL RIGHTS NOT EXPRESSLY GRANTED HEREIN ARE RESERVED BY THE DEVELOPERS.
