@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ASUS\\Documents\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
+      "projectUniqueName": "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
       "projectName": "reka.bet_web",
-      "projectPath": "C:\\Users\\ASUS\\Documents\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
+      "projectPath": "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
       "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ASUS\\Documents\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\obj\\",
+      "outputPath": "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "reka.bet_web/1.0.0": {
+        "runtime": {
+          "reka.bet_web.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "reka.bet_web/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
