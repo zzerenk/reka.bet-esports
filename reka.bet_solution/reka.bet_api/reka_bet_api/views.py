@@ -1,15 +1,21 @@
 ﻿from flask import jsonify, request
-from . import app  # <-- Doğru import yapısı bu
+from . import app  
 import psycopg2
+import os
+from dotenv import load_dotenv 
 
-# --- VERİTABANI AYARLARI ---
-# Şifreyi senin belirlediğin 'yeni_sifren_123' olarak girdim.
+basedir = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(basedir, '.env'))
+
 DB_CONFIG = {
     "host": "localhost",
-    "database": "reka.bet_db",
-    "user": "postgres",
-    "password": "password" 
+    "database": os.getenv("DATABASE_NAME", "reka.bet_db"), # Bulamazsa varsayılanı kullanır
+    "user": os.getenv("POSTGRE_USERNAME", "postgres"),
+    "password": os.getenv("POSTGRE_PASSWORD", "password"), # <-- .env'den okur
+    "port": os.getenv("POSTGRE_PORT","5432")
 }
+
+PANDA_KEY = os.getenv("PANDASCORE_API_KEY")
 
 def get_db_connection():
     try:
@@ -36,7 +42,7 @@ def test_db():
         cur.execute('SELECT version();')
         db_version = cur.fetchone()
         
-        cur.execute('SELECT * FROM TEAMS;')
+        cur.execute('SELECT * FROM takimlar;')
         teams = cur.fetchall()
         
         cur.close()

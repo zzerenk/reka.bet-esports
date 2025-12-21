@@ -6,4 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EditorConfigFiles Remove="C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\.editorconfig" />
+  </ItemGroup>
+
 </Project>
