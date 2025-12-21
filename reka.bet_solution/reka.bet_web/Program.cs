@@ -1,7 +1,12 @@
+using reka.bet_web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Register HttpClient for API communication
+builder.Services.AddHttpClient<RekaBetApiService>();
 
 var app = builder.Build();
 
