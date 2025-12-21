@@ -28,13 +28,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"bm3cc61ubk"},{"Name":"integrity","Value":"sha256-rW4eVHsCFkHRaluOPshnJV0XH6XNNtZePBjjj29CT/c="},{"Name":"label","Value":"_content/reka.bet_web/js/site.js"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"11589"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022rW4eVHsCFkHRaluOPshnJV0XH6XNNtZePBjjj29CT/c=\u0022"},{"Name":"Last-Modified","Value":"Sun, 21 Dec 2025 16:13:46 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"11589"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022rW4eVHsCFkHRaluOPshnJV0XH6XNNtZePBjjj29CT/c=\u0022"},{"Name":"Last-Modified","Value":"Sun, 21 Dec 2025 17:32:10 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/reka.bet_web/js/site.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-rW4eVHsCFkHRaluOPshnJV0XH6XNNtZePBjjj29CT/c="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"11589"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022rW4eVHsCFkHRaluOPshnJV0XH6XNNtZePBjjj29CT/c=\u0022"},{"Name":"Last-Modified","Value":"Sun, 21 Dec 2025 16:13:46 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"11589"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022rW4eVHsCFkHRaluOPshnJV0XH6XNNtZePBjjj29CT/c=\u0022"},{"Name":"Last-Modified","Value":"Sun, 21 Dec 2025 17:32:10 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/reka.bet_web/lib/bootstrap/dist/css/bootstrap-grid.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\lib\bootstrap\dist\css\bootstrap-grid.css'))</AssetFile>
