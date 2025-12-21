@@ -14,10 +14,10 @@ def get_db_connection():
     try:
         conn = psycopg2.connect(
             host=os.getenv("DB_HOST", "localhost"),
-            database=os.getenv("DB_NAME", "reka_bet"),
-            user=os.getenv("DB_USER", "postgres"),
-            password=os.getenv("DB_PASSWORD"), # Şifre .env'den gelir!
-            port=os.getenv("DB_PORT", "5432"),
+            database=os.getenv("DATABASE_NAME", "reka.bet_db"),
+            user=os.getenv("POSTGRE_USERNAME", "postgres"),
+            password=os.getenv("POSTGRE_PASSWORD"), # Şifre .env'den gelir!
+            port=os.getenv("POSTGRE_PORT", "5432"),
             cursor_factory=psycopg2.extras.RealDictCursor
         )
         return conn

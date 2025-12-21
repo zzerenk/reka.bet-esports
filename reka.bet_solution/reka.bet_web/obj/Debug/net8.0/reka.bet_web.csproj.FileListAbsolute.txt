@@ -26,7 +26,6 @@ C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\D
 C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\staticwebassets.build.json.cache
 C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\reka.bet_web.dll
 C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\refint\reka.bet_web.dll
 C:\Users\ASUS\Source\Repos\reka.bet-esports\reka.bet_solution\reka.bet_web\obj\Debug\net8.0\reka.bet_web.pdb
