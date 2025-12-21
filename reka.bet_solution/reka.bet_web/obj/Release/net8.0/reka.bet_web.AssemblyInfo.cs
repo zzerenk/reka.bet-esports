@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("reka.bet_web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+11c30b9c60e57ccbfc98e85625369a00b77dff70")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4f6a94c1648be719dd8e4312408359b32c6110c1")]
 [assembly: System.Reflection.AssemblyProductAttribute("reka.bet_web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("reka.bet_web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
