@@ -1,48 +1,143 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - reka.bet_web</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/reka.bet_web.styles.css" asp-append-version="true" />
+    <title>@ViewData["Title"] - REKA.BET</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#050505',
+                        magma: '#FF4500',
+                        tungsten: '#171717',
+                        glass: 'rgba(255, 69, 0, 0.05)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Rajdhani', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-magma': 'pulse-magma 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'pulse-magma': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '.5' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #050505;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4500;
+        }
+    </style>
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">reka.bet_web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+<body class="bg-void text-white">
+    <!-- Navbar -->
+    <partial name="_Navbar" />
+    
+    <div class="flex">
+        <!-- Left Sidebar -->
+        <aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-16 bg-tungsten border-r border-white/10 flex flex-col items-center py-6 space-y-6 z-40">
+            <!-- Home Icon -->
+            <a href="/" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-magma/20 transition-colors group" title="Ana Sayfa">
+                <svg class="w-6 h-6 text-gray-400 group-hover:text-magma transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+            </a>
+            
+            <!-- Matches Icon -->
+            <a href="/matches" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-magma/20 transition-colors group" title="Maçlar">
+                <svg class="w-6 h-6 text-gray-400 group-hover:text-magma transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                </svg>
+            </a>
+            
+            <!-- Tournaments Icon -->
+            <a href="/tournaments" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-magma/20 transition-colors group" title="Turnuvalar">
+                <svg class="w-6 h-6 text-gray-400 group-hover:text-magma transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                </svg>
+            </a>
+            
+            <!-- Stats Icon -->
+            <a href="/stats" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-magma/20 transition-colors group" title="İstatistikler">
+                <svg class="w-6 h-6 text-gray-400 group-hover:text-magma transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+            </a>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="flex-1 ml-16 mt-16">
+            <div class="flex">
+                <!-- Center Content -->
+                <div class="@(ViewBag.HideBetSlip == true ? "flex-1" : "flex-1 lg:mr-80")">
+                    <div class="container mx-auto px-4 py-6">
+                        @RenderBody()
+                    </div>
                 </div>
+                
+                <!-- Right Sidebar (Bet Slip) - Hidden on Admin/Profile Pages -->
+                @if (ViewBag.HideBetSlip != true)
+                {
+                    <aside class="hidden lg:block fixed right-0 top-16 w-80 h-[calc(100vh-4rem)] bg-tungsten border-l border-white/10 overflow-y-auto">
+                        <div class="p-4">
+                            <!-- Bet Slip Container -->
+                            <div id="bet-slip-container">
+                                <!-- Populated by JavaScript -->
+                                <div class="text-center py-12">
+                                    <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    <p class="text-gray-400 text-sm">Kuponunuz boş</p>
+                                    <p class="text-gray-500 text-xs mt-2">Bahis eklemek için<br/>maçlara oran seçin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                }
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - reka.bet_web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts -->
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
