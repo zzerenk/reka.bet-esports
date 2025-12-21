@@ -9,6 +9,7 @@ def get_ongoing_tournaments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
+    # canli_mi = TRUE olanlar
     query = """
         SELECT 
             t.turnuva_id as "turnuvaId",
@@ -18,8 +19,7 @@ def get_ongoing_tournaments():
             'S-Tier' as "tier",
             t.baslangic_tarihi as "baslangicTarihi",
             t.bitis_tarihi as "bitisTarihi",
-            CASE WHEN t.canli_mi THEN 'Devam Ediyor' ELSE 'Bitti' END as "durum",
-            (SELECT COUNT(*) FROM maclar WHERE turnuva_id = t.turnuva_id) as "toplamMacSayisi"
+            'Devam Ediyor' as "durum"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
@@ -34,12 +34,13 @@ def get_ongoing_tournaments():
     conn.close()
     return jsonify(data)
 
-# 2. Yaklaşan Turnuvalar (LOGLARDA BU EKSİKTİ)
+# 2. Yaklaşan Turnuvalar
 @tournaments_bp.route('/api/tournaments/upcoming', methods=['GET'])
 def get_upcoming_tournaments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
+    # Başlangıç tarihi gelecekten büyük olanlar
     query = """
         SELECT 
             t.turnuva_id as "turnuvaId",
@@ -49,8 +50,7 @@ def get_upcoming_tournaments():
             'A-Tier' as "tier",
             t.baslangic_tarihi as "baslangicTarihi",
             t.bitis_tarihi as "bitisTarihi",
-            'Yaklaşan' as "durum",
-            0 as "toplamMacSayisi"
+            'Yaklaşan' as "durum"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
@@ -66,12 +66,13 @@ def get_upcoming_tournaments():
     conn.close()
     return jsonify(data)
 
-# 3. Biten Turnuvalar (LOGLARDA BU DA EKSİKTİ)
+# 3. Biten Turnuvalar (EKSİK OLAN KISIM BUYDU)
 @tournaments_bp.route('/api/tournaments/recent', methods=['GET'])
 def get_recent_tournaments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
+    # Bitiş tarihi geçmişte kalanlar
     query = """
         SELECT 
             t.turnuva_id as "turnuvaId",
@@ -81,8 +82,7 @@ def get_recent_tournaments():
             'S-Tier' as "tier",
             t.baslangic_tarihi as "baslangicTarihi",
             t.bitis_tarihi as "bitisTarihi",
-            'Bitti' as "durum",
-            (SELECT COUNT(*) FROM maclar WHERE turnuva_id = t.turnuva_id) as "toplamMacSayisi"
+            'Bitti' as "durum"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
