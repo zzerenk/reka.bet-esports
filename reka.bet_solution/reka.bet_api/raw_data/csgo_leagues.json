@@ -1,0 +1,2356 @@
+[
+    {
+        "id": 5472,
+        "name": "BetBoom Streamers Battle",
+        "url": null,
+        "slug": "cs-go-betboom-streamers-battle",
+        "modified_at": "2025-12-18T09:49:17Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 10012,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-18T10:00:00Z",
+                "end_at": "2025-12-28T22:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-betboom-streamers-battle-4-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-18T09:49:17Z",
+                "league_id": 5472,
+                "season": "4",
+                "full_name": "Season 4 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5471,
+        "name": "Roman Imperium Cup",
+        "url": null,
+        "slug": "cs-go-roman-imperium-cup",
+        "modified_at": "2025-12-17T18:40:37Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 10011,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-19T10:00:00Z",
+                "end_at": "2025-12-22T00:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-roman-imperium-cup-3-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-17T19:07:42Z",
+                "league_id": 5471,
+                "season": "3",
+                "full_name": "Season 3 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 4760,
+        "name": "FRAG",
+        "url": "",
+        "slug": "cs-go-frag",
+        "modified_at": "2025-12-11T18:38:05Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 4519,
+                "name": null,
+                "year": 2022,
+                "begin_at": "2022-03-31T13:00:00Z",
+                "end_at": "2022-04-03T17:58:00Z",
+                "winner_id": 126151,
+                "slug": "cs-go-frag-8-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-04-03T21:43:37Z",
+                "league_id": 4760,
+                "season": "8",
+                "full_name": "Season 8 2022"
+            },
+            {
+                "id": 4904,
+                "name": null,
+                "year": 2022,
+                "begin_at": "2022-07-26T10:00:00Z",
+                "end_at": "2022-07-31T21:03:00Z",
+                "winner_id": 128766,
+                "slug": "cs-go-frag-9-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-07-31T23:02:03Z",
+                "league_id": 4760,
+                "season": "9",
+                "full_name": "Season 9 2022"
+            },
+            {
+                "id": 5294,
+                "name": null,
+                "year": 2022,
+                "begin_at": "2022-11-22T10:00:00Z",
+                "end_at": "2022-11-27T19:34:00Z",
+                "winner_id": 131441,
+                "slug": "cs-go-frag-10-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-11-27T22:13:07Z",
+                "league_id": 4760,
+                "season": "10",
+                "full_name": "Season 10 2022"
+            },
+            {
+                "id": 9986,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-12T07:00:00Z",
+                "end_at": "2025-12-14T13:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-frag-16-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-11T18:39:48Z",
+                "league_id": 4760,
+                "season": "16",
+                "full_name": "Season 16 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5469,
+        "name": "Exort Meteor",
+        "url": null,
+        "slug": "cs-go-exort-meteor",
+        "modified_at": "2025-12-10T17:47:51Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9977,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-11T09:00:00Z",
+                "end_at": "2025-12-23T23:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-exort-meteor-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-10T17:47:51Z",
+                "league_id": 5469,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5467,
+        "name": "NUKE-Liiga",
+        "url": null,
+        "slug": "cs-go-nuke-liiga",
+        "modified_at": "2025-12-07T12:13:47Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9944,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-02T16:00:00Z",
+                "end_at": "2025-12-13T16:28:00Z",
+                "winner_id": null,
+                "slug": "cs-go-nuke-liiga-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-14T08:02:34Z",
+                "league_id": 5467,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5459,
+        "name": "ANZC Locals",
+        "url": null,
+        "slug": "cs-go-anzc-locals-brisbane",
+        "modified_at": "2025-11-28T19:15:34Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9915,
+                "name": "Brisbane:",
+                "year": 2025,
+                "begin_at": "2025-11-28T23:30:00Z",
+                "end_at": "2025-11-30T10:19:00Z",
+                "winner_id": null,
+                "slug": "cs-go-anzc-locals-brisbane-brisbane-spring-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-30T10:51:19Z",
+                "league_id": 5459,
+                "season": "Spring",
+                "full_name": "Brisbane: Spring 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5458,
+        "name": "Wraith TESFED",
+        "url": null,
+        "slug": "cs-go-wraith-tesfed",
+        "modified_at": "2025-11-28T14:30:44Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9913,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-03T15:00:00Z",
+                "end_at": "2025-12-21T18:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-wraith-tesfed-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-28T14:35:22Z",
+                "league_id": 5458,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5458/900px-wraith_tesfed_league_allmode-png"
+    },
+    {
+        "id": 5454,
+        "name": "Cajunto Copa do Brasil",
+        "url": null,
+        "slug": "cs-go-cajunto-copa-do-brasil",
+        "modified_at": "2025-11-28T10:06:16Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9896,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-18T20:00:00Z",
+                "end_at": "2025-12-21T23:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-cajunto-copa-do-brasil-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-21T09:50:34Z",
+                "league_id": 5454,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5456,
+        "name": "SHAIQAS",
+        "url": null,
+        "slug": "cs-go-shaiqas",
+        "modified_at": "2025-11-24T15:46:32Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9904,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-06T10:00:00Z",
+                "end_at": "2025-12-07T19:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-shaiqas-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-24T15:47:41Z",
+                "league_id": 5456,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5453,
+        "name": "X2ONE Masters",
+        "url": null,
+        "slug": "cs-go-x2one-masters",
+        "modified_at": "2025-11-21T08:40:36Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9892,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-24T08:00:00Z",
+                "end_at": "2025-11-26T18:50:00Z",
+                "winner_id": null,
+                "slug": "cs-go-x2one-masters-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-27T07:25:21Z",
+                "league_id": 5453,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5451,
+        "name": "JB Pro League",
+        "url": null,
+        "slug": "cs-go-jb-pro-league",
+        "modified_at": "2025-11-11T08:21:53Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9867,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-11T09:00:00Z",
+                "end_at": "2025-11-23T20:00:00Z",
+                "winner_id": 134964,
+                "slug": "cs-go-jb-pro-league-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-23T19:42:52Z",
+                "league_id": 5451,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5451/889px-jb_pro_league_allmode-png"
+    },
+    {
+        "id": 5450,
+        "name": "Unmuted MyCup",
+        "url": null,
+        "slug": "cs-go-unmuted-mycup",
+        "modified_at": "2025-11-07T11:33:01Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9855,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-08T11:00:00Z",
+                "end_at": "2025-11-09T19:07:00Z",
+                "winner_id": 137569,
+                "slug": "cs-go-unmuted-mycup-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-10T16:08:54Z",
+                "league_id": 5450,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5450/668px-unmuted_mycup_darkmode-png"
+    },
+    {
+        "id": 5449,
+        "name": "Red Bull GIBAWAY JOURNEY",
+        "url": null,
+        "slug": "cs-go-red-bull-gibaway-journey",
+        "modified_at": "2025-11-05T22:13:09Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9848,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-07T11:00:00Z",
+                "end_at": "2025-11-08T23:00:00Z",
+                "winner_id": 131189,
+                "slug": "cs-go-red-bull-gibaway-journey-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-09T09:24:22Z",
+                "league_id": 5449,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5449/900px-red_bull_gibaway_journey_darkmode-png"
+    },
+    {
+        "id": 5448,
+        "name": "Circuit X Retake São Paulo",
+        "url": null,
+        "slug": "cs-go-circuit-x-retake-sao-paulo",
+        "modified_at": "2025-11-03T07:49:40Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9837,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-06T12:00:00Z",
+                "end_at": "2025-11-09T23:23:00Z",
+                "winner_id": 131570,
+                "slug": "cs-go-circuit-x-retake-sao-paulo-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-11T11:12:02Z",
+                "league_id": 5448,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5448/circuit_x_allmode-png"
+    },
+    {
+        "id": 5447,
+        "name": "Dreamhack Knockout",
+        "url": null,
+        "slug": "cs-go-dreamhack-knockout",
+        "modified_at": "2025-11-01T18:45:31Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9836,
+                "name": "Atlanta",
+                "year": 2025,
+                "begin_at": "2025-11-01T19:00:00Z",
+                "end_at": "2025-11-02T20:00:00Z",
+                "winner_id": 133435,
+                "slug": "cs-go-dreamhack-knockout-atlanta-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-03T07:35:00Z",
+                "league_id": 5447,
+                "season": null,
+                "full_name": "Atlanta 2025"
+            },
+            {
+                "id": 9909,
+                "name": "Stockholm",
+                "year": 2025,
+                "begin_at": "2025-11-29T13:00:00Z",
+                "end_at": "2025-11-30T15:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-dreamhack-knockout-stockholm-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-28T08:14:42Z",
+                "league_id": 5447,
+                "season": null,
+                "full_name": "Stockholm 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5445,
+        "name": "StarLadder Major",
+        "url": null,
+        "slug": "cs-go-starladder-major-9cb71c3e-02da-4042-862e-de29579c3c8d",
+        "modified_at": "2025-10-26T18:45:54Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9822,
+                "name": "Budapest",
+                "year": 2025,
+                "begin_at": "2025-11-24T09:00:00Z",
+                "end_at": "2025-12-14T21:14:00Z",
+                "winner_id": null,
+                "slug": "cs-go-starladder-major-9cb71c3e-02da-4042-862e-de29579c3c8d-budapest-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-15T21:37:30Z",
+                "league_id": 5445,
+                "season": null,
+                "full_name": "Budapest 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5445/819px-starladder_budapest_major_2025_allmode-png(2)"
+    },
+    {
+        "id": 5444,
+        "name": "Female Pro League",
+        "url": null,
+        "slug": "cs-go-female-pro-league",
+        "modified_at": "2025-10-20T17:20:02Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9805,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-10-18T09:45:00Z",
+                "end_at": "2025-11-15T18:18:00Z",
+                "winner_id": null,
+                "slug": "cs-go-female-pro-league-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-16T09:44:25Z",
+                "league_id": 5444,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5444/900px-female_pro_league_lightmode-png"
+    },
+    {
+        "id": 5443,
+        "name": "Chennai Esports Global Championship",
+        "url": null,
+        "slug": "cs-go-chennai-esports-global-championship",
+        "modified_at": "2025-10-20T12:31:39Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9803,
+                "name": "Europe Open Qualifier",
+                "year": 2025,
+                "begin_at": "2025-10-21T10:00:00Z",
+                "end_at": "2025-10-23T18:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-chennai-esports-global-championship-europe-open-qualifier-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-10-23T07:43:38Z",
+                "league_id": 5443,
+                "season": null,
+                "full_name": "Europe Open Qualifier 2025"
+            },
+            {
+                "id": 9829,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-07T06:30:00Z",
+                "end_at": "2025-11-09T13:31:00Z",
+                "winner_id": 3249,
+                "slug": "cs-go-chennai-esports-global-championship-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-11T11:09:16Z",
+                "league_id": 5443,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5443/chennai_esports_global_championship_darkmode-png"
+    },
+    {
+        "id": 5442,
+        "name": "PGL Masters",
+        "url": null,
+        "slug": "cs-go-pgl-masters",
+        "modified_at": "2025-10-18T17:56:00Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9801,
+                "name": "Bucharest",
+                "year": 2025,
+                "begin_at": "2025-10-25T22:00:00Z",
+                "end_at": "2025-11-01T18:20:00Z",
+                "winner_id": 131505,
+                "slug": "cs-go-pgl-masters-bucharest-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-02T11:37:57Z",
+                "league_id": 5442,
+                "season": null,
+                "full_name": "Bucharest 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5442/pgl_masters_bucharest_2025_allmode-png"
+    },
+    {
+        "id": 5440,
+        "name": "Circuit X South America",
+        "url": null,
+        "slug": "cs-go-circuit-x-south-america",
+        "modified_at": "2025-10-01T07:16:23Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9754,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-10-02T12:00:00Z",
+                "end_at": "2025-10-05T21:00:00Z",
+                "winner_id": 3250,
+                "slug": "cs-go-circuit-x-south-america-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-10-06T09:12:51Z",
+                "league_id": 5440,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5440/circuit_x_allmode-png"
+    },
+    {
+        "id": 5438,
+        "name": "Dfrag Open Series",
+        "url": null,
+        "slug": "cs-go-dfrag-open-series",
+        "modified_at": "2025-09-25T16:25:25Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9733,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-27T02:00:00Z",
+                "end_at": "2025-10-05T11:00:00Z",
+                "winner_id": 135428,
+                "slug": "cs-go-dfrag-open-series-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-10-06T09:05:09Z",
+                "league_id": 5438,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            },
+            {
+                "id": 9934,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-06T01:00:00Z",
+                "end_at": "2025-12-14T06:03:00Z",
+                "winner_id": null,
+                "slug": "cs-go-dfrag-open-series-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-14T08:08:05Z",
+                "league_id": 5438,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5438/dfrag_open_series_allmode-png"
+    },
+    {
+        "id": 5437,
+        "name": "NODWIN Clutch Series",
+        "url": null,
+        "slug": "cs-go-nodwin-clutch-series",
+        "modified_at": "2025-09-25T15:53:21Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9771,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-10-06T08:00:00Z",
+                "end_at": "2025-10-19T19:42:00Z",
+                "winner_id": 124522,
+                "slug": "cs-go-nodwin-clutch-series-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-10-22T19:18:20Z",
+                "league_id": 5437,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            },
+            {
+                "id": 9804,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-10-25T08:00:00Z",
+                "end_at": "2025-11-13T21:00:00Z",
+                "winner_id": 135673,
+                "slug": "cs-go-nodwin-clutch-series-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-14T17:25:34Z",
+                "league_id": 5437,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            },
+            {
+                "id": 9876,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-17T09:00:00Z",
+                "end_at": "2025-12-18T22:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-nodwin-clutch-series-3-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-24T09:43:20Z",
+                "league_id": 5437,
+                "season": "3",
+                "full_name": "Season 3 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5437/nodwin_clutch_series_2_lightmode-png"
+    },
+    {
+        "id": 5436,
+        "name": "Urban Riga",
+        "url": null,
+        "slug": "cs-go-urban-riga",
+        "modified_at": "2025-09-24T17:32:35Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9728,
+                "name": "Open #1",
+                "year": 2025,
+                "begin_at": "2025-09-29T07:00:00Z",
+                "end_at": "2025-09-30T22:30:00Z",
+                "winner_id": null,
+                "slug": "cs-go-urban-riga-open-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-24T18:15:59Z",
+                "league_id": 5436,
+                "season": null,
+                "full_name": "Open #1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5436/900px-urban_riga_open_lightmode-png"
+    },
+    {
+        "id": 5435,
+        "name": "Birch Cup",
+        "url": null,
+        "slug": "cs-go-birch-cup",
+        "modified_at": "2025-09-24T17:26:20Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9727,
+                "name": "Open Qualifier",
+                "year": 2025,
+                "begin_at": "2025-09-26T07:00:00Z",
+                "end_at": "2025-09-26T21:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-birch-cup-open-qualifier-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-26T17:54:49Z",
+                "league_id": 5435,
+                "season": null,
+                "full_name": "Open Qualifier 2025"
+            },
+            {
+                "id": 9738,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-27T07:00:00Z",
+                "end_at": "2025-09-28T18:00:00Z",
+                "winner_id": 126408,
+                "slug": "cs-go-birch-cup-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-29T07:17:21Z",
+                "league_id": 5435,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5435/960px-birch_cup_darkmode-png"
+    },
+    {
+        "id": 5434,
+        "name": "FERJEE Rush",
+        "url": null,
+        "slug": "cs-go-ferjee-rush",
+        "modified_at": "2025-09-22T16:29:29Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9706,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-27T12:00:00Z",
+                "end_at": "2025-10-01T04:00:00Z",
+                "winner_id": 3250,
+                "slug": "cs-go-ferjee-rush-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-10-01T08:00:33Z",
+                "league_id": 5434,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5434/752px-kabum__ferjee_rush_allmode-png"
+    },
+    {
+        "id": 4323,
+        "name": "Aorus League",
+        "url": "http://sur.aorusleague.com/csgo/",
+        "slug": "cs-go-aorus",
+        "modified_at": "2025-09-01T10:20:22Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 2512,
+                "name": "Southern Cone",
+                "year": 2020,
+                "begin_at": "2020-02-26T22:00:00Z",
+                "end_at": "2020-03-01T23:03:00Z",
+                "winner_id": 126709,
+                "slug": "cs-go-aorus-southern-cone-1-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-03-02T07:18:40Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Southern Cone season 1 2020"
+            },
+            {
+                "id": 2544,
+                "name": "",
+                "year": 2020,
+                "begin_at": "2020-03-27T23:00:00Z",
+                "end_at": "2020-03-29T03:17:00Z",
+                "winner_id": 126377,
+                "slug": "cs-go-aorus-1-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-06-10T08:05:35Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Season 1 2020"
+            },
+            {
+                "id": 2766,
+                "name": "Southern Cone",
+                "year": 2020,
+                "begin_at": "2020-06-10T22:00:00Z",
+                "end_at": "2020-06-12T02:56:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-southern-cone-2-2020",
+                "winner_type": null,
+                "modified_at": "2020-06-13T00:26:51Z",
+                "league_id": 4323,
+                "season": "2",
+                "full_name": "Southern Cone season 2 2020"
+            },
+            {
+                "id": 2796,
+                "name": "Brazil",
+                "year": 2020,
+                "begin_at": "2020-06-18T21:00:00Z",
+                "end_at": "2020-06-19T03:03:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-brazil-2-2020",
+                "winner_type": null,
+                "modified_at": "2020-06-21T00:49:47Z",
+                "league_id": 4323,
+                "season": "2",
+                "full_name": "Brazil season 2 2020"
+            },
+            {
+                "id": 2801,
+                "name": null,
+                "year": 2020,
+                "begin_at": "2020-06-23T19:00:00Z",
+                "end_at": "2020-06-26T03:46:00Z",
+                "winner_id": 125955,
+                "slug": "cs-go-aorus-2-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-06-26T03:47:00Z",
+                "league_id": 4323,
+                "season": "2",
+                "full_name": "Season 2 2020"
+            },
+            {
+                "id": 2859,
+                "name": "Brazil",
+                "year": 2020,
+                "begin_at": "2020-07-27T22:00:00Z",
+                "end_at": "2020-08-07T02:02:00Z",
+                "winner_id": 125955,
+                "slug": "cs-go-aorus-brazil-3-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-08-07T02:18:56Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Brazil season 3 2020"
+            },
+            {
+                "id": 2874,
+                "name": "Southern Cone",
+                "year": 2020,
+                "begin_at": "2020-08-05T21:00:00Z",
+                "end_at": "2020-08-07T01:39:00Z",
+                "winner_id": 126709,
+                "slug": "cs-go-aorus-southern-cone-3-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-08-07T02:18:20Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Southern Cone season 3 2020"
+            },
+            {
+                "id": 2889,
+                "name": null,
+                "year": 2020,
+                "begin_at": "2020-08-07T23:00:00Z",
+                "end_at": "2020-08-08T01:54:00Z",
+                "winner_id": 125955,
+                "slug": "cs-go-aorus-3-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-08-08T02:00:43Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Season 3 2020"
+            },
+            {
+                "id": 3110,
+                "name": "Southern Cone",
+                "year": 2020,
+                "begin_at": "2020-11-12T21:00:00Z",
+                "end_at": "2020-11-14T00:50:00Z",
+                "winner_id": 126709,
+                "slug": "cs-go-aorus-southern-cone-4-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-11-14T00:50:05Z",
+                "league_id": 4323,
+                "season": "4",
+                "full_name": "Southern Cone season 4 2020"
+            },
+            {
+                "id": 3109,
+                "name": "Brazil",
+                "year": 2020,
+                "begin_at": "2020-11-16T21:00:00Z",
+                "end_at": "2020-11-18T02:21:00Z",
+                "winner_id": 125929,
+                "slug": "cs-go-aorus-brazil-4-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-11-19T15:49:24Z",
+                "league_id": 4323,
+                "season": "4",
+                "full_name": "Brazil season 4 2020"
+            },
+            {
+                "id": 3135,
+                "name": null,
+                "year": 2020,
+                "begin_at": "2020-11-25T00:00:00Z",
+                "end_at": "2020-11-25T02:19:00Z",
+                "winner_id": 127718,
+                "slug": "cs-go-aorus-4-2020",
+                "winner_type": "Team",
+                "modified_at": "2020-11-26T09:20:53Z",
+                "league_id": 4323,
+                "season": "4",
+                "full_name": "Season 4 2020"
+            },
+            {
+                "id": 3394,
+                "name": "Brazil",
+                "year": 2021,
+                "begin_at": "2021-03-01T22:00:00Z",
+                "end_at": "2021-03-11T02:15:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-brazil-1-2021",
+                "winner_type": null,
+                "modified_at": "2021-03-11T02:16:17Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Brazil season 1 2021"
+            },
+            {
+                "id": 3404,
+                "name": "Southern Cone",
+                "year": 2021,
+                "begin_at": "2021-03-03T22:00:00Z",
+                "end_at": "2021-03-07T23:24:00Z",
+                "winner_id": 125863,
+                "slug": "cs-go-aorus-southern-cone-1-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-03-07T23:25:42Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Southern Cone season 1 2021"
+            },
+            {
+                "id": 3424,
+                "name": null,
+                "year": 2021,
+                "begin_at": "2021-03-12T00:00:00Z",
+                "end_at": "2021-03-12T04:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-1-2021",
+                "winner_type": null,
+                "modified_at": "2021-03-11T09:53:52Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Season 1 2021"
+            },
+            {
+                "id": 3625,
+                "name": "Southern Cone",
+                "year": 2021,
+                "begin_at": "2021-05-18T22:00:00Z",
+                "end_at": "2021-05-23T00:15:00Z",
+                "winner_id": 125779,
+                "slug": "cs-go-aorus-southern-cone-2-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-05-25T10:08:53Z",
+                "league_id": 4323,
+                "season": "2",
+                "full_name": "Southern Cone season 2 2021"
+            },
+            {
+                "id": 3633,
+                "name": "Brazil",
+                "year": 2021,
+                "begin_at": "2021-06-01T22:00:00Z",
+                "end_at": "2021-06-06T22:51:00Z",
+                "winner_id": 127349,
+                "slug": "cs-go-aorus-brazil-2-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-06-07T00:13:07Z",
+                "league_id": 4323,
+                "season": "2",
+                "full_name": "Brazil season 2 2021"
+            },
+            {
+                "id": 3692,
+                "name": null,
+                "year": 2021,
+                "begin_at": "2021-06-13T22:00:00Z",
+                "end_at": "2021-06-14T01:00:00Z",
+                "winner_id": 127349,
+                "slug": "cs-go-aorus-2-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-06-14T01:05:35Z",
+                "league_id": 4323,
+                "season": "2",
+                "full_name": "Season 2 2021"
+            },
+            {
+                "id": 3842,
+                "name": "Brazil",
+                "year": 2021,
+                "begin_at": "2021-08-09T22:00:00Z",
+                "end_at": "2021-08-17T23:44:00Z",
+                "winner_id": 127718,
+                "slug": "cs-go-aorus-brazil-3-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-08-17T23:46:59Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Brazil season 3 2021"
+            },
+            {
+                "id": 3892,
+                "name": "Southern Cone",
+                "year": 2021,
+                "begin_at": "2021-08-24T22:00:00Z",
+                "end_at": "2021-09-08T01:59:00Z",
+                "winner_id": 126709,
+                "slug": "cs-go-aorus-southern-cone-3-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-09-08T02:02:09Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Southern Cone season 3 2021"
+            },
+            {
+                "id": 3962,
+                "name": null,
+                "year": 2021,
+                "begin_at": "2021-09-15T22:00:00Z",
+                "end_at": "2021-09-16T01:00:00Z",
+                "winner_id": 127718,
+                "slug": "cs-go-aorus-3-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-09-16T01:43:29Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Season 3 2021"
+            },
+            {
+                "id": 4099,
+                "name": "Brazil",
+                "year": 2021,
+                "begin_at": "2021-11-01T22:00:00Z",
+                "end_at": "2021-11-06T03:49:00Z",
+                "winner_id": 126377,
+                "slug": "cs-go-aorus-brazil-4-2021",
+                "winner_type": "Team",
+                "modified_at": "2021-11-06T07:12:34Z",
+                "league_id": 4323,
+                "season": "4",
+                "full_name": "Brazil season 4 2021"
+            },
+            {
+                "id": 4116,
+                "name": "Southern Cone",
+                "year": 2021,
+                "begin_at": "2021-11-08T22:00:00Z",
+                "end_at": "2021-11-13T01:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-southern-cone-4-2021",
+                "winner_type": null,
+                "modified_at": "2021-11-08T09:35:14Z",
+                "league_id": 4323,
+                "season": "4",
+                "full_name": "Southern Cone season 4 2021"
+            },
+            {
+                "id": 4180,
+                "name": "",
+                "year": 2021,
+                "begin_at": "2021-11-30T23:00:00Z",
+                "end_at": "2021-12-01T04:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-4-2021",
+                "winner_type": null,
+                "modified_at": "2021-11-30T00:50:52Z",
+                "league_id": 4323,
+                "season": "4",
+                "full_name": "Season 4 2021"
+            },
+            {
+                "id": 4395,
+                "name": "Southern Cone",
+                "year": 2022,
+                "begin_at": "2022-02-14T22:00:00Z",
+                "end_at": "2022-02-19T00:59:00Z",
+                "winner_id": 128623,
+                "slug": "cs-go-aorus-southern-cone-1-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-02-19T00:59:58Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Southern Cone season 1 2022"
+            },
+            {
+                "id": 4478,
+                "name": "Brazil",
+                "year": 2022,
+                "begin_at": "2022-03-14T22:00:00Z",
+                "end_at": "2022-03-19T01:00:00Z",
+                "winner_id": 128107,
+                "slug": "cs-go-aorus-brazil-1-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-03-18T23:12:01Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Brazil season 1 2022"
+            },
+            {
+                "id": 4508,
+                "name": null,
+                "year": 2022,
+                "begin_at": "2022-03-23T22:00:00Z",
+                "end_at": "2022-03-23T23:59:00Z",
+                "winner_id": 128107,
+                "slug": "cs-go-aorus-1-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-03-24T00:03:25Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Season 1 2022"
+            },
+            {
+                "id": 4706,
+                "name": "Invitational",
+                "year": 2022,
+                "begin_at": "2022-05-30T22:00:00Z",
+                "end_at": "2022-06-11T00:24:00Z",
+                "winner_id": 3260,
+                "slug": "cs-go-aorus-invitational-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-12-16T12:40:19Z",
+                "league_id": 4323,
+                "season": null,
+                "full_name": "Invitational 2022"
+            },
+            {
+                "id": 5199,
+                "name": null,
+                "year": 2022,
+                "begin_at": "2022-10-22T20:00:00Z",
+                "end_at": "2022-10-24T00:45:00Z",
+                "winner_id": 125863,
+                "slug": "cs-go-aorus-3-2022",
+                "winner_type": "Team",
+                "modified_at": "2022-10-24T08:04:43Z",
+                "league_id": 4323,
+                "season": "3",
+                "full_name": "Season 3 2022"
+            },
+            {
+                "id": 5928,
+                "name": "Invitational",
+                "year": 2023,
+                "begin_at": "2023-05-22T19:00:00Z",
+                "end_at": "2023-05-27T00:23:00Z",
+                "winner_id": 130749,
+                "slug": "cs-go-aorus-invitational-2023",
+                "winner_type": "Team",
+                "modified_at": "2023-05-27T11:16:02Z",
+                "league_id": 4323,
+                "season": null,
+                "full_name": "Invitational 2023"
+            },
+            {
+                "id": 7566,
+                "name": "Invitational",
+                "year": 2024,
+                "begin_at": "2024-05-27T21:00:00Z",
+                "end_at": "2024-06-05T22:04:00Z",
+                "winner_id": 133773,
+                "slug": "cs-go-aorus-invitational-2024",
+                "winner_type": "Team",
+                "modified_at": "2024-06-22T13:16:04Z",
+                "league_id": 4323,
+                "season": null,
+                "full_name": "Invitational 2024"
+            },
+            {
+                "id": 7696,
+                "name": "Brazil",
+                "year": 2024,
+                "begin_at": "2024-06-24T20:00:00Z",
+                "end_at": "2024-06-28T21:00:00Z",
+                "winner_id": 133326,
+                "slug": "cs-go-aorus-brazil-1-2024",
+                "winner_type": "Team",
+                "modified_at": "2024-06-29T08:46:39Z",
+                "league_id": 4323,
+                "season": "1",
+                "full_name": "Brazil season 1 2024"
+            },
+            {
+                "id": 9635,
+                "name": "Open Qualifier",
+                "year": 2025,
+                "begin_at": "2025-09-01T17:00:00Z",
+                "end_at": "2025-09-01T20:45:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-open-qualifier-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-02T07:39:29Z",
+                "league_id": 4323,
+                "season": null,
+                "full_name": "Open Qualifier 2025"
+            },
+            {
+                "id": 9677,
+                "name": "Latam",
+                "year": 2025,
+                "begin_at": "2025-09-23T22:00:00Z",
+                "end_at": "2025-09-26T00:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-aorus-latam-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-13T20:44:33Z",
+                "league_id": 4323,
+                "season": null,
+                "full_name": "Latam 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5432,
+        "name": "Night Shift Invitational",
+        "url": null,
+        "slug": "cs-go-night-shift-invitational",
+        "modified_at": "2025-08-30T06:27:00Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9627,
+                "name": "North America",
+                "year": 2025,
+                "begin_at": "2025-08-30T20:00:00Z",
+                "end_at": "2025-08-31T23:00:00Z",
+                "winner_id": 136220,
+                "slug": "cs-go-night-shift-invitational-north-america-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-01T08:44:08Z",
+                "league_id": 5432,
+                "season": null,
+                "full_name": "North America 2025"
+            },
+            {
+                "id": 9676,
+                "name": "Asia-Pacific",
+                "year": 2025,
+                "begin_at": "2025-09-13T08:00:00Z",
+                "end_at": "2025-09-14T12:00:00Z",
+                "winner_id": 131110,
+                "slug": "cs-go-night-shift-invitational-asia-pacific-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-14T11:45:38Z",
+                "league_id": 5432,
+                "season": null,
+                "full_name": "Asia-Pacific 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5432/night_shift_invitational_allmode-png"
+    },
+    {
+        "id": 5431,
+        "name": "Betclic Clash",
+        "url": null,
+        "slug": "cs-go-betclic-clash",
+        "modified_at": "2025-08-28T07:27:03Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9618,
+                "name": "Open Qualifier",
+                "year": 2025,
+                "begin_at": "2025-08-28T14:00:00Z",
+                "end_at": "2025-09-01T11:35:00Z",
+                "winner_id": null,
+                "slug": "cs-go-betclic-clash-open-qualifier-summer-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-02T07:40:39Z",
+                "league_id": 5431,
+                "season": "Summer",
+                "full_name": "Open Qualifier Summer 2025"
+            },
+            {
+                "id": 9637,
+                "name": "Play-In Stage",
+                "year": 2025,
+                "begin_at": "2025-09-04T12:00:00Z",
+                "end_at": "2025-09-07T20:22:00Z",
+                "winner_id": null,
+                "slug": "cs-go-betclic-clash-play-in-stage-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-08T07:47:10Z",
+                "league_id": 5431,
+                "season": null,
+                "full_name": "Play-In Stage 2025"
+            },
+            {
+                "id": 9666,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-13T08:30:00Z",
+                "end_at": "2025-09-14T21:37:00Z",
+                "winner_id": 129856,
+                "slug": "cs-go-betclic-clash-summer-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-16T06:53:43Z",
+                "league_id": 5431,
+                "season": "Summer",
+                "full_name": "Summer 2025"
+            },
+            {
+                "id": 9999,
+                "name": "Mistrzostwa Polski",
+                "year": 2025,
+                "begin_at": "2025-12-20T09:00:00Z",
+                "end_at": "2025-12-21T22:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-betclic-clash-mistrzostwa-polski-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-15T11:22:12Z",
+                "league_id": 5431,
+                "season": null,
+                "full_name": "Mistrzostwa Polski 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5430,
+        "name": "Perfect World CS Challenge",
+        "url": null,
+        "slug": "cs-go-perfect-world-cs-challenge",
+        "modified_at": "2025-08-24T16:11:51Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9607,
+                "name": "Closed Qualifier",
+                "year": 2025,
+                "begin_at": "2025-08-25T03:00:00Z",
+                "end_at": "2025-08-28T10:30:00Z",
+                "winner_id": null,
+                "slug": "cs-go-perfect-world-cs-challenge-closed-qualifier-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-28T14:22:05Z",
+                "league_id": 5430,
+                "season": "1",
+                "full_name": "Closed Qualifier season 1 2025"
+            },
+            {
+                "id": 9613,
+                "name": "Series 1",
+                "year": 2025,
+                "begin_at": "2025-08-29T03:00:00Z",
+                "end_at": "2025-08-31T12:00:00Z",
+                "winner_id": 3318,
+                "slug": "cs-go-perfect-world-cs-challenge-series-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-31T14:02:15Z",
+                "league_id": 5430,
+                "season": null,
+                "full_name": "Series 1 2025"
+            },
+            {
+                "id": 9862,
+                "name": "Series 2",
+                "year": 2025,
+                "begin_at": "2025-11-13T03:00:00Z",
+                "end_at": "2025-11-16T09:09:00Z",
+                "winner_id": 126439,
+                "slug": "cs-go-perfect-world-cs-challenge-series-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-18T09:54:04Z",
+                "league_id": 5430,
+                "season": null,
+                "full_name": "Series 2 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5430/900px-perfect_world_cs_challenge_series_lightmode-png"
+    },
+    {
+        "id": 5429,
+        "name": "Myskill Pro League",
+        "url": null,
+        "slug": "cs-go-myskill-pro-league",
+        "modified_at": "2025-08-22T21:02:22Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9602,
+                "name": "Finals",
+                "year": 2025,
+                "begin_at": "2025-08-23T08:00:00Z",
+                "end_at": "2025-08-23T18:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-myskill-pro-league-finals-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-23T13:25:49Z",
+                "league_id": 5429,
+                "season": "2",
+                "full_name": "Finals season 2 2025"
+            },
+            {
+                "id": 9946,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-08T11:00:00Z",
+                "end_at": "2025-12-21T22:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-myskill-pro-league-3-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-09T09:32:59Z",
+                "league_id": 5429,
+                "season": "3",
+                "full_name": "Season 3 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5429/myskill_pro_league_allmode-png"
+    },
+    {
+        "id": 5427,
+        "name": "DraculaN",
+        "url": null,
+        "slug": "cs-go-draculan",
+        "modified_at": "2025-08-17T17:49:28Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9589,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-08-29T07:00:00Z",
+                "end_at": "2025-08-31T16:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-draculan-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-17T17:49:28Z",
+                "league_id": 5427,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            },
+            {
+                "id": 9729,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-25T09:00:00Z",
+                "end_at": "2025-09-28T20:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-draculan-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-25T03:33:48Z",
+                "league_id": 5427,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            },
+            {
+                "id": 9870,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-20T09:00:00Z",
+                "end_at": "2025-11-23T23:00:00Z",
+                "winner_id": 136955,
+                "slug": "cs-go-draculan-3-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-23T20:08:52Z",
+                "league_id": 5427,
+                "season": "3",
+                "full_name": "Season 3 2025"
+            },
+            {
+                "id": 9984,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-12-17T10:00:00Z",
+                "end_at": "2025-12-21T21:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-draculan-4-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-11T09:58:01Z",
+                "league_id": 5427,
+                "season": "4",
+                "full_name": "Season 4 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5427/draculan_allmode-png"
+    },
+    {
+        "id": 5415,
+        "name": "GangKui Cup",
+        "url": null,
+        "slug": "cs-go-gangkui-cup",
+        "modified_at": "2025-08-08T14:09:49Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9469,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-05T09:30:00Z",
+                "end_at": "2025-07-06T13:21:00Z",
+                "winner_id": 130329,
+                "slug": "cs-go-gangkui-cup-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-07T07:26:30Z",
+                "league_id": 5415,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5415/gangkui_cup_allmode-png"
+    },
+    {
+        "id": 5426,
+        "name": "BLAST Bounty",
+        "url": null,
+        "slug": "cs-go-blast-bounty",
+        "modified_at": "2025-07-30T08:36:49Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9554,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-08-05T08:00:00Z",
+                "end_at": "2025-08-17T17:16:00Z",
+                "winner_id": 124523,
+                "slug": "cs-go-blast-bounty-fall-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-17T17:17:39Z",
+                "league_id": 5426,
+                "season": "Fall",
+                "full_name": "Fall 2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5424,
+        "name": "Urban Academies",
+        "url": null,
+        "slug": "cs-go-urban-academies",
+        "modified_at": "2025-07-27T10:47:18Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9545,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-08-01T15:00:00Z",
+                "end_at": "2025-08-29T17:53:00Z",
+                "winner_id": null,
+                "slug": "cs-go-urban-academies-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-30T15:24:00Z",
+                "league_id": 5424,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5424/900px-urban_academies_allmode-png(2)"
+    },
+    {
+        "id": 5423,
+        "name": "OMEN Roman Imperium Cup",
+        "url": null,
+        "slug": "cs-go-omen-roman-imperium-cup",
+        "modified_at": "2025-07-27T10:31:50Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9544,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-27T09:00:00Z",
+                "end_at": "2025-07-27T22:04:00Z",
+                "winner_id": 136319,
+                "slug": "cs-go-omen-roman-imperium-cup-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-28T09:48:46Z",
+                "league_id": 5423,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5423/roman_imperium_cup_ii_allmode-png"
+    },
+    {
+        "id": 5421,
+        "name": "RES Showdown Fall",
+        "url": null,
+        "slug": "cs-go-res-showdown-fall",
+        "modified_at": "2025-07-20T21:34:58Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9530,
+                "name": "East European Open Qualifier",
+                "year": 2025,
+                "begin_at": "2025-07-20T14:00:00Z",
+                "end_at": "2025-07-20T18:20:00Z",
+                "winner_id": null,
+                "slug": "cs-go-res-showdown-fall-east-european-open-qualifier-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-21T19:58:02Z",
+                "league_id": 5421,
+                "season": null,
+                "full_name": "East European Open Qualifier 2025"
+            },
+            {
+                "id": 9529,
+                "name": "West European Open Qualifier",
+                "year": 2025,
+                "begin_at": "2025-07-20T15:00:00Z",
+                "end_at": "2025-07-20T18:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-res-showdown-fall-west-european-open-qualifier-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-20T21:34:59Z",
+                "league_id": 5421,
+                "season": null,
+                "full_name": "West European Open Qualifier 2025"
+            },
+            {
+                "id": 9542,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-08-01T09:00:00Z",
+                "end_at": "2025-08-03T18:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-res-showdown-fall-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-26T09:52:05Z",
+                "league_id": 5421,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": null
+    },
+    {
+        "id": 5420,
+        "name": "KaBuM! Prime League",
+        "url": null,
+        "slug": "cs-go-kabum-prime-league",
+        "modified_at": "2025-07-20T15:46:57Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9528,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-18T22:00:00Z",
+                "end_at": "2025-07-23T01:07:00Z",
+                "winner_id": 131253,
+                "slug": "cs-go-kabum-prime-league-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-23T06:17:11Z",
+                "league_id": 5420,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5420/kabum__prime_league_lightmode-png"
+    },
+    {
+        "id": 5419,
+        "name": "EPIC.LAN",
+        "url": null,
+        "slug": "cs-go-epic-lan",
+        "modified_at": "2025-07-19T08:34:01Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9526,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-18T18:00:00Z",
+                "end_at": "2025-07-20T14:28:00Z",
+                "winner_id": null,
+                "slug": "cs-go-epic-lan-45-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-20T19:17:58Z",
+                "league_id": 5419,
+                "season": "45",
+                "full_name": "Season 45 2025"
+            },
+            {
+                "id": 9833,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-11-01T13:00:00Z",
+                "end_at": "2025-11-02T19:00:00Z",
+                "winner_id": 137289,
+                "slug": "cs-go-epic-lan-46-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-11-03T07:38:59Z",
+                "league_id": 5419,
+                "season": "46",
+                "full_name": "Season 46 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5419/epic-lan_2021_lightmode-png"
+    },
+    {
+        "id": 5417,
+        "name": "Whale.io Cup",
+        "url": null,
+        "slug": "cs-go-whale-io-cup",
+        "modified_at": "2025-07-12T06:28:58Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9497,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-13T12:00:00Z",
+                "end_at": "2025-07-22T17:58:00Z",
+                "winner_id": 131561,
+                "slug": "cs-go-whale-io-cup-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-22T20:50:38Z",
+                "league_id": 5417,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5417/600px-whale-io_cup_lightmode-png"
+    },
+    {
+        "id": 5416,
+        "name": "Circuito FERJEE",
+        "url": null,
+        "slug": "cs-go-circuito-ferjee",
+        "modified_at": "2025-07-07T06:37:56Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9476,
+                "name": "Closed Qualifier",
+                "year": 2025,
+                "begin_at": "2025-07-07T15:00:00Z",
+                "end_at": "2025-07-12T01:50:00Z",
+                "winner_id": null,
+                "slug": "cs-go-circuito-ferjee-closed-qualifier-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-13T08:58:47Z",
+                "league_id": 5416,
+                "season": null,
+                "full_name": "Closed Qualifier 2025"
+            },
+            {
+                "id": 9563,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-08-13T15:45:00Z",
+                "end_at": "2025-08-16T00:48:00Z",
+                "winner_id": null,
+                "slug": "cs-go-circuito-ferjee-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-16T08:24:50Z",
+                "league_id": 5416,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5416/circuito_ferjee_allmode-png"
+    },
+    {
+        "id": 5413,
+        "name": "FISSURE PLAYGROUND",
+        "url": null,
+        "slug": "cs-go-fissure-playground",
+        "modified_at": "2025-06-28T15:01:16Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9453,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-15T08:00:00Z",
+                "end_at": "2025-07-20T17:27:00Z",
+                "winner_id": null,
+                "slug": "cs-go-fissure-playground-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-21T06:11:52Z",
+                "league_id": 5413,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            },
+            {
+                "id": 9662,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-12T08:00:00Z",
+                "end_at": "2025-09-21T20:52:00Z",
+                "winner_id": 124530,
+                "slug": "cs-go-fissure-playground-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-22T18:29:56Z",
+                "league_id": 5413,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5413/fissure_playgrgound_icon_lightmode-png"
+    },
+    {
+        "id": 5412,
+        "name": "Ace League",
+        "url": null,
+        "slug": "cs-go-ace-league",
+        "modified_at": "2025-06-25T07:21:59Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9440,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-06-27T09:00:00Z",
+                "end_at": "2025-06-29T16:42:00Z",
+                "winner_id": 136836,
+                "slug": "cs-go-ace-league-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-06-29T21:55:38Z",
+                "league_id": 5412,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5412/ace_league_lightmode-png"
+    },
+    {
+        "id": 5409,
+        "name": "Glitched Masters",
+        "url": null,
+        "slug": "cs-go-glitched-masters",
+        "modified_at": "2025-06-14T03:26:33Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9415,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-06-13T05:00:00Z",
+                "end_at": "2025-06-15T20:48:00Z",
+                "winner_id": 133686,
+                "slug": "cs-go-glitched-masters-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-06-16T19:51:00Z",
+                "league_id": 5409,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5409/glitched_masters_2025_lightmode-png"
+    },
+    {
+        "id": 5407,
+        "name": "BtcTurk GameFest",
+        "url": null,
+        "slug": "cs-go-btcturk-gamefest",
+        "modified_at": "2025-06-11T20:23:16Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9412,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-06-16T14:00:00Z",
+                "end_at": "2025-06-27T19:52:00Z",
+                "winner_id": null,
+                "slug": "cs-go-btcturk-gamefest-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-06-28T10:59:52Z",
+                "league_id": 5407,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5407/btcturk_gamefest_lightmode-png"
+    },
+    {
+        "id": 5402,
+        "name": "Exort The Proving Grounds",
+        "url": null,
+        "slug": "cs-go-exort-the-proving-grounds",
+        "modified_at": "2025-06-03T00:11:05Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9376,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-06-06T07:00:00Z",
+                "end_at": "2025-06-22T17:43:00Z",
+                "winner_id": 134863,
+                "slug": "cs-go-exort-the-proving-grounds-1-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-06-23T06:47:10Z",
+                "league_id": 5402,
+                "season": "1",
+                "full_name": "Season 1 2025"
+            },
+            {
+                "id": 9450,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-07-01T08:00:00Z",
+                "end_at": "2025-07-13T21:16:00Z",
+                "winner_id": 136319,
+                "slug": "cs-go-exort-the-proving-grounds-2-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-07-14T08:36:57Z",
+                "league_id": 5402,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            },
+            {
+                "id": 9564,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-08-10T08:00:00Z",
+                "end_at": "2025-08-22T21:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-exort-the-proving-grounds-3-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-08-05T07:24:57Z",
+                "league_id": 5402,
+                "season": "3",
+                "full_name": "Season 3 2025"
+            },
+            {
+                "id": 9665,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-09-12T08:00:00Z",
+                "end_at": "2025-09-24T21:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-exort-the-proving-grounds-4-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-10T01:44:13Z",
+                "league_id": 5402,
+                "season": "4",
+                "full_name": "Season 4 2025"
+            },
+            {
+                "id": 9750,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-10-01T08:00:00Z",
+                "end_at": "2025-10-13T22:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-exort-the-proving-grounds-5-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-09-30T14:25:53Z",
+                "league_id": 5402,
+                "season": "5",
+                "full_name": "Season 5 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5402/535px-the_proving_grounds_lightmode-png"
+    },
+    {
+        "id": 5399,
+        "name": "Odyssey Cup",
+        "url": null,
+        "slug": "cs-go-odyssey-cup",
+        "modified_at": "2025-05-12T19:33:34Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9328,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-05-13T20:00:00Z",
+                "end_at": "2025-06-14T23:34:00Z",
+                "winner_id": 3260,
+                "slug": "cs-go-odyssey-cup-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-12T10:34:39Z",
+                "league_id": 5399,
+                "season": null,
+                "full_name": "2025"
+            },
+            {
+                "id": 9988,
+                "name": "Asia",
+                "year": 2025,
+                "begin_at": "2025-12-12T04:00:00Z",
+                "end_at": "2025-12-14T10:30:00Z",
+                "winner_id": null,
+                "slug": "cs-go-odyssey-cup-asia-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-12-15T08:16:47Z",
+                "league_id": 5399,
+                "season": null,
+                "full_name": "Asia 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5399/odyssey_cup_cs2_allmode-png"
+    },
+    {
+        "id": 5397,
+        "name": "Rainbet Cup",
+        "url": null,
+        "slug": "cs-go-rainbet-cup",
+        "modified_at": "2025-05-06T10:32:20Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9310,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-05-07T16:00:00Z",
+                "end_at": "2025-05-19T17:00:00Z",
+                "winner_id": 129356,
+                "slug": "cs-go-rainbet-cup-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-05-19T17:15:17Z",
+                "league_id": 5397,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5397/rainbet_cup_2025_lightmode-png"
+    },
+    {
+        "id": 5393,
+        "name": "Asian Champions League",
+        "url": null,
+        "slug": "cs-go-asian-champions-league",
+        "modified_at": "2025-04-30T12:09:45Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9296,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-05-06T06:30:00Z",
+                "end_at": "2025-05-16T16:00:00Z",
+                "winner_id": 3248,
+                "slug": "cs-go-asian-champions-league-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-05-16T19:30:58Z",
+                "league_id": 5393,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5393/487px-hero_esports_asian_champions_league_lightmode-png"
+    },
+    {
+        "id": 5390,
+        "name": "Paramigo Cup",
+        "url": null,
+        "slug": "cs-go-paramigo-cup",
+        "modified_at": "2025-04-28T08:46:34Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9288,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-04-28T12:00:00Z",
+                "end_at": "2025-05-04T12:39:00Z",
+                "winner_id": 133315,
+                "slug": "cs-go-paramigo-cup-2-2005",
+                "winner_type": "Team",
+                "modified_at": "2025-05-04T12:41:35Z",
+                "league_id": 5390,
+                "season": "2",
+                "full_name": "Season 2 2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5390/paramigo_cup_lightmode-png"
+    },
+    {
+        "id": 5389,
+        "name": "Gamebox Festival",
+        "url": null,
+        "slug": "cs-go-gamebox-festival",
+        "modified_at": "2025-04-26T17:39:04Z",
+        "videogame": {
+            "id": 3,
+            "name": "Counter-Strike",
+            "current_version": null,
+            "slug": "cs-go"
+        },
+        "series": [
+            {
+                "id": 9284,
+                "name": "",
+                "year": 2025,
+                "begin_at": "2025-04-26T18:00:00Z",
+                "end_at": "2025-04-27T15:00:00Z",
+                "winner_id": null,
+                "slug": "cs-go-gamebox-festival-2025",
+                "winner_type": "Team",
+                "modified_at": "2025-04-26T17:39:04Z",
+                "league_id": 5389,
+                "season": null,
+                "full_name": "2025"
+            }
+        ],
+        "image_url": "https://cdn.pandascore.co/images/league/image/5389/gamebox_festival_lightmode-png"
+    }
+]
