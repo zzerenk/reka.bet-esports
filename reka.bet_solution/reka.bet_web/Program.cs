@@ -8,6 +8,15 @@ builder.Services.AddControllersWithViews();
 // Register HttpClient for API communication
 builder.Services.AddHttpClient<RekaBetApiService>();
 
+// Add session support
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromHours(2);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -22,6 +31,9 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+// Enable session
+app.UseSession();
 
 app.UseAuthorization();
 

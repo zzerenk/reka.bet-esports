@@ -39,7 +39,7 @@
                     <div class="relative group">
                         <button class="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-tungsten transition-colors">
                             <div class="w-8 h-8 bg-magma rounded-full flex items-center justify-center font-bold text-white text-sm">
-                                @User.Identity.Name?.Substring(0, 1).ToUpper()
+                                @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
                             </div>
                             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>

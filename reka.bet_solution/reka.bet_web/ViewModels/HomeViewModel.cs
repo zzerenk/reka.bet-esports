@@ -21,12 +21,13 @@ namespace reka.bet_web.ViewModels
         public string Takim2Logo { get; set; } = null!;
         public int? SkorTakim1 { get; set; }
         public int? SkorTakim2 { get; set; }
-        public string Durum { get; set; } = null!; // "Yaklaşan", "Canlı", "Bitti"
+        public int? KazananTakimId { get; set; }
+        public string MacDurumu { get; set; } = null!; // "Baslamadi", "Canli", "Bitti", "Iptal"
         public DateTime MacTarihi { get; set; }
         public decimal Oran1 { get; set; } // Takim1 kazanma oranı
-        public decimal OranX { get; set; } // Beraberlik oranı (esports için nadirdir)
         public decimal Oran2 { get; set; } // Takim2 kazanma oranı
         public bool IsLive { get; set; }
+        public string? CanliYayinUrl { get; set; }
     }
 
     public class TournamentViewModel
@@ -35,10 +36,9 @@ namespace reka.bet_web.ViewModels
         public string TurnuvaAdi { get; set; } = null!;
         public string OyunAdi { get; set; } = null!;
         public string Logo { get; set; } = null!;
-        public string Tier { get; set; } = null!; // "S", "A", "B", "C"
         public DateTime BaslangicTarihi { get; set; }
         public DateTime? BitisTarihi { get; set; }
-        public string Durum { get; set; } = null!; // "Devam Ediyor", "Yaklaşan", "Bitti"
+        public bool CanliMi { get; set; } // Database: canli_mi boolean
         public int ToplamMacSayisi { get; set; }
     }
 
@@ -50,8 +50,9 @@ namespace reka.bet_web.ViewModels
         public int Puan { get; set; }
         public int Galibiyet { get; set; }
         public int Maglubiyet { get; set; }
-        public int Beraberlik { get; set; }
+        // ❌ BERABERLIK REMOVED - Not in database schema
         public int OynananMac { get; set; }
-        public int Siralama { get; set; }
+        public int Averaj { get; set; } // Database: averaj field
+        public string GrupAdi { get; set; } = null!; // Database: grup_adi
     }
 }

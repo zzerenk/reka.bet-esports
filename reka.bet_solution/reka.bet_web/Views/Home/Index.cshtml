@@ -29,7 +29,7 @@
                         <!-- Tournament Header -->
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-xs text-gray-400 uppercase tracking-wider">@match.TurnuvaAdi</span>
-                            @if (match.IsLive)
+                            @if (match.MacDurumu == "Canli")
                             {
                                 <span class="bg-magma text-white text-xs px-2 py-1 rounded font-bold animate-pulse-magma">CANLI</span>
                             }
@@ -81,24 +81,18 @@
                             </div>
                         </div>
 
-                        <!-- Betting Options -->
-                        <div class="grid grid-cols-3 gap-2">
+                        <!-- Betting Options (Only 2 options - NO DRAW) -->
+                        <div class="grid grid-cols-2 gap-2">
                             <button 
                                 onclick="addToSlip(@match.MacId, '1', @match.Oran1, '@match.Takim1Adi vs @match.Takim2Adi')"
                                 class="bg-black hover:bg-magma transition-all py-3 rounded border border-white/10 hover:border-magma group">
-                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">1</div>
+                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">@match.Takim1Adi Kazanır</div>
                                 <div class="font-mono font-bold text-white">@match.Oran1.ToString("F2")</div>
-                            </button>
-                            <button 
-                                onclick="addToSlip(@match.MacId, 'X', @match.OranX, '@match.Takim1Adi vs @match.Takim2Adi')"
-                                class="bg-black hover:bg-magma transition-all py-3 rounded border border-white/10 hover:border-magma group">
-                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">X</div>
-                                <div class="font-mono font-bold text-white">@match.OranX.ToString("F2")</div>
                             </button>
                             <button 
                                 onclick="addToSlip(@match.MacId, '2', @match.Oran2, '@match.Takim1Adi vs @match.Takim2Adi')"
                                 class="bg-black hover:bg-magma transition-all py-3 rounded border border-white/10 hover:border-magma group">
-                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">2</div>
+                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">@match.Takim2Adi Kazanır</div>
                                 <div class="font-mono font-bold text-white">@match.Oran2.ToString("F2")</div>
                             </button>
                         </div>
@@ -144,7 +138,14 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs px-2 py-1 rounded bg-magma/20 text-magma font-bold">Tier @tournament.Tier</span>
+                            @if (tournament.CanliMi)
+                            {
+                                <span class="text-xs px-2 py-1 rounded bg-magma text-white font-bold animate-pulse-magma">CANLI</span>
+                            }
+                            else
+                            {
+                                <span class="text-xs text-gray-500">Turnuva</span>
+                            }
                             <span class="text-xs text-gray-400">@tournament.ToplamMacSayisi Maç</span>
                         </div>
                     </a>
@@ -238,19 +239,20 @@
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-400 uppercase">Takım</th>
                         <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">O</th>
                         <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">G</th>
-                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">B</th>
                         <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">M</th>
+                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">Averaj</th>
                         <th class="px-4 py-3 text-right text-xs font-semibold text-gray-400 uppercase">Puan</th>
                     </tr>
                 </thead>
                 <tbody>
                     @if (Model.TopTeams != null && Model.TopTeams.Any())
                     {
-                        @foreach (var team in Model.TopTeams.Take(10))
+                        @for (int i = 0; i < Model.TopTeams.Count; i++)
                         {
+                            var team = Model.TopTeams[i];
                             <tr class="border-b border-white/5 hover:bg-magma/5 transition-colors">
                                 <td class="px-4 py-3">
-                                    <span class="font-mono font-bold text-magma">@team.Siralama</span>
+                                    <span class="font-mono font-bold text-magma">@(i + 1)</span>
                                 </td>
                                 <td class="px-4 py-3">
                                     <div class="flex items-center space-x-3">
@@ -269,8 +271,8 @@
                                 </td>
                                 <td class="px-4 py-3 text-center text-gray-300">@team.OynananMac</td>
                                 <td class="px-4 py-3 text-center text-green-400">@team.Galibiyet</td>
-                                <td class="px-4 py-3 text-center text-gray-400">@team.Beraberlik</td>
                                 <td class="px-4 py-3 text-center text-red-400">@team.Maglubiyet</td>
+                                <td class="px-4 py-3 text-center text-gray-300">@team.Averaj</td>
                                 <td class="px-4 py-3 text-right">
                                     <span class="font-mono font-bold text-white bg-magma/20 px-3 py-1 rounded">@team.Puan</span>
                                 </td>
