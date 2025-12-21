@@ -6,7 +6,7 @@ auth_bp = Blueprint('auth', __name__)
 @auth_bp.route('/api/auth/login', methods=['POST'])
 def login():
     data = request.json
-    username = data.get('kullaniciAdi')  # Frontend'den gelen veri
+    username = data.get('kullaniciAdi')
     password = data.get('sifre')
 
     if not username or not password:
@@ -15,7 +15,7 @@ def login():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    # Basit giriş kontrolü (Gerçek hayatta şifreler hash'li olmalı)
+    # Schema'ya uygun sorgu: sifre_hash kontrolü
     query = """
         SELECT user_id, kullanici_adi, email, rol, uyelik_tipi, cuzdan_bakiyesi 
         FROM users 
@@ -28,15 +28,16 @@ def login():
     conn.close()
 
     if user:
-        # Frontend'in beklediği formatta dönüyoruz
         return jsonify({
             'success': True,
             'user': {
                 'userId': user['user_id'],
                 'kullaniciAdi': user['kullanici_adi'],
+                'email': user['email'],
                 'rol': user['rol'],
+                'uyelikTipi': user['uyelik_tipi'],
                 'bakiye': float(user['cuzdan_bakiyesi']),
-                'token': 'fake-jwt-token-123' # Şimdilik dummy token
+                'token': 'mock-jwt-token-schema-compliant' 
             }
         })
     else:
