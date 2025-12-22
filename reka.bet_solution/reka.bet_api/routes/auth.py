@@ -82,7 +82,7 @@ def register():
     username = data.get('kullaniciAdi')
     email = data.get('email')
     password = data.get('sifre')
-    membership_type = data.get('uyelikTipi', 'standart') # Varsayılan: standart
+    membership_type = data.get('uyelikTipi', 'standart')
 
     if not all([username, email, password]):
         return jsonify({'success': False, 'message': 'Tüm alanları doldurunuz'}), 400
@@ -91,12 +91,15 @@ def register():
     cursor = conn.cursor()
 
     try:
-        # Stored Procedure Çağrısı: sp_user_register
-        # Bu fonksiyon veritabanında insert işlemini yapar ve ID döner.
-        cursor.execute("SELECT sp_user_register(%s, %s, %s, %s)", 
+        # HATA BURADAYDI: [0] ile değil, alias vererek dictionary key ile okuyacağız.
+        # "AS new_id" ekledik.
+        cursor.execute("SELECT sp_user_register(%s, %s, %s, %s) AS new_id", 
                       (username, email, password, membership_type))
         
-        new_user_id = cursor.fetchone()[0]
+        # Dictionary'den 'new_id' anahtarıyla veriyi alıyoruz
+        result = cursor.fetchone()
+        new_user_id = result['new_id']
+        
         conn.commit()
 
         return jsonify({
@@ -108,9 +111,8 @@ def register():
     except Exception as e:
         conn.rollback()
         error_msg = str(e)
-        print(f"Register Hatası: {error_msg}")
+        print(f"Register Hatası: {error_msg}") # Artık gerçek hatayı görürüz
         
-        # Kullanıcı dostu hata mesajları
         if "users_kullanici_adi_key" in error_msg:
             return jsonify({'success': False, 'message': 'Bu kullanıcı adı zaten alınmış.'}), 409
         elif "users_email_key" in error_msg:
