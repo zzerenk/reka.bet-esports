@@ -24,8 +24,16 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/Matches.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTWF0Y2hlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/PendingApprovals.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGVuZGluZ0FwcHJvdmFscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/Teams.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVGVhbXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/Tournaments.cshtml]
@@ -52,8 +60,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Moderator/Matches.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kZXJhdG9yXE1hdGNoZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Moderator/Panel.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kZXJhdG9yXFBhbmVsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Moderator/Teams.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kZXJhdG9yXFRlYW1zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Moderator/Tournaments.cshtml]

@@ -58,7 +58,15 @@ def approve_item():
 # =======================================================
 @admin_bp.route('/api/admin/crud/<string:entity_type>', methods=['POST', 'PUT', 'DELETE'])
 def admin_crud(entity_type):
-    # entity_type: 'tournament', 'match', 'team', 'user'
+    # Normalize plural to singular (frontend sends 'users', 'tournaments', etc.)
+    entity_map = {
+        'users': 'user',
+        'tournaments': 'tournament',
+        'matches': 'match',
+        'teams': 'team'
+    }
+    entity_type = entity_map.get(entity_type, entity_type)
+    
     if not check_role(['admin']): return jsonify({'message': 'Yetkisiz'}), 403
     
     data = request.json or {}
@@ -68,29 +76,59 @@ def admin_crud(entity_type):
     
     try:
         if entity_type == 'user':
-            if method == 'DELETE': # Soft Delete
+            if method == 'POST': # Yeni Kullanıcı Oluşturma
+                import hashlib
+                # Hash password
+                password = data.get('sifre', 'default123')
+                hashed_password = hashlib.sha256(password.encode()).hexdigest()
+                
+                cursor.execute(
+                    "INSERT INTO kullanicilar (kullanici_adi, email, sifre_hash, rol, uyelik_tipi, cuzdan_bakiyesi) "
+                    "VALUES (%s, %s, %s, %s, %s, %s) RETURNING kullanici_id",
+                    (data['kullaniciAdi'], data['email'], hashed_password, 
+                     data.get('rol', 'user'), data.get('uyelikTipi', 'standart'), 
+                     data.get('cuzdanBakiyesi', 0))
+                )
+                
+            elif method == 'DELETE': # Soft Delete
                 user_id = request.args.get('id')
                 cursor.execute("SELECT sp_admin_soft_delete_user(%s)", (user_id,))
                 
             elif method == 'PUT': # Güncelleme
                 cursor.execute("SELECT sp_admin_update_user(%s, %s, %s, %s, %s)",
-                              (data['userId'], data['email'], data['rol'], data['uyelikTipi'], data['aktifMi']))
+                              (data['userId'], data['email'], data['rol'], data.get('uyelikTipi', 'standart'), data.get('aktifMi', True)))
                               
         elif entity_type == 'tournament':
             if method == 'POST': # Ekleme (Doğrudan Onaylı)
                 cursor.execute("SELECT sp_create_tournament('admin', %s, %s, %s, %s)",
-                              (data['seriId'], data['isim'], data['baslangic'], data['bitis']))
+                              (data.get('seriId'), data['isim'], data.get('baslangic'), data.get('bitis')))
             elif method == 'DELETE':
                 t_id = request.args.get('id')
                 cursor.execute("SELECT sp_delete_tournament('admin', %s)", (t_id,))
                 
-        # ... (Diğer tipler için benzer mantık eklenebilir) ...
+        elif entity_type == 'team':
+            if method == 'POST':
+                cursor.execute("SELECT sp_create_team('admin', %s, %s, %s)",
+                              (data['isim'], data.get('logoUrl', ''), data.get('ulke', '')))
+            elif method == 'DELETE':
+                team_id = request.args.get('id')
+                cursor.execute("DELETE FROM takimlar WHERE takim_id = %s", (team_id,))
+                
+        elif entity_type == 'match':
+            if method == 'POST':
+                cursor.execute("SELECT sp_create_match('admin', %s, %s, %s, %s, %s)",
+                              (data.get('turnuvaId'), data.get('takimId1'), data.get('takimId2'), 
+                               data.get('macTarihi'), data.get('format', 'Bo3')))
+            elif method == 'DELETE':
+                match_id = request.args.get('id')
+                cursor.execute("DELETE FROM maclar WHERE mac_id = %s", (match_id,))
         
         conn.commit()
         return jsonify({'success': True, 'message': 'İşlem başarılı'})
     except Exception as e:
         conn.rollback()
-        return jsonify({'success': False, 'message': str(e)}), 500
+        import traceback
+        return jsonify({'success': False, 'message': f'{str(e)}\n{traceback.format_exc()}'}), 500
     finally:
         cursor.close(); conn.close()
 
