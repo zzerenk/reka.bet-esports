@@ -7,6 +7,7 @@ namespace reka.bet_web.ViewModels
         public List<TournamentViewModel> UpcomingTournaments { get; set; } = null!;
         public List<TournamentViewModel> RecentTournaments { get; set; } = null!;
         public List<TeamStatsViewModel> TopTeams { get; set; } = null!;
+        public List<MatchViewModel> RecentMatches { get; set; } = null!; // ⭐ NEW: Son tamamlanmış maçlar
     }
 
     public class MatchViewModel
