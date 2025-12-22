@@ -724,13 +724,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\reka.bet_web.xbwgkc1crq.bundle.scp.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1130"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM=\u0022"},{"Name":"Last-Modified","Value":"Sun, 21 Dec 2025 07:59:41 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1130"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM=\u0022"},{"Name":"Last-Modified","Value":"Mon, 22 Dec 2025 18:38:49 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/reka.bet_web/reka.bet_web.xbwgkc1crq.bundle.scp.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\reka.bet_web.xbwgkc1crq.bundle.scp.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"xbwgkc1crq"},{"Name":"integrity","Value":"sha256-rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM="},{"Name":"label","Value":"_content/reka.bet_web/reka.bet_web.bundle.scp.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1130"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM=\u0022"},{"Name":"Last-Modified","Value":"Sun, 21 Dec 2025 07:59:41 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1130"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM=\u0022"},{"Name":"Last-Modified","Value":"Mon, 22 Dec 2025 18:38:49 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/reka.bet_web/svg/ui/siyah renkli.9u4541l5v1.svg">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\svg\ui\siyah renkli.svg'))</AssetFile>

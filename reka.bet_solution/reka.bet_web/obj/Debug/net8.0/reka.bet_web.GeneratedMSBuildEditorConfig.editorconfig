@@ -20,6 +20,10 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Auth/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -34,6 +38,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Moderator/Panel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kZXJhdG9yXFBhbmVsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Profile/Index.cshtml]

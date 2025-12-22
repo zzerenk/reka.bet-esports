@@ -25,21 +25,29 @@
             
             <!-- Right: Auth Section -->
             <div class="flex items-center space-x-4">
-                @if (User.Identity.IsAuthenticated)
+                @{
+                    var userId = Context.Session.GetInt32("UserId");
+                    var kullaniciAdi = Context.Session.GetString("KullaniciAdi");
+                    var bakiye = Context.Session.GetString("Bakiye");
+                    var email = Context.Session.GetString("Email");
+                    var rol = Context.Session.GetString("Rol");
+                }
+                
+                @if (userId.HasValue && !string.IsNullOrEmpty(kullaniciAdi))
                 {
                     <!-- Wallet Badge -->
                     <div class="px-4 py-2 bg-void border border-magma rounded-full font-mono text-white font-semibold flex items-center space-x-2">
                         <svg class="w-5 h-5 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
                         </svg>
-                        <span>@ViewBag.WalletBalance TL</span>
+                        <span>@(bakiye ?? "0,00") TL</span>
                     </div>
                     
                     <!-- User Dropdown -->
                     <div class="relative group">
                         <button class="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-tungsten transition-colors">
                             <div class="w-8 h-8 bg-magma rounded-full flex items-center justify-center font-bold text-white text-sm">
-                                @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
+                                @kullaniciAdi.Substring(0, 1).ToUpper()
                             </div>
                             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -49,13 +57,13 @@
                         <!-- Dropdown Menu -->
                         <div class="absolute right-0 mt-2 w-56 bg-tungsten border border-white/10 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                             <div class="p-3 border-b border-white/10">
-                                <p class="text-white font-semibold">@User.Identity.Name</p>
-                                <p class="text-gray-400 text-xs mt-1">@ViewBag.UserEmail</p>
+                                <p class="text-white font-semibold">@kullaniciAdi</p>
+                                <p class="text-gray-400 text-xs mt-1">@email</p>
                             </div>
                             
                             <div class="py-2">
                                 <!-- Profile Link -->
-                                <a href="/Profile" class="flex items-center px-4 py-2 hover:bg-magma/10 transition-colors text-gray-300 hover:text-white">
+                                <a href="/Profile/Index" class="flex items-center px-4 py-2 hover:bg-magma/10 transition-colors text-gray-300 hover:text-white">
                                     <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                     </svg>
@@ -63,7 +71,7 @@
                                 </a>
                                 
                                 <!-- Admin Link (if admin) -->
-                                @if (User.IsInRole("Admin"))
+                                @if (rol == "admin")
                                 {
                                     <a href="/Admin" class="flex items-center px-4 py-2 hover:bg-magma/10 transition-colors text-gray-300 hover:text-white">
                                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,7 +84,7 @@
                                 }
                                 
                                 <!-- Moderator Link (if moderator) -->
-                                @if (User.IsInRole("Moderator"))
+                                @if (rol == "moderator")
                                 {
                                     <a href="/Mod" class="flex items-center px-4 py-2 hover:bg-magma/10 transition-colors text-gray-300 hover:text-white">
                                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

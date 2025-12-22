@@ -19,10 +19,6 @@ namespace reka.bet_web.Controllers
         {
             try
             {
-                // Set ViewBag data for navbar (replace with actual user data when auth is implemented)
-                ViewBag.WalletBalance = "1,250.00";
-                ViewBag.UserEmail = "demo@reka.bet";
-
                 // Fetch data from Python API
                 var model = new HomeViewModel
                 {
