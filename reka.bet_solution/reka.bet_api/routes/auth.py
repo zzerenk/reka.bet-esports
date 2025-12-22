@@ -1,8 +1,17 @@
-﻿from flask import Blueprint, jsonify, request
+﻿import jwt
+import datetime
+import os
+from flask import Blueprint, jsonify, request
 from database import get_db_connection
 
 auth_bp = Blueprint('auth', __name__)
 
+# Gizli anahtar (Normalde .env dosyasından alınır)
+SECRET_KEY = os.getenv('SECRET_KEY', 'reka_bet_super_secret_key_2025')
+
+# =======================================================
+# 1. LOGIN (Giriş Yap)
+# =======================================================
 @auth_bp.route('/api/auth/login', methods=['POST'])
 def login():
     data = request.json
@@ -10,26 +19,42 @@ def login():
     password = data.get('sifre')
 
     if not username or not password:
-        return jsonify({'success': False, 'message': 'Eksik bilgi'}), 400
+        return jsonify({'success': False, 'message': 'Kullanıcı adı ve şifre zorunludur'}), 400
 
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    # Schema'ya uygun sorgu: sifre_hash kontrolü
-    query = """
-        SELECT user_id, kullanici_adi, email, rol, uyelik_tipi, cuzdan_bakiyesi 
-        FROM users 
-        WHERE kullanici_adi = %s AND sifre_hash = %s
-    """
-    cursor.execute(query, (username, password))
-    user = cursor.fetchone()
+    try:
+        # Kullanıcıyı bul
+        # NOT: Seed verilerinde şifreler düz metin (örn: 'admin123') olduğu için
+        # şimdilik direkt karşılaştırıyoruz. Prodüksiyonda hash kontrolü yapılmalı.
+        query = """
+            SELECT user_id, kullanici_adi, email, rol, uyelik_tipi, cuzdan_bakiyesi, sifre_hash
+            FROM users 
+            WHERE kullanici_adi = %s AND aktif_mi = TRUE
+        """
+        cursor.execute(query, (username,))
+        user = cursor.fetchone()
 
-    cursor.close()
-    conn.close()
+        # Kullanıcı yoksa veya şifre yanlışsa
+        if not user or user['sifre_hash'] != password:
+            return jsonify({'success': False, 'message': 'Kullanıcı adı veya şifre hatalı'}), 401
 
-    if user:
+        # --- JWT TOKEN OLUŞTURMA ---
+        token_payload = {
+            'sub': user['user_id'],              # Subject (Kullanıcı ID)
+            'name': user['kullanici_adi'],       # Kullanıcı Adı
+            'role': user['rol'],                 # Rol (admin, user vs.)
+            'iat': datetime.datetime.utcnow(),   # Oluşturulma zamanı
+            'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=2) # 2 Saat geçerli
+        }
+        
+        token = jwt.encode(token_payload, SECRET_KEY, algorithm='HS256')
+
+        # Başarılı Yanıt
         return jsonify({
             'success': True,
+            'message': 'Giriş başarılı',
             'user': {
                 'userId': user['user_id'],
                 'kullaniciAdi': user['kullanici_adi'],
@@ -37,8 +62,61 @@ def login():
                 'rol': user['rol'],
                 'uyelikTipi': user['uyelik_tipi'],
                 'bakiye': float(user['cuzdan_bakiyesi']),
-                'token': 'mock-jwt-token-schema-compliant' 
+                'token': token # Frontend bunu saklayacak
             }
         })
-    else:
-        return jsonify({'success': False, 'message': 'Kullanıcı adı veya şifre hatalı'}), 401
+
+    except Exception as e:
+        print(f"Login Hatası: {e}")
+        return jsonify({'success': False, 'message': 'Sunucu hatası oluştu'}), 500
+    finally:
+        cursor.close()
+        conn.close()
+
+# =======================================================
+# 2. REGISTER (Kayıt Ol)
+# =======================================================
+@auth_bp.route('/api/auth/register', methods=['POST'])
+def register():
+    data = request.json
+    username = data.get('kullaniciAdi')
+    email = data.get('email')
+    password = data.get('sifre')
+    membership_type = data.get('uyelikTipi', 'standart') # Varsayılan: standart
+
+    if not all([username, email, password]):
+        return jsonify({'success': False, 'message': 'Tüm alanları doldurunuz'}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        # Stored Procedure Çağrısı: sp_user_register
+        # Bu fonksiyon veritabanında insert işlemini yapar ve ID döner.
+        cursor.execute("SELECT sp_user_register(%s, %s, %s, %s)", 
+                      (username, email, password, membership_type))
+        
+        new_user_id = cursor.fetchone()[0]
+        conn.commit()
+
+        return jsonify({
+            'success': True, 
+            'message': 'Kayıt başarılı! Lütfen giriş yapınız.',
+            'userId': new_user_id
+        })
+
+    except Exception as e:
+        conn.rollback()
+        error_msg = str(e)
+        print(f"Register Hatası: {error_msg}")
+        
+        # Kullanıcı dostu hata mesajları
+        if "users_kullanici_adi_key" in error_msg:
+            return jsonify({'success': False, 'message': 'Bu kullanıcı adı zaten alınmış.'}), 409
+        elif "users_email_key" in error_msg:
+            return jsonify({'success': False, 'message': 'Bu e-posta adresi zaten kullanılıyor.'}), 409
+            
+        return jsonify({'success': False, 'message': 'Kayıt işlemi başarısız oldu.'}), 500
+    finally:
+        cursor.close()
+        conn.close()

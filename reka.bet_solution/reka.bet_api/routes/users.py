@@ -3,14 +3,18 @@ from database import get_db_connection
 
 users_bp = Blueprint('users', __name__)
 
+# Cüzdan Geçmişi
 @users_bp.route('/api/users/<int:user_id>/wallet', methods=['GET'])
 def get_wallet_history(user_id):
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # Schema: cuzdan_hareketleri (tarih, islem_tipi, tutar, aciklama)
     query = """
-        SELECT tarih, islem_tipi as "islemTipi", tutar, aciklama 
+        SELECT 
+            TO_CHAR(tarih, 'YYYY-MM-DD"T"HH24:MI:SS') as tarih, 
+            islem_tipi as "islemTipi", 
+            tutar, 
+            aciklama 
         FROM cuzdan_hareketleri 
         WHERE user_id = %s 
         ORDER BY tarih DESC
@@ -22,16 +26,20 @@ def get_wallet_history(user_id):
     conn.close()
     return jsonify(history)
 
+# Kupon Geçmişi
 @users_bp.route('/api/users/<int:user_id>/coupons', methods=['GET'])
 def get_user_coupons(user_id):
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # Schema: kuponlar (oynanma_tarihi -> tarih olarak alias verildi)
     query = """
-        SELECT kupon_id as "kuponId", yatirilan_tutar as "tutar", 
-               toplam_oran as "oran", olasi_kazanc as "kazanc", 
-               durum, oynanma_tarihi as "tarih"
+        SELECT 
+            kupon_id as "kuponId", 
+            yatirilan_tutar as "tutar", 
+            toplam_oran as "oran", 
+            olasi_kazanc as "kazanc", 
+            durum, 
+            TO_CHAR(oynanma_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "tarih"
         FROM kuponlar 
         WHERE user_id = %s 
         ORDER BY oynanma_tarihi DESC

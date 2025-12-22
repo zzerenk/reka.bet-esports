@@ -9,8 +9,8 @@ def get_top_teams():
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # Puan durumu tablosundan sıralama
-    # Not: Beraberlik kolonu şemada yok, o yüzden 0 dönüyoruz frontend kırılmasın diye
+    # Beraberlik kolonu KALDIRILDI
+    # Frontend'deki "Averaj" ve "GrupAdi" alanları eklendi
     query = """
         SELECT 
             t.takim_id as "takimId",
@@ -19,9 +19,9 @@ def get_top_teams():
             pd.puan,
             pd.galibiyet,
             pd.maglubiyet,
-            0 as beraberlik, 
-            pd.oynanan_mac as "oynananMac",
-            ROW_NUMBER() OVER (ORDER BY pd.puan DESC) as siralama
+            pd.averaj,
+            pd.grup_adi as "grupAdi",
+            pd.oynanan_mac as "oynananMac"
         FROM puan_durumu pd
         JOIN takimlar t ON pd.takim_id = t.takim_id
         ORDER BY pd.puan DESC
@@ -30,7 +30,6 @@ def get_top_teams():
     
     cursor.execute(query, (limit,))
     teams = cursor.fetchall()
-    
     cursor.close()
     conn.close()
     
