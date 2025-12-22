@@ -10,6 +10,9 @@ from routes.teams import teams_bp
 from routes.auth import auth_bp
 from routes.betting import betting_bp
 from routes.users import users_bp
+from routes.admin import admin_bp
+from routes.stats import stats_bp
+from routes.moderator import mod_bp
 
 load_dotenv()
 
@@ -34,6 +37,9 @@ app.register_blueprint(teams_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(betting_bp)
 app.register_blueprint(users_bp)
+app.register_blueprint(admin_bp)
+app.register_blueprint(stats_bp)
+app.register_blueprint(mod_bp)
 
 @app.route('/api/health', methods=['GET'])
 def health_check():
