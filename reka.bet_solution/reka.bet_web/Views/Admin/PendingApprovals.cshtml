@@ -1,0 +1,223 @@
+@model List<reka.bet_web.Services.PendingItemDto>
+@{
+    ViewData["Title"] = "Onay Bekleyenler";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-white">Onay Bekleyen İstekler</h1>
+            <p class="text-gray-400 mt-1">Moderatörlerin eklediği veya düzenlediği içerikleri onaylayın veya reddedin</p>
+        </div>
+        <span class="bg-yellow-500 text-black px-4 py-2 rounded-full font-bold text-sm">
+            @Model.Count Bekleyen
+        </span>
+    </div>
+
+    @if (Model.Any())
+    {
+        <!-- Pending Items Table -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-6">
+            <table id="pendingTable" class="w-full display">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tür</th>
+                        <th>İsim/Detay</th>
+                        <th>İşlem</th>
+                        <th>Talep Eden</th>
+                        <th>Tarih</th>
+                        <th>Aksiyonlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr data-id="@item.Id" data-type="@item.Type">
+                            <td>@item.Id</td>
+                            <td>
+                                <span class="px-2 py-1 rounded text-xs font-bold 
+                                    @(item.Type == "tournaments" ? "bg-yellow-500/20 text-yellow-400" : 
+                                      item.Type == "matches" ? "bg-green-500/20 text-green-400" : 
+                                      "bg-blue-500/20 text-blue-400")">
+                                    @(item.Type == "tournaments" ? "TURNUVA" : 
+                                      item.Type == "matches" ? "MAÇ" : "TAKIM")
+                                </span>
+                            </td>
+                            <td class="font-semibold">@item.Name</td>
+                            <td>
+                                <span class="px-2 py-1 rounded text-xs font-bold
+                                    @(item.Action == "create" ? "bg-green-500/20 text-green-400" :
+                                      item.Action == "update" ? "bg-blue-500/20 text-blue-400" :
+                                      "bg-red-500/20 text-red-400")">
+                                    @(item.Action == "create" ? "EKLE" :
+                                      item.Action == "update" ? "GÜNCELLE" : "SİL")
+                                </span>
+                            </td>
+                            <td>@item.RequestedBy</td>
+                            <td>@item.RequestDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <div class="flex space-x-2">
+                                    <button onclick="approveItem(@item.Id, '@item.Type')" 
+                                            class="bg-green-600 hover:bg-green-700 text-white px-4 py-1 rounded text-sm font-semibold flex items-center space-x-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>Onayla</span>
+                                    </button>
+                                    <button onclick="rejectItem(@item.Id, '@item.Type')"
+                                            class="bg-red-600 hover:bg-red-700 text-white px-4 py-1 rounded text-sm font-semibold flex items-center space-x-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                        <span>Reddet</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-12 text-center">
+            <svg class="w-24 h-24 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 class="text-xl font-bold text-white mb-2">Onay Bekleyen İstek Yok</h3>
+            <p class="text-gray-400">Tüm moderatör istekleri işlenmiş durumda</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            if ($('#pendingTable').length) {
+                $('#pendingTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json'
+                    },
+                    order: [[5, 'desc']] // Sort by date descending
+                });
+            }
+        });
+
+        async function approveItem(id, type) {
+            const confirmed = await Swal.fire({
+                title: 'Onaylamak istediğinizden emin misiniz?',
+                text: 'Bu işlem geri alınamaz',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#10B981',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Evet, Onayla',
+                cancelButtonText: 'İptal'
+            });
+
+            if (confirmed.isConfirmed) {
+                try {
+                    const response = await fetch('/Admin/ProcessApproval', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            type: type,
+                            id: id,
+                            decision: 'approve'
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        await Swal.fire({
+                            icon: 'success',
+                            title: 'Onaylandı!',
+                            text: 'İstek başarıyla onaylandı',
+                            confirmButtonColor: '#FF4655'
+                        });
+                        
+                        // Remove row from table
+                        $(`tr[data-id="${id}"][data-type="${type}"]`).fadeOut(500, function() {
+                            $(this).remove();
+                            
+                            // Reload if no more items
+                            if ($('#pendingTable tbody tr:visible').length === 0) {
+                                location.reload();
+                            }
+                        });
+
+                        // Update counter
+                        const currentCount = parseInt($('#pending-count').text());
+                        $('#pending-count').text(currentCount - 1);
+                    } else {
+                        showError(result.message || 'Bir hata oluştu');
+                    }
+                } catch (error) {
+                    showError('Bağlantı hatası: ' + error.message);
+                }
+            }
+        }
+
+        async function rejectItem(id, type) {
+            const confirmed = await Swal.fire({
+                title: 'Reddetmek istediğinizden emin misiniz?',
+                text: 'Bu işlem geri alınamaz',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Evet, Reddet',
+                cancelButtonText: 'İptal'
+            });
+
+            if (confirmed.isConfirmed) {
+                try {
+                    const response = await fetch('/Admin/ProcessApproval', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            type: type,
+                            id: id,
+                            decision: 'reject'
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        await Swal.fire({
+                            icon: 'success',
+                            title: 'Reddedildi!',
+                            text: 'İstek başarıyla reddedildi',
+                            confirmButtonColor: '#FF4655'
+                        });
+                        
+                        // Remove row from table
+                        $(`tr[data-id="${id}"][data-type="${type}"]`).fadeOut(500, function() {
+                            $(this).remove();
+                            
+                            // Reload if no more items
+                            if ($('#pendingTable tbody tr:visible').length === 0) {
+                                location.reload();
+                            }
+                        });
+
+                        // Update counter
+                        const currentCount = parseInt($('#pending-count').text());
+                        $('#pending-count').text(currentCount - 1);
+                    } else {
+                        showError(result.message || 'Bir hata oluştu');
+                    }
+                } catch (error) {
+                    showError('Bağlantı hatası: ' + error.message);
+                }
+            }
+        }
+    </script>
+}

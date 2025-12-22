@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Reka.Bet Admin</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'void': '#0A0E27',
+                        'tungsten': '#151932',
+                        'magma': '#FF4655'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-transition { transition: margin-left 0.3s; }
+        
+        /* DataTables Dark Theme */
+        .dataTables_wrapper { color: #fff; }
+        .dataTables_wrapper .dataTables_paginate .paginate_button { color: #fff !important; }
+        .dataTables_wrapper .dataTables_filter input { background: #1f2937; color: #fff; border: 1px solid #374151; }
+        table.dataTable thead th { background: #1f2937; color: #fff; }
+        table.dataTable tbody tr { background: #111827; }
+        table.dataTable tbody tr:hover { background: #1f2937; }
+    </style>
+</head>
+<body class="bg-void text-white" data-role="@Context.Session.GetString("Rol")">
+    @{
+        var userId = Context.Session.GetInt32("UserId");
+        var kullaniciAdi = Context.Session.GetString("KullaniciAdi");
+        var bakiye = Context.Session.GetString("Bakiye");
+        var rol = Context.Session.GetString("Rol");
+        var isAdmin = rol == "admin";
+    }
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-tungsten border-r border-white/10 overflow-y-auto transition-transform duration-300 z-50">
+            <!-- Logo -->
+            <div class="p-6 border-b border-white/10">
+                <h1 class="text-2xl font-bold text-magma">REKA.BET</h1>
+                <p class="text-xs text-gray-400 mt-1">@(isAdmin ? "Admin Panel" : "Moderator Panel")</p>
+            </div>
+
+            <!-- User Info -->
+            <div class="p-4 border-b border-white/10 bg-void/50">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-magma rounded-full flex items-center justify-center font-bold text-sm">
+                        @kullaniciAdi?.Substring(0, 1).ToUpper()
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold truncate">@kullaniciAdi</p>
+                        <p class="text-xs text-gray-400">@bakiye TL</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <!-- Dashboard -->
+                <a href="@(isAdmin ? "/Admin/Dashboard" : "/Moderator/Panel")" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors @(ViewContext.RouteData.Values["action"]?.ToString() == (isAdmin ? "Dashboard" : "Panel") ? "bg-magma/20 text-white" : "text-gray-300")">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Genel Bakış</span>
+                </a>
+
+                @if (isAdmin)
+                {
+                    <!-- Users (Admin Only) -->
+                    <a href="/Admin/Users" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors @(ViewContext.RouteData.Values["action"]?.ToString() == "Users" ? "bg-magma/20 text-white" : "text-gray-300")">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <span>Kullanıcılar</span>
+                    </a>
+                }
+
+                <!-- Tournaments -->
+                <a href="@(isAdmin ? "/Admin/Tournaments" : "/Moderator/Tournaments")" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors @(ViewContext.RouteData.Values["action"]?.ToString() == "Tournaments" ? "bg-magma/20 text-white" : "text-gray-300")">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                    </svg>
+                    <span>Turnuvalar</span>
+                </a>
+
+                <!-- Matches -->
+                <a href="@(isAdmin ? "/Admin/Matches" : "/Moderator/Matches")" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors @(ViewContext.RouteData.Values["action"]?.ToString() == "Matches" ? "bg-magma/20 text-white" : "text-gray-300")">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                    </svg>
+                    <span>Maçlar</span>
+                </a>
+
+                <!-- Teams -->
+                <a href="@(isAdmin ? "/Admin/Teams" : "/Moderator/Teams")" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors @(ViewContext.RouteData.Values["action"]?.ToString() == "Teams" ? "bg-magma/20 text-white" : "text-gray-300")">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span>Takımlar</span>
+                </a>
+
+                @if (isAdmin)
+                {
+                    <!-- Pending Approvals (Admin Only) -->
+                    <a href="/Admin/PendingApprovals" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors @(ViewContext.RouteData.Values["action"]?.ToString() == "PendingApprovals" ? "bg-magma/20 text-white" : "text-gray-300")">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Onay Bekleyenler</span>
+                        <span class="ml-auto bg-yellow-500 text-xs font-bold px-2 py-1 rounded-full" id="pending-count">0</span>
+                    </a>
+                }
+
+                <!-- Divider -->
+                <div class="border-t border-white/10 my-4"></div>
+
+                <!-- Back to Home -->
+                <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-magma/10 transition-colors text-gray-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Ana Sayfaya Dön</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden ml-64">
+            <!-- Header -->
+            <header class="bg-tungsten border-b border-white/10 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button id="sidebar-toggle" class="lg:hidden text-gray-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    <h2 class="text-xl font-semibold">@ViewData["Title"]</h2>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <span class="bg-@(isAdmin ? "red" : "blue")-500 text-xs font-bold px-3 py-1 rounded-full">
+                        @(isAdmin ? "ADMIN" : "MODERATOR")
+                    </span>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <!-- jQuery (required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Shared Admin Scripts -->
+    <script>
+        // Sidebar toggle for mobile
+        document.getElementById('sidebar-toggle')?.addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Global role variable
+        const userRole = document.body.dataset.role;
+
+        // Toast notification helper
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true
+        });
+
+        // Success notification
+        function showSuccess(message) {
+            Toast.fire({
+                icon: 'success',
+                title: message
+            });
+        }
+
+        // Error notification
+        function showError(message) {
+            Toast.fire({
+                icon: 'error',
+                title: message
+            });
+        }
+
+        // Moderator pending notification
+        function showPendingNotification() {
+            if (userRole === 'moderator') {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'İstek Gönderildi',
+                    text: 'İsteğiniz admin onayına gönderildi',
+                    confirmButtonColor: '#FF4655',
+                    confirmButtonText: 'Tamam'
+                });
+            }
+        }
+
+        // Confirmation dialog
+        async function confirmAction(message) {
+            const result = await Swal.fire({
+                title: 'Emin misiniz?',
+                text: message,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#FF4655',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Evet',
+                cancelButtonText: 'İptal'
+            });
+            return result.isConfirmed;
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
