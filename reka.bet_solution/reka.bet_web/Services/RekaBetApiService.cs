@@ -78,6 +78,32 @@ namespace reka.bet_web.Services
             }
         }
 
+        /// <summary>
+        /// Get recent completed matches
+        /// </summary>
+        public async Task<List<MatchViewModel>> GetRecentMatchesAsync()
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/matches/recent");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions 
+                { 
+                    PropertyNameCaseInsensitive = true 
+                };
+                
+                var matches = JsonSerializer.Deserialize<List<MatchViewModel>>(json, options);
+                return matches ?? new List<MatchViewModel>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching recent matches from API");
+                return new List<MatchViewModel>();
+            }
+        }
+
         #endregion
 
         #region Tournament Operations
@@ -273,6 +299,105 @@ namespace reka.bet_web.Services
 
         #endregion
 
+        #region Authentication Operations
+
+        /// <summary>
+        /// Authenticate user with username and password
+        /// </summary>
+        public async Task<LoginResponse?> LoginAsync(string kullaniciAdi, string sifre)
+        {
+            try
+            {
+                var loginRequest = new LoginRequest 
+                { 
+                    KullaniciAdi = kullaniciAdi, 
+                    Sifre = sifre 
+                };
+
+                var json = JsonSerializer.Serialize(loginRequest, new JsonSerializerOptions 
+                { 
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase 
+                });
+                var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+                var response = await _httpClient.PostAsync($"{_apiBaseUrl}/auth/login", content);
+                var responseJson = await response.Content.ReadAsStringAsync();
+
+                // Log response for debugging
+                _logger.LogInformation("Login API Response: {Response}", responseJson);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogWarning("Login failed with status code: {StatusCode}", response.StatusCode);
+                    return null;
+                }
+
+                var options = new JsonSerializerOptions 
+                { 
+                    PropertyNameCaseInsensitive = true,
+                    NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+                };
+
+                var loginResponse = JsonSerializer.Deserialize<LoginResponse>(responseJson, options);
+                return loginResponse;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error during login for user {Username}", kullaniciAdi);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Register a new user
+        /// </summary>
+        public async Task<RegisterResponse?> RegisterAsync(string kullaniciAdi, string email, string sifre, string uyelikTipi = "standart")
+        {
+            try
+            {
+                var registerRequest = new RegisterRequest
+                {
+                    KullaniciAdi = kullaniciAdi,
+                    Email = email,
+                    Sifre = sifre,
+                    UyelikTipi = uyelikTipi
+                };
+
+                var json = JsonSerializer.Serialize(registerRequest, new JsonSerializerOptions 
+                { 
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase 
+                });
+                var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+                var response = await _httpClient.PostAsync($"{_apiBaseUrl}/auth/register", content);
+                var responseJson = await response.Content.ReadAsStringAsync();
+
+                // Log response for debugging
+                _logger.LogInformation("Register API Response: {Response}", responseJson);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogWarning("Registration failed with status code: {StatusCode}", response.StatusCode);
+                    return null;
+                }
+
+                var options = new JsonSerializerOptions 
+                { 
+                    PropertyNameCaseInsensitive = true 
+                };
+
+                var registerResponse = JsonSerializer.Deserialize<RegisterResponse>(responseJson, options);
+                return registerResponse;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error during registration for user {Username}", kullaniciAdi);
+                return null;
+            }
+        }
+
+        #endregion
+
         #region Betting Operations
 
         /// <summary>
@@ -333,6 +458,46 @@ namespace reka.bet_web.Services
         public bool Success { get; set; }
         public string Message { get; set; } = null!;
         public T? Data { get; set; }
+    }
+
+    // Authentication Models
+    public class LoginRequest
+    {
+        public string KullaniciAdi { get; set; } = null!;
+        public string Sifre { get; set; } = null!;
+    }
+
+    public class LoginResponse
+    {
+        public bool Success { get; set; }
+        public string? Message { get; set; }
+        public LoginUserDto? User { get; set; }
+    }
+
+    public class LoginUserDto
+    {
+        public int UserId { get; set; }
+        public string KullaniciAdi { get; set; } = null!;
+        public string Email { get; set; } = null!;
+        public string Rol { get; set; } = null!;
+        public string UyelikTipi { get; set; } = null!;
+        public decimal Bakiye { get; set; }
+        public string Token { get; set; } = null!;
+    }
+
+    public class RegisterRequest
+    {
+        public string KullaniciAdi { get; set; } = null!;
+        public string Email { get; set; } = null!;
+        public string Sifre { get; set; } = null!;
+        public string UyelikTipi { get; set; } = "standart";
+    }
+
+    public class RegisterResponse
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; } = null!;
+        public int? UserId { get; set; }
     }
 
     #endregion

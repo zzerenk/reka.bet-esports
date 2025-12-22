@@ -200,17 +200,50 @@
                 SON SONUÇLAR
             </h2>
             <div class="bg-tungsten border border-white/5 rounded-lg p-4 space-y-3">
-                @if (Model.RecentTournaments != null && Model.RecentTournaments.Any())
+                @if (Model.RecentMatches != null && Model.RecentMatches.Any())
                 {
-                    @foreach (var tournament in Model.RecentTournaments.Take(5))
+                    @foreach (var match in Model.RecentMatches)
                     {
-                        <div class="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-                            <span class="text-white text-sm">@tournament.TurnuvaAdi</span>
-                            <div class="flex items-center space-x-2">
-                                <span class="text-xs text-gray-400">@tournament.BitisTarihi?.ToString("dd MMM")</span>
-                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
+                        <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs text-gray-400">@match.TurnuvaAdi</span>
+                                    <span class="text-xs text-gray-500">@match.MacTarihi.ToString("dd MMM")</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <!-- Team 1 -->
+                                    <div class="flex items-center space-x-2 flex-1">
+                                        <span class="text-white text-sm @(match.SkorTakim1 > match.SkorTakim2 ? "font-bold" : "")">
+                                            @match.Takim1Adi
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Score -->
+                                    <div class="flex items-center space-x-2 px-3">
+                                        <span class="font-mono font-bold @(match.SkorTakim1 > match.SkorTakim2 ? "text-green-400" : "text-gray-400")">
+                                            @match.SkorTakim1
+                                        </span>
+                                        <span class="text-gray-500">-</span>
+                                        <span class="font-mono font-bold @(match.SkorTakim2 > match.SkorTakim1 ? "text-green-400" : "text-gray-400")">
+                                            @match.SkorTakim2
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Team 2 -->
+                                    <div class="flex items-center space-x-2 flex-1 justify-end">
+                                        <span class="text-white text-sm @(match.SkorTakim2 > match.SkorTakim1 ? "font-bold" : "")">
+                                            @match.Takim2Adi
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Winner Icon -->
+                                    @if (match.SkorTakim1 != match.SkorTakim2)
+                                    {
+                                        <svg class="w-4 h-4 text-green-500 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    }
+                                </div>
                             </div>
                         </div>
                     }

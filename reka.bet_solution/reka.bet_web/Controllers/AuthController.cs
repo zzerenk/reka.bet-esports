@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using reka.bet_web.Services;
-using System.Text.Json;
 
 namespace reka.bet_web.Controllers
 {
@@ -38,56 +37,46 @@ namespace reka.bet_web.Controllers
 
             try
             {
-                // Call Python API for authentication
-                using var httpClient = new HttpClient();
-                var loginData = new { kullaniciAdi, sifre };
-                var content = new StringContent(
-                    JsonSerializer.Serialize(loginData),
-                    System.Text.Encoding.UTF8,
-                    "application/json"
-                );
+                // Call Python API via RekaBetApiService
+                var loginResponse = await _apiService.LoginAsync(kullaniciAdi, sifre);
 
-                var response = await httpClient.PostAsync("http://localhost:5000/api/auth/login", content);
-                var responseBody = await response.Content.ReadAsStringAsync();
-
-                if (response.IsSuccessStatusCode)
+                if (loginResponse?.Success == true && loginResponse.User != null)
                 {
-                    var loginResponse = JsonSerializer.Deserialize<LoginResponse>(responseBody, new JsonSerializerOptions 
-                    { 
-                        PropertyNameCaseInsensitive = true 
-                    });
+                    var user = loginResponse.User;
 
-                    if (loginResponse?.Success == true && loginResponse.User != null)
+                    // Store user data in session
+                    HttpContext.Session.SetInt32("UserId", user.UserId);
+                    HttpContext.Session.SetString("KullaniciAdi", user.KullaniciAdi);
+                    HttpContext.Session.SetString("Email", user.Email);
+                    HttpContext.Session.SetString("Rol", user.Rol);
+                    HttpContext.Session.SetString("UyelikTipi", user.UyelikTipi);
+                    HttpContext.Session.SetString("Token", user.Token);
+                    HttpContext.Session.SetString("Bakiye", user.Bakiye.ToString("N2"));
+
+                    _logger.LogInformation("User {Username} logged in successfully with role {Role}", user.KullaniciAdi, user.Rol);
+
+                    // Role-based redirect
+                    if (user.Rol.Equals("admin", StringComparison.OrdinalIgnoreCase))
                     {
-                        // Store user data in session
-                        HttpContext.Session.SetInt32("UserId", loginResponse.User.UserId);
-                        HttpContext.Session.SetString("KullaniciAdi", loginResponse.User.KullaniciAdi);
-                        HttpContext.Session.SetString("Rol", loginResponse.User.Rol);
-                        HttpContext.Session.SetString("Token", loginResponse.User.Token);
-                        HttpContext.Session.SetString("Bakiye", loginResponse.User.Bakiye.ToString("N2"));
-
-                        // Role-based redirect
-                        if (loginResponse.User.Rol == "admin")
-                        {
-                            return RedirectToAction("Dashboard", "Admin");
-                        }
-                        else if (loginResponse.User.Rol == "moderator")
-                        {
-                            return RedirectToAction("Dashboard", "Moderator");
-                        }
-                        else
-                        {
-                            return RedirectToAction("Index", "Home");
-                        }
+                        return RedirectToAction("Dashboard", "Admin");
+                    }
+                    else if (user.Rol.Equals("moderator", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return RedirectToAction("Panel", "Moderator");
+                    }
+                    else
+                    {
+                        return RedirectToAction("Index", "Home");
                     }
                 }
 
-                ViewBag.ErrorMessage = "Kullanıcı adı veya şifre hatalı.";
+                // Login failed
+                ViewBag.ErrorMessage = loginResponse?.Message ?? "Kullanıcı adı veya şifre hatalı.";
                 return View();
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Login error");
+                _logger.LogError(ex, "Login error for user {Username}", kullaniciAdi);
                 ViewBag.ErrorMessage = "Bir hata oluştu. Lütfen tekrar deneyin.";
                 return View();
             }
@@ -116,38 +105,23 @@ namespace reka.bet_web.Controllers
 
             try
             {
-                // Call Python API for registration
-                using var httpClient = new HttpClient();
-                var registerData = new { kullaniciAdi, email, sifre, uyelikTipi };
-                var content = new StringContent(
-                    JsonSerializer.Serialize(registerData),
-                    System.Text.Encoding.UTF8,
-                    "application/json"
-                );
+                // Call Python API via RekaBetApiService
+                var registerResponse = await _apiService.RegisterAsync(kullaniciAdi, email, sifre, uyelikTipi);
 
-                var response = await httpClient.PostAsync("http://localhost:5000/api/auth/register", content);
-                var responseBody = await response.Content.ReadAsStringAsync();
-
-                if (response.IsSuccessStatusCode)
+                if (registerResponse?.Success == true)
                 {
-                    var registerResponse = JsonSerializer.Deserialize<RegisterResponse>(responseBody, new JsonSerializerOptions 
-                    { 
-                        PropertyNameCaseInsensitive = true 
-                    });
-
-                    if (registerResponse?.Success == true)
-                    {
-                        ViewBag.SuccessMessage = "Kayıt başarılı! Giriş yapabilirsiniz.";
-                        return View("Login");
-                    }
+                    _logger.LogInformation("User {Username} registered successfully with ID {UserId}", kullaniciAdi, registerResponse.UserId);
+                    ViewBag.SuccessMessage = registerResponse.Message ?? "Kayıt başarılı! Giriş yapabilirsiniz.";
+                    return View("Login");
                 }
 
-                ViewBag.ErrorMessage = "Kayıt başarısız. Bu kullanıcı adı veya email zaten kullanılıyor olabilir.";
+                // Registration failed
+                ViewBag.ErrorMessage = registerResponse?.Message ?? "Kayıt başarısız. Bu kullanıcı adı veya email zaten kullanılıyor olabilir.";
                 return View();
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Register error");
+                _logger.LogError(ex, "Register error for user {Username}", kullaniciAdi);
                 ViewBag.ErrorMessage = "Bir hata oluştu. Lütfen tekrar deneyin.";
                 return View();
             }
@@ -159,27 +133,5 @@ namespace reka.bet_web.Controllers
             HttpContext.Session.Clear();
             return RedirectToAction("Login");
         }
-    }
-
-    // Response models
-    public class LoginResponse
-    {
-        public bool Success { get; set; }
-        public UserDto? User { get; set; }
-    }
-
-    public class UserDto
-    {
-        public int UserId { get; set; }
-        public string KullaniciAdi { get; set; } = null!;
-        public string Rol { get; set; } = null!;
-        public decimal Bakiye { get; set; }
-        public string Token { get; set; } = null!;
-    }
-
-    public class RegisterResponse
-    {
-        public bool Success { get; set; }
-        public string Message { get; set; } = null!;
     }
 }
