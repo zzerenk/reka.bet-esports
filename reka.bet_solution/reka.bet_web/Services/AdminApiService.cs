@@ -7,13 +7,27 @@ namespace reka.bet_web.Services
     {
         private readonly HttpClient _httpClient;
         private readonly ILogger<AdminApiService> _logger;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly string _apiBaseUrl;
 
-        public AdminApiService(HttpClient httpClient, IConfiguration configuration, ILogger<AdminApiService> logger)
+        public AdminApiService(HttpClient httpClient, IConfiguration configuration, ILogger<AdminApiService> logger, IHttpContextAccessor httpContextAccessor)
         {
             _httpClient = httpClient;
             _logger = logger;
+            _httpContextAccessor = httpContextAccessor;
             _apiBaseUrl = configuration["ApiSettings:BaseUrl"] ?? "http://localhost:5000/api";
+        }
+
+        private void AddAuthorizationHeader()
+        {
+            // Get token from session
+            var token = _httpContextAccessor.HttpContext?.Session.GetString("Token");
+            
+            if (!string.IsNullOrEmpty(token))
+            {
+                _httpClient.DefaultRequestHeaders.Authorization = 
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+            }
         }
 
         #region Listing Operations
@@ -121,11 +135,22 @@ namespace reka.bet_web.Services
         {
             try
             {
-                var payload = new { data, role };
-                var json = JsonSerializer.Serialize(payload);
+                // Add JWT token to header
+                AddAuthorizationHeader();
+                
+                // Merge role into data object
+                var dataDict = JsonSerializer.Deserialize<Dictionary<string, object>>(JsonSerializer.Serialize(data));
+                dataDict["role"] = role;
+                
+                var json = JsonSerializer.Serialize(dataDict);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
                 
-                var response = await _httpClient.PostAsync($"{_apiBaseUrl}/admin/crud/{entityType}", content);
+                var request = new HttpRequestMessage(HttpMethod.Post, $"{_apiBaseUrl}/admin/crud/{entityType}")
+                {
+                    Content = content
+                };
+                
+                var response = await _httpClient.SendAsync(request);
                 var responseJson = await response.Content.ReadAsStringAsync();
                 
                 var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
@@ -142,11 +167,23 @@ namespace reka.bet_web.Services
         {
             try
             {
-                var payload = new { id, data, role };
-                var json = JsonSerializer.Serialize(payload);
+                // Add JWT token to header
+                AddAuthorizationHeader();
+                
+                // Merge id and role into data object
+                var dataDict = JsonSerializer.Deserialize<Dictionary<string, object>>(JsonSerializer.Serialize(data));
+                dataDict["id"] = id;
+                dataDict["role"] = role;
+                
+                var json = JsonSerializer.Serialize(dataDict);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
                 
-                var response = await _httpClient.PutAsync($"{_apiBaseUrl}/admin/crud/{entityType}", content);
+                var request = new HttpRequestMessage(HttpMethod.Put, $"{_apiBaseUrl}/admin/crud/{entityType}")
+                {
+                    Content = content
+                };
+                
+                var response = await _httpClient.SendAsync(request);
                 var responseJson = await response.Content.ReadAsStringAsync();
                 
                 var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
@@ -163,6 +200,9 @@ namespace reka.bet_web.Services
         {
             try
             {
+                // Add JWT token to header
+                AddAuthorizationHeader();
+                
                 var payload = new { id, role };
                 var json = JsonSerializer.Serialize(payload);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -193,6 +233,9 @@ namespace reka.bet_web.Services
         {
             try
             {
+                // Add JWT token to header
+                AddAuthorizationHeader();
+                
                 var payload = new { type, id, decision };
                 var json = JsonSerializer.Serialize(payload);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");

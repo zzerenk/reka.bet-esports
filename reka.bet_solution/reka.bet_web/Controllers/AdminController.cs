@@ -34,6 +34,12 @@ namespace reka.bet_web.Controllers
             ViewBag.Bakiye = HttpContext.Session.GetString("Bakiye");
         }
 
+        public IActionResult Index()
+        {
+            // Redirect /Admin to /Admin/Dashboard
+            return RedirectToAction("Dashboard");
+        }
+
         public IActionResult Dashboard()
         {
             if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");

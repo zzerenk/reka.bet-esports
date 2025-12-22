@@ -1,0 +1,296 @@
+@model List<reka.bet_web.Services.MatchDto>
+@{
+    var isAdmin = Context.Session.GetString("Rol") == "admin";
+    ViewData["Title"] = "Maç Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-white">Maç Yönetimi</h1>
+        <button onclick="openAddModal()" class="bg-magma hover:bg-magma/90 text-white px-6 py-2 rounded-lg font-semibold transition-colors flex items-center space-x-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>Yeni Maç</span>
+        </button>
+    </div>
+
+    @if (!isAdmin)
+    {
+        <div class="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
+            <p class="text-blue-400 text-sm">
+                ℹ️ Eklediğiniz maçlar admin onayından sonra aktif olacaktır.
+            </p>
+        </div>
+    }
+
+    <!-- Matches Table -->
+    <div class="bg-tungsten border border-white/5 rounded-lg p-6">
+        <table id="matchesTable" class="w-full display">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Turnuva</th>
+                    <th>Karşılaşma</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th>Onay</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var match in Model)
+                {
+                    <tr>
+                        <td>@match.MacId</td>
+                        <td class="text-sm">@match.TurnuvaAdi</td>
+                        <td class="font-semibold">
+                            <div class="flex items-center space-x-2">
+                                <span>@match.Takim1Adi</span>
+                                <span class="text-magma">vs</span>
+                                <span>@match.Takim2Adi</span>
+                            </div>
+                        </td>
+                        <td class="text-sm">@match.PlanlananTarih.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <span class="px-2 py-1 rounded text-xs font-bold 
+                                @(match.MacDurumu == "Canli" ? "bg-red-500/20 text-red-400 animate-pulse" : 
+                                  match.MacDurumu == "Baslamadi" ? "bg-blue-500/20 text-blue-400" : 
+                                  match.MacDurumu == "Bitti" ? "bg-gray-500/20 text-gray-400" : 
+                                  "bg-yellow-500/20 text-yellow-400")">
+                                @match.MacDurumu?.ToUpper()
+                            </span>
+                        </td>
+                        <td>
+                            <span class="px-2 py-1 rounded text-xs font-bold 
+                                @(match.OnayDurumu == "Onaylandi" ? "bg-green-500/20 text-green-400" : 
+                                  match.OnayDurumu == "Beklemede" ? "bg-yellow-500/20 text-yellow-400" : 
+                                  "bg-red-500/20 text-red-400")">
+                                @match.OnayDurumu?.ToUpper()
+                            </span>
+                        </td>
+                        <td>
+                            <div class="flex space-x-2">
+                                <button onclick="editMatch(@match.MacId)" class="text-blue-400 hover:text-blue-300">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="deleteMatch(@match.MacId)" class="text-red-400 hover:text-red-300">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="matchModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-tungsten rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <h2 id="modalTitle" class="text-xl font-bold text-white mb-4">Yeni Maç</h2>
+        <form id="matchForm" class="space-y-4">
+            <input type="hidden" id="matchId">
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="col-span-2">
+                    <label class="block text-gray-400 text-sm mb-2">Turnuva</label>
+                    <select id="turnuvaId" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Takım 1</label>
+                    <select id="takim1Id" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Takım 2</label>
+                    <select id="takim2Id" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Planlanan Tarih</label>
+                    <input type="datetime-local" id="planlananTarih" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white" required>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Format</label>
+                    <select id="format" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white">
+                        <option value="BO1">Best of 1 (BO1)</option>
+                        <option value="BO3">Best of 3 (BO3)</option>
+                        <option value="BO5">Best of 5 (BO5)</option>
+                    </select>
+                </div>
+
+                <div class="col-span-2">
+                    <label class="block text-gray-400 text-sm mb-2">Canlı Yayın URL</label>
+                    <input type="url" id="canliYayinUrl" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white">
+                </div>
+            </div>
+
+            <div class="flex space-x-3 pt-4">
+                <button type="submit" class="flex-1 bg-magma hover:bg-magma/90 text-white py-2 rounded font-semibold">
+                    Kaydet
+                </button>
+                <button type="button" onclick="closeModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2 rounded font-semibold">
+                    İptal
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const isAdmin = @(isAdmin.ToString().ToLower());
+        let tournaments = [];
+        let teams = [];
+        
+        $(document).ready(async function() {
+            $('#matchesTable').DataTable({
+                language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json' },
+                order: [[3, 'desc']]
+            });
+
+            // Load tournaments and teams for dropdowns
+            await loadDropdownData();
+        });
+
+        async function loadDropdownData() {
+            try {
+                const [tournamentsResp, teamsResp] = await Promise.all([
+                    fetch('/api/admin/list/tournaments'),
+                    fetch('/api/admin/list/teams')
+                ]);
+
+                tournaments = await tournamentsResp.json();
+                teams = await teamsResp.json();
+
+                populateDropdowns();
+            } catch (error) {
+                console.error('Error loading dropdown data:', error);
+            }
+        }
+
+        function populateDropdowns() {
+            const turnuvaSelect = document.getElementById('turnuvaId');
+            const takim1Select = document.getElementById('takim1Id');
+            const takim2Select = document.getElementById('takim2Id');
+
+            // Populate tournaments
+            tournaments.forEach(t => {
+                const option = new Option(t.isim, t.turnuvaId);
+                turnuvaSelect.add(option);
+            });
+
+            // Populate teams
+            teams.forEach(t => {
+                takim1Select.add(new Option(t.isim, t.takimId));
+                takim2Select.add(new Option(t.isim, t.takimId));
+            });
+        }
+
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Yeni Maç';
+            document.getElementById('matchForm').reset();
+            document.getElementById('matchId').value = '';
+            document.getElementById('matchModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('matchModal').classList.add('hidden');
+        }
+
+        async function editMatch(id) {
+            Swal.fire('Bilgi', 'Düzenleme özelliği yakında eklenecek', 'info');
+        }
+
+        async function deleteMatch(id) {
+            const confirmed = await confirmAction('Bu maçı silmek istediğinizden emin misiniz?');
+            if (!confirmed) return;
+
+            try {
+                const endpoint = isAdmin ? '/Admin/DeleteEntity' : '/Moderator/DeleteEntity';
+                const response = await fetch(endpoint, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entityType: 'matches', id: id })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    if (result.isPending) {
+                        showPendingNotification();
+                    } else {
+                        showSuccess('Maç silindi!');
+                        setTimeout(() => location.reload(), 1500);
+                    }
+                } else {
+                    showError(result.message || 'Bir hata oluştu');
+                }
+            } catch (error) {
+                showError('Bağlantı hatası: ' + error.message);
+            }
+        }
+
+        document.getElementById('matchForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const matchId = document.getElementById('matchId').value;
+            const data = {
+                turnuvaId: parseInt(document.getElementById('turnuvaId').value),
+                takim1Id: parseInt(document.getElementById('takim1Id').value),
+                takim2Id: parseInt(document.getElementById('takim2Id').value),
+                planlananTarih: document.getElementById('planlananTarih').value,
+                format: document.getElementById('format').value,
+                canliYayinUrl: document.getElementById('canliYayinUrl').value || null
+            };
+
+            // Validate different teams
+            if (data.takim1Id === data.takim2Id) {
+                showError('Takımlar farklı olmalıdır');
+                return;
+            }
+
+            try {
+                const endpoint = isAdmin ? '/Admin/CreateEntity' : '/Moderator/CreateEntity';
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entityType: 'matches', data: data })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    closeModal();
+                    
+                    if (result.isPending) {
+                        showPendingNotification();
+                    } else {
+                        showSuccess('Maç oluşturuldu!');
+                        setTimeout(() => location.reload(), 1500);
+                    }
+                } else {
+                    showError(result.message || 'Bir hata oluştu');
+                }
+            } catch (error) {
+                showError('Bağlantı hatası: ' + error.message);
+            }
+        });
+    </script>
+}
