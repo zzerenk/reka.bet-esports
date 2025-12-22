@@ -7,8 +7,6 @@ from dotenv import load_dotenv
 from routes.matches import matches_bp
 from routes.tournaments import tournaments_bp
 from routes.teams import teams_bp
-
-# YENİ IMPORTLAR BURAYA EKLENECEK
 from routes.auth import auth_bp
 from routes.betting import betting_bp
 from routes.users import users_bp
@@ -17,9 +15,13 @@ load_dotenv()
 
 app = Flask(__name__)
 
+# GÜNCELLEME BURADA: 5176 portlarını ekledik
 CORS(app, resources={
     r"/api/*": {
-        "origins": ["http://localhost:5001", "https://localhost:5001"],
+        "origins": [
+            "http://localhost:5001", "https://localhost:5001",
+            "http://localhost:5176", "https://localhost:5176" 
+        ],
         "methods": ["GET", "POST", "PUT", "DELETE"],
         "allow_headers": ["Content-Type", "Authorization"]
     }
@@ -29,8 +31,6 @@ CORS(app, resources={
 app.register_blueprint(matches_bp)
 app.register_blueprint(tournaments_bp)
 app.register_blueprint(teams_bp)
-
-# YENİ BLUEPRINT KAYITLARI
 app.register_blueprint(auth_bp)
 app.register_blueprint(betting_bp)
 app.register_blueprint(users_bp)

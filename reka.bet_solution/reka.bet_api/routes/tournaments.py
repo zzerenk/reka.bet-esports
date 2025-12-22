@@ -3,13 +3,14 @@ from database import get_db_connection
 
 tournaments_bp = Blueprint('tournaments', __name__)
 
+# Tarih formatı: YYYY-MM-DD"T"HH24:MI:SS (C# System.Text.Json ile uyumlu olması için T şart)
+
 # 1. Devam Eden Turnuvalar
 @tournaments_bp.route('/api/tournaments/ongoing', methods=['GET'])
 def get_ongoing_tournaments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # canli_mi = TRUE olanlar
     query = """
         SELECT 
             t.turnuva_id as "turnuvaId",
@@ -17,9 +18,12 @@ def get_ongoing_tournaments():
             o.isim as "oyunAdi",
             l.logo_url as "logo",
             'S-Tier' as "tier",
-            t.baslangic_tarihi as "baslangicTarihi",
-            t.bitis_tarihi as "bitisTarihi",
-            'Devam Ediyor' as "durum"
+            -- ISO FORMAT DÜZELTMESİ
+            TO_CHAR(t.baslangic_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "baslangicTarihi",
+            TO_CHAR(t.bitis_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "bitisTarihi",
+            
+            CASE WHEN t.canli_mi THEN 'Devam Ediyor' ELSE 'Bitti' END as "durum",
+            (SELECT COUNT(*) FROM maclar WHERE turnuva_id = t.turnuva_id) as "toplamMacSayisi"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
@@ -40,7 +44,6 @@ def get_upcoming_tournaments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # Başlangıç tarihi gelecekten büyük olanlar
     query = """
         SELECT 
             t.turnuva_id as "turnuvaId",
@@ -48,9 +51,12 @@ def get_upcoming_tournaments():
             o.isim as "oyunAdi",
             l.logo_url as "logo",
             'A-Tier' as "tier",
-            t.baslangic_tarihi as "baslangicTarihi",
-            t.bitis_tarihi as "bitisTarihi",
-            'Yaklaşan' as "durum"
+            -- ISO FORMAT DÜZELTMESİ
+            TO_CHAR(t.baslangic_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "baslangicTarihi",
+            TO_CHAR(t.bitis_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "bitisTarihi",
+            
+            'Yaklaşan' as "durum",
+            0 as "toplamMacSayisi"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
@@ -66,13 +72,12 @@ def get_upcoming_tournaments():
     conn.close()
     return jsonify(data)
 
-# 3. Biten Turnuvalar (EKSİK OLAN KISIM BUYDU)
+# 3. Biten Turnuvalar
 @tournaments_bp.route('/api/tournaments/recent', methods=['GET'])
 def get_recent_tournaments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # Bitiş tarihi geçmişte kalanlar
     query = """
         SELECT 
             t.turnuva_id as "turnuvaId",
@@ -80,9 +85,12 @@ def get_recent_tournaments():
             o.isim as "oyunAdi",
             l.logo_url as "logo",
             'S-Tier' as "tier",
-            t.baslangic_tarihi as "baslangicTarihi",
-            t.bitis_tarihi as "bitisTarihi",
-            'Bitti' as "durum"
+            -- ISO FORMAT DÜZELTMESİ
+            TO_CHAR(t.baslangic_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "baslangicTarihi",
+            TO_CHAR(t.bitis_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "bitisTarihi",
+            
+            'Bitti' as "durum",
+            (SELECT COUNT(*) FROM maclar WHERE turnuva_id = t.turnuva_id) as "toplamMacSayisi"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
