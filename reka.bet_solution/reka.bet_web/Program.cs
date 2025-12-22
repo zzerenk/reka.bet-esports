@@ -7,6 +7,7 @@ builder.Services.AddControllersWithViews();
 
 // Register HttpClient for API communication
 builder.Services.AddHttpClient<RekaBetApiService>();
+builder.Services.AddHttpClient<AdminApiService>();
 
 // Add session support
 builder.Services.AddDistributedMemoryCache();

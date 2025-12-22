@@ -1,37 +1,191 @@
 using Microsoft.AspNetCore.Mvc;
+using reka.bet_web.Services;
 
 namespace reka.bet_web.Controllers
 {
     public class AdminController : Controller
     {
+        private readonly AdminApiService _adminService;
         private readonly ILogger<AdminController> _logger;
 
-        public AdminController(ILogger<AdminController> logger)
+        public AdminController(AdminApiService adminService, ILogger<AdminController> logger)
         {
+            _adminService = adminService;
             _logger = logger;
         }
 
-        public IActionResult Dashboard()
+        private bool CheckAdminAuth()
         {
-            // Check if user is logged in and is admin
             var userId = HttpContext.Session.GetInt32("UserId");
             var rol = HttpContext.Session.GetString("Rol");
 
             if (!userId.HasValue || rol != "admin")
             {
-                _logger.LogWarning("Unauthorized access attempt to Admin Dashboard by user {UserId} with role {Role}", userId, rol);
-                return RedirectToAction("Login", "Auth");
+                return false;
             }
+            return true;
+        }
 
-            // Pass session data to view
-            ViewBag.UserId = userId.Value;
+        private void SetViewBagUserInfo()
+        {
+            ViewBag.UserId = HttpContext.Session.GetInt32("UserId");
             ViewBag.KullaniciAdi = HttpContext.Session.GetString("KullaniciAdi");
             ViewBag.Email = HttpContext.Session.GetString("Email");
             ViewBag.Bakiye = HttpContext.Session.GetString("Bakiye");
+        }
 
-            _logger.LogInformation("Admin {UserId} accessed admin dashboard", userId.Value);
-
+        public IActionResult Dashboard()
+        {
+            if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");
+            SetViewBagUserInfo();
             return View();
         }
+
+        public async Task<IActionResult> Users()
+        {
+            if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");
+            SetViewBagUserInfo();
+            
+            var users = await _adminService.GetUsersAsync();
+            return View(users);
+        }
+
+        public async Task<IActionResult> Tournaments()
+        {
+            if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");
+            SetViewBagUserInfo();
+            
+            var tournaments = await _adminService.GetTournamentsAsync();
+            return View(tournaments);
+        }
+
+        public async Task<IActionResult> Matches()
+        {
+            if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");
+            SetViewBagUserInfo();
+            
+            var matches = await _adminService.GetMatchesAsync();
+            return View(matches);
+        }
+
+        public async Task<IActionResult> Teams()
+        {
+            if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");
+            SetViewBagUserInfo();
+            
+            var teams = await _adminService.GetTeamsAsync();
+            return View(teams);
+        }
+
+        public async Task<IActionResult> PendingApprovals()
+        {
+            if (!CheckAdminAuth()) return RedirectToAction("Login", "Auth");
+            SetViewBagUserInfo();
+            
+            var pending = await _adminService.GetPendingApprovalsAsync();
+            return View(pending);
+        }
+
+        #region API Actions
+
+        [HttpPost]
+        public async Task<IActionResult> CreateEntity([FromBody] CreateEntityRequest request)
+        {
+            if (!CheckAdminAuth()) return Json(new { success = false, message = "Unauthorized" });
+
+            try
+            {
+                var result = await _adminService.CreateEntityAsync(request.EntityType, request.Data, "admin");
+                return Json(new { success = result.Success, message = result.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating entity");
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateEntity([FromBody] UpdateEntityRequest request)
+        {
+            if (!CheckAdminAuth()) return Json(new { success = false, message = "Unauthorized" });
+
+            try
+            {
+                var result = await _adminService.UpdateEntityAsync(request.EntityType, request.Id, request.Data, "admin");
+                return Json(new { success = result.Success, message = result.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating entity");
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> DeleteEntity([FromBody] DeleteEntityRequest request)
+        {
+            if (!CheckAdminAuth()) return Json(new { success = false, message = "Unauthorized" });
+
+            try
+            {
+                var result = await _adminService.DeleteEntityAsync(request.EntityType, request.Id, "admin");
+                return Json(new { success = result.Success, message = result.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting entity");
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ProcessApproval([FromBody] ApprovalRequest request)
+        {
+            if (!CheckAdminAuth()) return Json(new { success = false, message = "Unauthorized" });
+
+            try
+            {
+                var result = await _adminService.ApproveOrRejectAsync(request.Type, request.Id, request.Decision);
+                return Json(new { success = result.Success, message = result.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error processing approval");
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        #endregion
     }
+
+    #region Request Models
+
+    public class CreateEntityRequest
+    {
+        public string EntityType { get; set; } = string.Empty;
+        public object Data { get; set; } = new object();
+    }
+
+    public class UpdateEntityRequest
+    {
+        public string EntityType { get; set; } = string.Empty;
+        public int Id { get; set; }
+        public object Data { get; set; } = new object();
+    }
+
+    public class DeleteEntityRequest
+    {
+        public string EntityType { get; set; } = string.Empty;
+        public int Id { get; set; }
+    }
+
+    public class ApprovalRequest
+    {
+        public string Type { get; set; } = string.Empty;
+        public int Id { get; set; }
+        public string Decision { get; set; } = string.Empty;
+    }
+
+    #endregion
 }

@@ -24,6 +24,18 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/PendingApprovals.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGVuZGluZ0FwcHJvdmFscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/Tournaments.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVG91cm5hbWVudHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Auth/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -44,12 +56,20 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kZXJhdG9yXFBhbmVsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Moderator/Tournaments.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kZXJhdG9yXFRvdXJuYW1lbnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Profile/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/zerenKavaz_mesudeTürkmen_VTYS_proje/reka.bet-esports/reka.bet_solution/reka.bet_web/Views/Shared/_Navbar.cshtml]

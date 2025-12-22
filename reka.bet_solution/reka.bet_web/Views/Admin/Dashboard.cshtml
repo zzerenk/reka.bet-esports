@@ -1,127 +1,146 @@
 @{
     ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 <div class="space-y-6">
-    <!-- Header -->
+    <!-- Welcome Header -->
     <div class="bg-gradient-to-r from-red-600/20 to-transparent border border-red-600/30 rounded-xl p-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-3xl font-bold text-white font-mono mb-2 flex items-center">
-                    <svg class="w-8 h-8 mr-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
-                    ADMIN DASHBOARD
-                </h1>
-                <p class="text-gray-400">Hoş geldin, <span class="text-white font-semibold">@ViewBag.KullaniciAdi</span></p>
-            </div>
-            <span class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold">ADMIN</span>
-        </div>
+        <h1 class="text-2xl font-bold text-white mb-2">Hoş Geldiniz, @ViewBag.KullaniciAdi!</h1>
+        <p class="text-gray-400">Admin paneline hoş geldiniz. Burada tüm sistemi yönetebilirsiniz.</p>
     </div>
 
-    <!-- Quick Stats -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
         <!-- Total Users -->
         <div class="bg-tungsten border border-white/5 rounded-lg p-6 hover:border-magma/30 transition-all">
-            <div class="flex items-center justify-between mb-2">
-                <span class="text-gray-400 text-sm">Toplam Kullanıcı</span>
-                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-gray-400 text-sm font-semibold">Toplam Kullanıcı</h3>
+                <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                 </svg>
             </div>
-            <p class="text-3xl font-bold text-white font-mono">---</p>
+            <p class="text-3xl font-bold text-white font-mono" id="stat-users">-</p>
+            <p class="text-xs text-gray-500 mt-2">Kayıtlı kullanıcı sayısı</p>
         </div>
 
         <!-- Active Matches -->
         <div class="bg-tungsten border border-white/5 rounded-lg p-6 hover:border-magma/30 transition-all">
-            <div class="flex items-center justify-between mb-2">
-                <span class="text-gray-400 text-sm">Aktif Maçlar</span>
-                <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-gray-400 text-sm font-semibold">Aktif Maçlar</h3>
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
                 </svg>
             </div>
-            <p class="text-3xl font-bold text-white font-mono">---</p>
+            <p class="text-3xl font-bold text-white font-mono" id="stat-matches">-</p>
+            <p class="text-xs text-gray-500 mt-2">Canlı ve yaklaşan maçlar</p>
         </div>
 
-        <!-- Pending Bets -->
+        <!-- Tournaments -->
         <div class="bg-tungsten border border-white/5 rounded-lg p-6 hover:border-magma/30 transition-all">
-            <div class="flex items-center justify-between mb-2">
-                <span class="text-gray-400 text-sm">Bekleyen Kuponlar</span>
-                <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-gray-400 text-sm font-semibold">Turnuvalar</h3>
+                <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                </svg>
+            </div>
+            <p class="text-3xl font-bold text-white font-mono" id="stat-tournaments">-</p>
+            <p class="text-xs text-gray-500 mt-2">Aktif turnuva sayısı</p>
+        </div>
+
+        <!-- Pending Approvals -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-6 hover:border-magma/30 transition-all cursor-pointer" onclick="window.location.href='/Admin/PendingApprovals'">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-gray-400 text-sm font-semibold">Onay Bekleyen</h3>
+                <svg class="w-8 h-8 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
             </div>
-            <p class="text-3xl font-bold text-white font-mono">---</p>
-        </div>
-
-        <!-- Total Revenue -->
-        <div class="bg-tungsten border border-white/5 rounded-lg p-6 hover:border-magma/30 transition-all">
-            <div class="flex items-center justify-between mb-2">
-                <span class="text-gray-400 text-sm">Toplam Gelir</span>
-                <svg class="w-6 h-6 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-            </div>
-            <p class="text-3xl font-bold text-white font-mono">---</p>
+            <p class="text-3xl font-bold text-white font-mono" id="stat-pending">-</p>
+            <p class="text-xs text-gray-500 mt-2">Moderatör istekleri</p>
         </div>
     </div>
 
-    <!-- Admin Actions -->
+    <!-- Quick Actions -->
     <div class="bg-tungsten border border-white/5 rounded-lg p-6">
-        <h2 class="text-xl font-bold text-white mb-4 flex items-center">
-            <svg class="w-6 h-6 mr-2 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            Yönetim İşlemleri
-        </h2>
-
+        <h2 class="text-xl font-bold text-white mb-4">Hızlı İşlemler</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <button class="bg-void/50 hover:bg-void text-center py-4 px-6 rounded-lg border border-white/5 transition-colors flex flex-col items-center space-y-2 text-gray-300 hover:text-white cursor-not-allowed">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            <a href="/Admin/Users" class="flex items-center justify-between p-4 bg-void/50 hover:bg-void rounded-lg border border-white/5 transition-all group">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                    </svg>
+                    <div>
+                        <p class="text-white font-semibold">Kullanıcı Ekle</p>
+                        <p class="text-xs text-gray-400">Yeni kullanıcı oluştur</p>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
-                <span>Kullanıcı Yönetimi</span>
-                <span class="text-xs text-gray-500">Yakında</span>
-            </button>
+            </a>
 
-            <button class="bg-void/50 hover:bg-void text-center py-4 px-6 rounded-lg border border-white/5 transition-colors flex flex-col items-center space-y-2 text-gray-300 hover:text-white cursor-not-allowed">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+            <a href="/Admin/Matches" class="flex items-center justify-between p-4 bg-void/50 hover:bg-void rounded-lg border border-white/5 transition-all group">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <div>
+                        <p class="text-white font-semibold">Maç Ekle</p>
+                        <p class="text-xs text-gray-400">Yeni maç oluştur</p>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
-                <span>Maç Yönetimi</span>
-                <span class="text-xs text-gray-500">Yakında</span>
-            </button>
+            </a>
 
-            <button class="bg-void/50 hover:bg-void text-center py-4 px-6 rounded-lg border border-white/5 transition-colors flex flex-col items-center space-y-2 text-gray-300 hover:text-white cursor-not-allowed">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 00-2-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            <a href="/Admin/PendingApprovals" class="flex items-center justify-between p-4 bg-void/50 hover:bg-void rounded-lg border border-white/5 transition-all group">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="text-white font-semibold">Onayları Gör</p>
+                        <p class="text-xs text-gray-400">Bekleyen istekler</p>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
-                <span>Raporlar</span>
-                <span class="text-xs text-gray-500">Yakında</span>
-            </button>
+            </a>
         </div>
-    </div>
-
-    <!-- Info Alert -->
-    <div class="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
-        <p class="text-blue-400 text-sm flex items-start">
-            <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-            </svg>
-            <span>
-                Admin panel özellikleri şu anda geliştirilme aşamasındadır. Kullanıcı yönetimi, maç yönetimi ve raporlama özellikleri yakında eklenecektir.
-            </span>
-        </p>
-    </div>
-
-    <!-- Back to Home -->
-    <div class="text-center">
-        <a href="/" class="inline-flex items-center px-6 py-3 bg-magma hover:bg-magma/90 text-white font-semibold rounded-lg transition-colors">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-            </svg>
-            Ana Sayfaya Dön
-        </a>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        // Load statistics on page load
+        $(document).ready(async function() {
+            try {
+                // Fetch users
+                const usersResponse = await fetch('/api/admin/list/users');
+                const users = await usersResponse.json();
+                $('#stat-users').text(users.length);
+
+                // Fetch matches
+                const matchesResponse = await fetch('/api/admin/list/matches');
+                const matches = await matchesResponse.json();
+                $('#stat-matches').text(matches.filter(m => m.macDurumu === 'Canli' || m.macDurumu === 'Baslamadi').length);
+
+                // Fetch tournaments
+                const tournamentsResponse = await fetch('/api/admin/list/tournaments');
+                const tournaments = await tournamentsResponse.json();
+                $('#stat-tournaments').text(tournaments.length);
+
+                // Fetch pending approvals
+                const pendingResponse = await fetch('/api/admin/list/pending');
+                const pending = await pendingResponse.json();
+                $('#stat-pending').text(pending.length);
+                $('#pending-count').text(pending.length);
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        });
+    </script>
+}
