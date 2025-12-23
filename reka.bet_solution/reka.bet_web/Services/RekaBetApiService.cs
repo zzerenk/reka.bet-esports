@@ -523,10 +523,103 @@ namespace reka.bet_web.Services
             }
         }
 
+        /// <summary>
+        /// Get tournaments list with filtering and pagination
+        /// </summary>
+        public async Task<TournamentsListResponse> GetTournamentsListAsync(TournamentFilterModel filters)
+        {
+            try
+            {
+                var queryParams = new List<string>();
+                
+                if (filters.Game.HasValue)
+                    queryParams.Add($"game={filters.Game}");
+                if (filters.Organizer.HasValue)
+                    queryParams.Add($"organizer={filters.Organizer}");
+                if (!string.IsNullOrEmpty(filters.Time))
+                    queryParams.Add($"time={filters.Time}");
+                if (!string.IsNullOrEmpty(filters.Search))
+                    queryParams.Add($"search={Uri.EscapeDataString(filters.Search)}");
+                
+                queryParams.Add($"sort_by={filters.SortBy}");
+                queryParams.Add($"sort_order={filters.SortOrder}");
+                queryParams.Add($"page={filters.Page}");
+                queryParams.Add($"limit={filters.Limit}");
+                
+                var queryString = string.Join("&", queryParams);
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/tournaments/list?{queryString}");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var result = JsonSerializer.Deserialize<TournamentsListResponse>(json, options);
+                return result ?? new TournamentsListResponse();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching tournaments list");
+                return new TournamentsListResponse();
+            }
+        }
+
+        /// <summary>
+        /// Get games list for filter dropdown
+        /// </summary>
+        public async Task<List<GameOption>> GetGamesListAsync()
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/games/list");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var games = JsonSerializer.Deserialize<List<GameOption>>(json, options);
+                return games ?? new List<GameOption>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching games list");
+                return new List<GameOption>();
+            }
+        }
+
+        /// <summary>
+        /// Get organizers list for filter dropdown
+        /// </summary>
+        public async Task<List<OrganizerOption>> GetOrganizersListAsync()
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/organizers/list");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var orgs = JsonSerializer.Deserialize<List<OrganizerOption>>(json, options);
+                return orgs ?? new List<OrganizerOption>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching organizers list");
+                return new List<OrganizerOption>();
+            }
+        }
+
         #endregion
     }
 
     #region Request/Response Models
+    
+    // Tournaments List Response
+    public class TournamentsListResponse
+    {
+        public List<TournamentListItem> Tournaments { get; set; } = new();
+        public PaginationInfo Pagination { get; set; } = new();
+    }
 
     public class BetRequest
     {

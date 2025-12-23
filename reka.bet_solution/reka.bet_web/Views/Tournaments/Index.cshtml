@@ -1,0 +1,364 @@
+@using reka.bet_web.ViewModels
+@model reka.bet_web.ViewModels.TournamentsViewModel
+@{
+    ViewData["Title"] = "Turnuvalar";
+}
+
+<!-- Page Header -->
+<div class="mb-6">
+    <h1 class="text-3xl font-bold text-white font-mono">E-SPOR TURNUVALARI</h1>
+    <p class="text-gray-400 mt-2">Tüm e-spor turnuvalarını keşfedin, filtreleyin ve favori etkinliklerinizi takip edin</p>
+</div>
+
+<!-- Main Grid: 70/30 Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
+    
+    <!-- Ana İçerik (70%) -->
+    <div class="lg:col-span-7">
+        
+        <!-- Advanced Filter Section -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-6 mb-6">
+            <form method="get" action="/Tournaments/Index" id="filter-form">
+                
+                <!-- Row 1: Dropdown Filters -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <!-- Game Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Oyun</label>
+                        <select name="Game" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tüm Oyunlar</option>
+                            @foreach (var game in Model.Games)
+                            {
+                                @if (Model.Filters.Game == game.OyunId)
+                                {
+                                    <option value="@game.OyunId" selected>@game.Isim</option>
+                                }
+                                else
+                                {
+                                    <option value="@game.OyunId">@game.Isim</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <!-- Organizer Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Organizatör</label>
+                        <select name="Organizer" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tüm Organizatörler</option>
+                            @foreach (var org in Model.Organizers)
+                            {
+                                @if (Model.Filters.Organizer == org.OrganizatorId)
+                                {
+                                    <option value="@org.OrganizatorId" selected>@org.Isim</option>
+                                }
+                                else
+                                {
+                                    <option value="@org.OrganizatorId">@org.Isim</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <!-- Time Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Zaman</label>
+                        <select name="Time" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tümü</option>
+                            <option value="ongoing" selected="@(Model.Filters.Time == "ongoing")">Devam Edenler</option>
+                            <option value="upcoming" selected="@(Model.Filters.Time == "upcoming")">Yaklaşanlar</option>
+                            <option value="past" selected="@(Model.Filters.Time == "past")">Geçmişte Kalanlar</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Clear Filters -->
+                    <div class="flex items-end">
+                        <a href="/Tournaments/Index" class="w-full bg-void hover:bg-void/70 border border-white/10 rounded-lg px-4 py-2 text-gray-400 hover:text-white text-center transition-colors">
+                            Filtreleri Temizle
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Row 2: Tag Filters (Optional - Can be added later) -->
+                <!-- For now, keeping it simple -->
+                
+            </form>
+        </div>
+        
+        <!-- Toolbar -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-4 mb-4">
+            <div class="flex flex-col md:flex-row items-center gap-4">
+                <!-- Search -->
+                <div class="flex-1 w-full">
+                    <form method="get" action="/Tournaments/Index" class="flex items-center gap-2">
+                        @if (Model.Filters.Game.HasValue)
+                        {
+                            <input type="hidden" name="Game" value="@Model.Filters.Game" />
+                        }
+                        @if (Model.Filters.Organizer.HasValue)
+                        {
+                            <input type="hidden" name="Organizer" value="@Model.Filters.Organizer" />
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Filters.Time))
+                        {
+                            <input type="hidden" name="Time" value="@Model.Filters.Time" />
+                        }
+                        <input type="hidden" name="SortBy" value="@Model.Filters.SortBy" />
+                        <input type="hidden" name="SortOrder" value="@Model.Filters.SortOrder" />
+                        
+                        <input 
+                            type="text" 
+                            name="Search" 
+                            value="@Model.Filters.Search"
+                            placeholder="Turnuva ara..." 
+                            class="flex-1 bg-void border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-magma">
+                        <button type="submit" class="bg-magma hover:bg-magma/90 text-white px-4 py-2 rounded-lg transition-colors">
+                            Ara
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Sort Dropdown -->
+                <div>
+                    <form method="get" action="/Tournaments/Index" id="sort-form">
+                        @if (Model.Filters.Game.HasValue)
+                        {
+                            <input type="hidden" name="Game" value="@Model.Filters.Game" />
+                        }
+                        @if (Model.Filters.Organizer.HasValue)
+                        {
+                            <input type="hidden" name="Organizer" value="@Model.Filters.Organizer" />
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Filters.Time))
+                        {
+                            <input type="hidden" name="Time" value="@Model.Filters.Time" />
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Filters.Search))
+                        {
+                            <input type="hidden" name="Search" value="@Model.Filters.Search" />
+                        }
+                        
+                        <select name="SortBy" onchange="updateSort()" class="bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="event_date_desc" selected="@(Model.Filters.SortBy == "event_date" && Model.Filters.SortOrder == "desc")">Tarih (Yeni→Eski)</option>
+                            <option value="event_date_asc" selected="@(Model.Filters.SortBy == "event_date" && Model.Filters.SortOrder == "asc")">Tarih (Eski→Yeni)</option>
+                            <option value="peak_viewers_desc" selected="@(Model.Filters.SortBy == "peak_viewers" && Model.Filters.SortOrder == "desc")">İzleyici (Çok→Az)</option>
+                            <option value="peak_viewers_asc" selected="@(Model.Filters.SortBy == "peak_viewers" && Model.Filters.SortOrder == "asc")">İzleyici (Az→Çok)</option>
+                        </select>
+                        <input type="hidden" name="sort_by_hidden" id="sort_by_hidden" value="@Model.Filters.SortBy" />
+                        <input type="hidden" name="sort_order_hidden" id="sort_order_hidden" value="@Model.Filters.SortOrder" />
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Grid -->
+        <div class="bg-tungsten border border-white/5 rounded-lg overflow-hidden">
+            <!-- Headers -->
+            <div class="grid grid-cols-12 gap-4 px-6 py-3 bg-void/50 border-b border-white/5 text-xs font-semibold text-gray-400 uppercase">
+                <div class="col-span-5">Turnuva</div>
+                <div class="col-span-2 text-center">Peak İzleyici</div>
+                <div class="col-span-3 text-center">Süre</div>
+                <div class="col-span-2 text-center">Durum</div>
+            </div>
+            
+            <!-- Rows -->
+            @if (Model.Tournaments != null && Model.Tournaments.Any())
+            {
+                @foreach (var tournament in Model.Tournaments)
+                {
+                    <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-white/5 hover:bg-void/30 transition-colors">
+                        <!-- Tournament Info -->
+                        <div class="col-span-5 flex items-center gap-3">
+                            <div class="w-12 h-12 bg-void rounded flex items-center justify-center flex-shrink-0">
+                                @if (!string.IsNullOrEmpty(tournament.Logo))
+                                {
+                                    <img src="@tournament.Logo" alt="@tournament.OyunAdi" class="w-10 h-10 object-contain" />
+                                }
+                                else
+                                {
+                                    <span class="text-magma font-bold">@tournament.OyunAdi.Substring(0, 1)</span>
+                                }
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-white text-sm truncate">@tournament.TurnuvaAdi</h3>
+                                <p class="text-xs text-gray-400 truncate">@tournament.OyunAdi • @tournament.Organizator</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Peak Viewers -->
+                        <div class="col-span-2 flex items-center justify-center">
+                            <span class="font-mono font-bold text-magma">@(tournament.PeakIzleyici / 1000)K</span>
+                        </div>
+                        
+                        <!-- Airtime -->
+                        <div class="col-span-3 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-sm text-white">@tournament.BaslangicTarihi.ToString("dd MMM")</div>
+                                <div class="text-xs text-gray-500">@tournament.BitisTarihi.ToString("dd MMM yyyy")</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Status -->
+                        <div class="col-span-2 flex items-center justify-center">
+                            @if (tournament.Durum == "Devam Ediyor")
+                            {
+                                <span class="bg-magma/20 text-magma text-xs px-3 py-1 rounded-full font-semibold">CANLI</span>
+                            }
+                            else if (tournament.Durum == "Yaklaşan")
+                            {
+                                <span class="bg-blue-500/20 text-blue-400 text-xs px-3 py-1 rounded-full font-semibold">YAKINDA</span>
+                            }
+                            else
+                            {
+                                <span class="bg-gray-500/20 text-gray-400 text-xs px-3 py-1 rounded-full font-semibold">BİTTİ</span>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-12">
+                    <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <p class="text-gray-400">Turnuva bulunamadı</p>
+                </div>
+            }
+        </div>
+        
+        <!-- Pagination -->
+        @if (Model.Pagination != null && Model.Pagination.TotalPages > 1)
+        {
+            <div class="flex items-center justify-between mt-6">
+                <div class="text-sm text-gray-400">
+                    Toplam @Model.Pagination.TotalCount turnuva (Sayfa @Model.Pagination.Page / @Model.Pagination.TotalPages)
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    @if (Model.Pagination.Page > 1)
+                    {
+                        <a href="?@GetQueryString(Model.Filters, Model.Pagination.Page - 1)" 
+                           class="bg-void hover:bg-void/70 border border-white/10 text-white px-4 py-2 rounded-lg transition-colors">
+                            ← Önceki
+                        </a>
+                    }
+                    
+                    <span class="text-gray-400 px-4">@Model.Pagination.Page</span>
+                    
+                    @if (Model.Pagination.Page < Model.Pagination.TotalPages)
+                    {
+                        <a href="?@GetQueryString(Model.Filters, Model.Pagination.Page + 1)" 
+                           class="bg-magma hover:bg-magma/90 text-white px-4 py-2 rounded-lg transition-colors">
+                            Sonraki →
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+        
+    </div>
+    
+    <!-- Sidebar (30%) -->
+    <div class="lg:col-span-3 space-y-6">
+        
+        <!-- Promo Widget -->
+        <div class="bg-gradient-to-br from-magma/20 to-transparent border border-magma/30 rounded-lg p-6 text-center">
+            <h3 class="text-2xl font-bold text-white mb-2">E-Spor Dünyası</h3>
+            <p class="text-gray-300 text-sm mb-4">En büyük turnuvaları takip edin!</p>
+            <a href="/Tournaments/Index?Time=ongoing" class="inline-block bg-magma hover:bg-magma/90 text-white font-bold px-6 py-2 rounded-lg transition-all">
+                Canlı Etkinlikler
+            </a>
+        </div>
+        
+        <!-- Stats Summary -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+            <h3 class="text-lg font-bold text-white mb-4">
+                Esports @DateTime.Now.ToString("MMMM yyyy")
+            </h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-400">Toplam Turnuva:</span>
+                    <span class="text-white font-bold">@(Model.Pagination?.TotalCount ?? 0)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-400">Devam Eden:</span>
+                    <span class="text-magma font-bold">@Model.Tournaments.Count(t => t.Durum == "Devam Ediyor")</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Yaklaşan Maçlar -->
+        @if (Model.UpcomingMatches != null && Model.UpcomingMatches.Any())
+        {
+            <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-bold text-white">Yaklaşan Maçlar</h2>
+                </div>
+                <div class="space-y-3">
+                    @foreach (var match in Model.UpcomingMatches.Take(3))
+                    {
+                        <div class="p-3 bg-void/50 rounded">
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="text-gray-400 truncate flex-1">@match.LigAdi</span>
+                                <span class="text-gray-500 ml-2">@match.PlanlananTarih.ToString("dd.MM HH:mm")</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-semibold">@match.Takim1Adi</span>
+                                <span class="text-gray-500 text-xs">vs</span>
+                                <span class="text-white text-sm font-semibold">@match.Takim2Adi</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        
+    </div>
+    
+</div>
+
+@functions {
+    string GetQueryString(TournamentFilterModel filters, int page)
+    {
+        var queryParams = new List<string>();
+        
+        if (filters.Game.HasValue)
+            queryParams.Add($"Game={filters.Game}");
+        if (filters.Organizer.HasValue)
+            queryParams.Add($"Organizer={filters.Organizer}");
+        if (!string.IsNullOrEmpty(filters.Time))
+            queryParams.Add($"Time={filters.Time}");
+        if (!string.IsNullOrEmpty(filters.Search))
+            queryParams.Add($"Search={Uri.EscapeDataString(filters.Search)}");
+        
+        queryParams.Add($"SortBy={filters.SortBy}");
+        queryParams.Add($"SortOrder={filters.SortOrder}");
+        queryParams.Add($"Page={page}");
+        
+        return string.Join("&", queryParams);
+    }
+}
+
+<script>
+function updateSort() {
+    const select = document.querySelector('select[name="SortBy"]');
+    const selectedValue = select.value;
+    const [sortBy, sortOrder] = selectedValue.split('_');
+    
+    const form = document.getElementById('sort-form');
+    const sortByInput = document.createElement('input');
+    sortByInput.type = 'hidden';
+    sortByInput.name = 'SortBy';
+    sortByInput.value = sortBy;
+    
+    const sortOrderInput = document.createElement('input');
+    sortOrderInput.type = 'hidden';
+    sortOrderInput.name = 'SortOrder';
+    sortOrderInput.value = sortOrder;
+    
+    form.appendChild(sortByInput);
+    form.appendChild(sortOrderInput);
+    form.submit();
+}
+</script>
