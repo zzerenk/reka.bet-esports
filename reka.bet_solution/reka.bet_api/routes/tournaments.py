@@ -8,8 +8,12 @@ tournaments_bp = Blueprint('tournaments', __name__)
 # 1. Devam Eden Turnuvalar
 @tournaments_bp.route('/api/tournaments/ongoing', methods=['GET'])
 def get_ongoing_tournaments():
+    from flask import request
     conn = get_db_connection()
     cursor = conn.cursor()
+    
+    # sort_by parametresi: 'viewers' ise izleyiciye göre sırala
+    sort_by = request.args.get('sort_by', 'date')
     
     query = """
         SELECT 
@@ -23,13 +27,14 @@ def get_ongoing_tournaments():
             TO_CHAR(t.bitis_tarihi, 'YYYY-MM-DD"T"HH24:MI:SS') as "bitisTarihi",
             
             CASE WHEN t.canli_mi THEN 'Devam Ediyor' ELSE 'Bitti' END as "durum",
-            (SELECT COUNT(*) FROM maclar WHERE turnuva_id = t.turnuva_id) as "toplamMacSayisi"
+            (SELECT COUNT(*) FROM maclar WHERE turnuva_id = t.turnuva_id) as "toplamMacSayisi",
+            COALESCE(t.peak_izleyici, 0) as "peakIzleyici"
         FROM turnuvalar t
         JOIN seriler s ON t.seri_id = s.seri_id
         JOIN ligler l ON s.lig_id = l.lig_id
         JOIN oyunlar o ON l.oyun_id = o.oyun_id
         WHERE t.canli_mi = TRUE
-        ORDER BY t.baslangic_tarihi DESC
+        ORDER BY """ + ("t.peak_izleyici DESC" if sort_by == 'viewers' else "t.baslangic_tarihi DESC") + """
     """
     
     cursor.execute(query)

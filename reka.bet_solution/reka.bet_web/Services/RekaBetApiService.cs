@@ -454,6 +454,75 @@ namespace reka.bet_web.Services
             }
         }
 
+        /// <summary>
+        /// Get top organizations by tournament count
+        /// </summary>
+        public async Task<List<OrganizationViewModel>> GetTopOrganizationsAsync(int limit = 5)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/organizations/top?limit={limit}");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var orgs = JsonSerializer.Deserialize<List<OrganizationViewModel>>(json, options);
+                return orgs ?? new List<OrganizationViewModel>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching top organizations");
+                return new List<OrganizationViewModel>();
+            }
+        }
+
+        /// <summary>
+        /// Get top games by peak viewers
+        /// </summary>
+        public async Task<List<GameViewModel>> GetTopGamesAsync(int limit = 5)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/games/top?limit={limit}");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var games = JsonSerializer.Deserialize<List<GameViewModel>>(json, options);
+                return games ?? new List<GameViewModel>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching top games");
+                return new List<GameViewModel>();
+            }
+        }
+
+        /// <summary>
+        /// Get upcoming matches
+        /// </summary>
+        public async Task<List<UpcomingMatchViewModel>> GetUpcomingMatchesAsync(int limit = 10)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/matches/upcoming?limit={limit}");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var matches = JsonSerializer.Deserialize<List<UpcomingMatchViewModel>>(json, options);
+                return matches ?? new List<UpcomingMatchViewModel>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching upcoming matches");
+                return new List<UpcomingMatchViewModel>();
+            }
+        }
+
         #endregion
     }
 
