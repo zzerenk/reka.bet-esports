@@ -130,106 +130,90 @@ def admin_list(entity_type):
 # =======================================================
 @admin_bp.route('/api/admin/crud/<string:entity_type>', methods=['POST', 'PUT', 'DELETE'])
 def admin_crud(entity_type):
-    # 1. Yetki Kontrolü
+    # Yetki Kontrolü
     if not check_role(['admin']): 
         return jsonify({'message': 'Yetkisiz'}), 403
     
-    # 2. Veri Okuma
-    # Frontend bazen { data: { ... } } bazen direkt { ... } gönderir, ikisini de yakalıyoruz
+    # Veri Hazırlığı
     raw_data = request.json or {}
     data = raw_data.get('data', raw_data) 
-    
-    # ID'yi güvenli şekilde al (Dışarıda veya içeride olabilir)
     item_id = raw_data.get('id') or data.get('id')
-    
     method = request.method
+    
     conn = get_db_connection()
     cursor = conn.cursor()
-    
-    # Yardımcı: Boş string gelen tarihleri None (NULL) yapar
-    def clean_val(val):
-        return None if val == "" else val
 
     try:
-        # --- USERS ---
+        # Yardımcı fonksiyon try bloğunun hemen başında (SyntaxError çözümü)
+        def clean_val(val):
+            return None if val == "" or val == "null" else val
+
+        # --- DELETE (HARD DELETE) ---
+        if method == 'DELETE':
+            if not item_id:
+                return jsonify({'success': False, 'message': 'ID parametresi eksik'}), 400
+                
+            if entity_type in ['users', 'user']:
+                cursor.execute("SELECT sp_admin_delete_user(%s)", (item_id,))
+            elif entity_type in ['tournaments', 'tournament']:
+                cursor.execute("SELECT sp_delete_tournament('admin', %s)", (item_id,))
+            elif entity_type in ['teams', 'team']:
+                cursor.execute("SELECT sp_delete_team('admin', %s)", (item_id,))
+            elif entity_type in ['matches', 'match']:
+                cursor.execute("SELECT sp_delete_match('admin', %s)", (item_id,))
+            
+            conn.commit() # Değişikliği kalıcı hale getir
+            return jsonify({'success': True, 'message': f'{entity_type} kalıcı olarak silindi'})
+
+        # --- POST / PUT (EKLEME VE GÜNCELLEME) ---
         if entity_type in ['users', 'user']:
-            if method == 'POST': 
+            if method == 'POST':
                 cursor.execute("SELECT sp_admin_create_user(%s, %s, %s, %s, %s, %s)", 
                               (data.get('kullanici_adi'), data.get('email'), data.get('sifre'), 
                                data.get('rol'), 'standart', data.get('bakiye') or 0))
-            elif entity_type in ['users', 'user'] and method == 'PUT':
-             cursor.execute("SELECT sp_admin_update_user(%s, %s, %s, %s, %s, %s, %s)",
-                           (item_id, 
-                            data.get('email'), 
-                            data.get('rol'), 
-                            'standart', 
-                            data.get('aktif_mi'),
-                            data.get('kullanici_adi'), # Yeni
-                            data.get('bakiye')))       # Yeni
-            elif method == 'DELETE': 
-                # SQL Fonksiyon ismini düzelttik: sp_admin_delete_user
-                cursor.execute("SELECT sp_admin_delete_user(%s)", (item_id,))
-                
+            elif method == 'PUT':
+                cursor.execute("SELECT sp_admin_update_user(%s, %s, %s, %s, %s, %s, %s)",
+                              (item_id, data.get('email'), data.get('rol'), 'standart', 
+                               data.get('aktif_mi'), data.get('kullanici_adi'), data.get('bakiye')))
 
-        # --- TURNUVALAR ---
         elif entity_type in ['tournaments', 'tournament']:
             if method == 'POST':
-                # DÜZELTME: Sabit 1 yerine frontend'den gelen seriId kullanılıyor
                 cursor.execute("SELECT sp_create_tournament('admin', %s, %s, %s, %s)", 
                               (data.get('seriId'), data.get('isim'), 
-                               clean_val(data.get('baslangicTarihi')), 
-                               clean_val(data.get('bitisTarihi'))))
-            elif entity_type in ['tournaments', 'tournament'] and method == 'PUT':
-             cursor.execute("SELECT sp_update_tournament('admin', %s, %s, %s, %s, %s)", 
-                           (item_id, 
-                            data.get('isim'),
-                            data.get('seriId'),          # Yeni (Dropdown'dan)
-                            clean_val(data.get('baslangicTarihi')), 
-                            clean_val(data.get('bitisTarihi'))))
-            elif method == 'DELETE':
-                cursor.execute("SELECT sp_delete_tournament('admin', %s)", (item_id,))
+                               clean_val(data.get('baslangicTarihi')), clean_val(data.get('bitisTarihi'))))
+            elif method == 'PUT':
+                cursor.execute("SELECT sp_update_tournament('admin', %s, %s, %s, %s, %s)", 
+                              (item_id, data.get('isim'), data.get('seriId'),
+                               clean_val(data.get('baslangicTarihi')), clean_val(data.get('bitisTarihi'))))
 
-        # --- TAKIMLAR ---
         elif entity_type in ['teams', 'team']:
             if method == 'POST':
                 cursor.execute("SELECT sp_create_team('admin', %s, %s, %s)", 
                               (data.get('isim'), data.get('kisaltma'), data.get('logoUrl')))
-            elif entity_type in ['teams', 'team'] and method == 'PUT':
-             cursor.execute("SELECT sp_update_team('admin', %s, %s, %s, %s)", 
-                           (item_id, 
-                            data.get('isim'), 
-                            data.get('logoUrl'),
-                            data.get('kisaltma'))) # Yeni
-            elif method == 'DELETE':
-                cursor.execute("SELECT sp_delete_team('admin', %s)", (item_id,))
+            elif method == 'PUT':
+                cursor.execute("SELECT sp_update_team('admin', %s, %s, %s, %s)", 
+                              (item_id, data.get('isim'), data.get('logoUrl'), data.get('kisaltma')))
 
-        # --- MAÇLAR ---
         elif entity_type in ['matches', 'match']:
             if method == 'POST':
                 cursor.execute("SELECT sp_create_match('admin', %s, %s, %s, %s, %s)", 
                               (data.get('turnuvaId'), data.get('takim1Id'), data.get('takim2Id'), 
                                clean_val(data.get('planlananTarih')), data.get('format')))
-            elif entity_type in ['matches', 'match'] and method == 'PUT':
-             cursor.execute("SELECT sp_update_match('admin', %s, %s, %s, %s, %s, %s, %s)", 
-                           (item_id,
-                            data.get('turnuvaId'),
-                            data.get('takim1Id'),
-                            data.get('takim2Id'),
-                            clean_val(data.get('planlananTarih')),
-                            data.get('format'),
-                            data.get('canliYayinUrl')))
-            elif method == 'DELETE':
-                cursor.execute("SELECT sp_delete_match('admin', %s)", (item_id,))
+            elif method == 'PUT':
+                cursor.execute("SELECT sp_update_match('admin', %s, %s, %s, %s, %s, %s, %s)", 
+                              (item_id, data.get('turnuvaId'), data.get('takim1Id'), data.get('takim2Id'),
+                               clean_val(data.get('planlananTarih')), data.get('format'), data.get('canliYayinUrl')))
 
         conn.commit()
         return jsonify({'success': True, 'message': 'İşlem başarılı'})
 
     except Exception as e:
         conn.rollback()
-        print(f"CRUD Error ({entity_type} - {method}): {e}") # Hatayı konsola yazdır
+        print(f"DEBUG CRUD ERROR: {str(e)}")
         return jsonify({'success': False, 'message': str(e)}), 500
     finally:
-        cursor.close(); conn.close()
+        cursor.close()
+        conn.close()
 
 # ONAY İŞLEMİ
 @admin_bp.route('/api/admin/approve', methods=['POST'])
@@ -240,7 +224,9 @@ def approve_item():
     table_map = {'tournaments': 'turnuvalar', 'matches': 'maclar', 'teams': 'takimlar'}
     table_name = table_map.get(data.get('type'), data.get('type'))
     item_id = data.get('id')
-    id_col = "turnuva_id" if "turnuva" in table_name else "mac_id" if "mac" in table_name else "takim_id"
+    id_col = "turnuva_id" if table_name == "turnuvalar" else \
+         "mac_id" if table_name == "maclar" else \
+         "takim_id" if table_name == "takimlar" else "user_id"
     
     conn = get_db_connection(); cursor = conn.cursor()
     try:

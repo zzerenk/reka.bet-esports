@@ -311,16 +311,7 @@ $$ LANGUAGE plpgsql;
 
 
 -- DELETE
-CREATE OR REPLACE FUNCTION sp_delete_tournament(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
-BEGIN
-    IF p_role = 'admin' THEN
-        UPDATE turnuvalar SET aktif_mi = FALSE WHERE turnuva_id = p_id;
-    ELSE
-        UPDATE turnuvalar SET aktif_mi = FALSE, onay_durumu = 'Beklemede' WHERE turnuva_id = p_id;
-    END IF;
-    RETURN FOUND;
-END;
-$$ LANGUAGE plpgsql;
+
 
 -- ---------------------------------------------------------
 -- C. TAKIM CRUD
@@ -341,16 +332,7 @@ $$ LANGUAGE plpgsql;
 
 
 -- DELETE
-CREATE OR REPLACE FUNCTION sp_delete_team(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
-BEGIN
-    IF p_role = 'admin' THEN
-        UPDATE takimlar SET aktif_mi = FALSE WHERE takim_id = p_id;
-    ELSE
-        UPDATE takimlar SET aktif_mi = FALSE, onay_durumu = 'Beklemede' WHERE takim_id = p_id;
-    END IF;
-    RETURN FOUND;
-END;
-$$ LANGUAGE plpgsql;
+
 
 -- ---------------------------------------------------------
 -- D. OYUNCU CRUD
@@ -396,17 +378,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- DELETE
-CREATE OR REPLACE FUNCTION sp_delete_match(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
-BEGIN
-    IF p_role = 'admin' THEN
-        UPDATE maclar SET aktif_mi = FALSE WHERE mac_id = p_id;
-    ELSE
-        UPDATE maclar SET aktif_mi = FALSE, onay_durumu = 'Beklemede' WHERE mac_id = p_id;
-    END IF;
-    RETURN FOUND;
-END;
-$$ LANGUAGE plpgsql;
+
 
 -- MAÇ SONUÇLANDIRMA (Finalize)
 CREATE OR REPLACE FUNCTION sp_finalize_match(p_mac_id INT, p_kazanan_takim_id INT) RETURNS BOOLEAN AS $$
@@ -564,10 +536,15 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION sp_admin_delete_user(p_user_id INT)
 RETURNS BOOLEAN AS $$
 BEGIN
-    -- 'aktif_mi = false' DEĞİL, direkt 'DELETE' komutu:
+    -- Önce alt tablolardaki bağımlılıkları temizle
+    DELETE FROM cuzdan_hareketleri WHERE user_id = p_user_id;
+    
+    -- Kuponları silerken kupon_detaylari tablosu ON DELETE CASCADE olduğu için otomatik silinir
+    DELETE FROM kuponlar WHERE user_id = p_user_id;
+    
+    -- Şimdi kullanıcıyı silebilirsin
     DELETE FROM users WHERE user_id = p_user_id;
     
-    -- İşlem başarılıysa TRUE döner
     RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql;
@@ -667,5 +644,63 @@ BEGIN
         canli_yayin_url = COALESCE(p_url, canli_yayin_url)
     WHERE mac_id = p_mac_id;
     RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION sp_delete_tournament(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
+BEGIN
+    IF p_role = 'admin' THEN
+        -- Turnuvaya bağlı tüm maçları sil (FK hatalarını önlemek için)
+        DELETE FROM maclar WHERE turnuva_id = p_id;
+        -- Turnuva istatistiklerini ve puan durumunu sil
+        DELETE FROM oyuncu_istatistikleri WHERE turnuva_id = p_id;
+        DELETE FROM puan_durumu WHERE turnuva_id = p_id;
+        -- Takım eşleşmelerini sil
+        DELETE FROM turnuva_takimlari WHERE turnuva_id = p_id;
+        -- Turnuvayı sil
+        DELETE FROM turnuvalar WHERE turnuva_id = p_id;
+        RETURN FOUND;
+    END IF;
+    RETURN FALSE;
+END;
+$$ LANGUAGE plpgsql;
+
+-- [6] TAKIM SİL (HARD DELETE)
+CREATE OR REPLACE FUNCTION sp_delete_team(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
+BEGIN
+    IF p_role = 'admin' THEN
+        -- Önce takıma bağlı oyuncu transfer geçmişini temizle
+        DELETE FROM oyuncu_transfer_gecmisi WHERE eski_takim_id = p_id OR yeni_takim_id = p_id;
+        -- Oyuncuların takım referansını kaldır (veya oyuncuları sil)
+        UPDATE oyuncular SET suanki_takim_id = NULL WHERE suanki_takim_id = p_id;
+        -- Takımın maçlarını sil (Yukarıdaki fonksiyonu tetikler veya manuel siler)
+        DELETE FROM maclar WHERE takim1_id = p_id OR takim2_id = p_id;
+        -- Puan durumunu temizle
+        DELETE FROM puan_durumu WHERE takim_id = p_id;
+        -- Turnuva eşleşmesini sil
+        DELETE FROM turnuva_takimlari WHERE takim_id = p_id;
+        -- Takımı sil
+        DELETE FROM takimlar WHERE takim_id = p_id;
+        RETURN FOUND;
+    END IF;
+    RETURN FALSE;
+END;
+$$ LANGUAGE plpgsql;
+
+-- [10] MAÇ SİL (HARD DELETE)
+CREATE OR REPLACE FUNCTION sp_delete_match(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
+BEGIN
+    IF p_role = 'admin' THEN
+        -- Maça bağlı bahis detaylarını kuponlardan temizle
+        DELETE FROM kupon_detaylari WHERE bahis_id IN (SELECT bahis_id FROM mac_bahisleri WHERE mac_id = p_id);
+        -- Maça bağlı bahisleri sil
+        DELETE FROM mac_bahisleri WHERE mac_id = p_id;
+        -- Maçtaki oyuncu skorlarını sil
+        DELETE FROM mac_oyuncu_skorlari WHERE mac_id = p_id;
+        -- Maçı sil
+        DELETE FROM maclar WHERE mac_id = p_id;
+        RETURN FOUND;
+    END IF;
+    RETURN FALSE;
 END;
 $$ LANGUAGE plpgsql;

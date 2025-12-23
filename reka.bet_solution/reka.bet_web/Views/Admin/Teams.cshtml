@@ -137,7 +137,7 @@
         async function deleteTeam(id) {
             if (!await confirmAction('Silmek istediğinize emin misiniz?')) return;
             try {
-                const endpoint = isAdmin ? '/Admin/DeleteEntity' : '/Moderator/DeleteEntity';
+                const endpoint =  '/Admin/DeleteEntity';
                 const response = await fetch(endpoint, {
                     method: 'DELETE', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ entityType: 'teams', id: id })
