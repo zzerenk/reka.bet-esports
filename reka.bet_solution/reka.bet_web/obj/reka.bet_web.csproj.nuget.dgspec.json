@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj": {}
+    "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj": {
+    "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
+        "projectUniqueName": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
         "projectName": "reka.bet_web",
-        "projectPath": "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
-        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ASUS\\Source\\Repos\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\obj\\",
+        "projectPath": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\reka.bet_web.csproj",
+        "packagesPath": "C:\\Users\\zeren\\.nuget\\packages\\",
+        "outputPath": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\zeren\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -44,7 +44,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -68,7 +68,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

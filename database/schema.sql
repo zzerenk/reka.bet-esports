@@ -491,10 +491,14 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- 5. SİLME (Soft)
-CREATE OR REPLACE FUNCTION sp_admin_delete_user(p_user_id INT) RETURNS BOOLEAN AS $$
+-- Bu fonksiyon backend'den çağrılacak ve gerçek silme yapacak
+CREATE OR REPLACE FUNCTION sp_admin_delete_user(p_user_id INT)
+RETURNS BOOLEAN AS $$
 BEGIN
-    UPDATE users SET aktif_mi = FALSE WHERE user_id = p_user_id;
+    -- 'aktif_mi = false' DEĞİL, direkt 'DELETE' komutu:
+    DELETE FROM users WHERE user_id = p_user_id;
+    
+    -- İşlem başarılıysa TRUE döner
     RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql;

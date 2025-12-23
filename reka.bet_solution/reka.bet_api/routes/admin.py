@@ -169,6 +169,7 @@ def admin_crud(entity_type):
             elif method == 'DELETE': 
                 # SQL Fonksiyon ismini düzelttik: sp_admin_delete_user
                 cursor.execute("SELECT sp_admin_delete_user(%s)", (item_id,))
+                
 
         # --- TURNUVALAR ---
         elif entity_type in ['tournaments', 'tournament']:

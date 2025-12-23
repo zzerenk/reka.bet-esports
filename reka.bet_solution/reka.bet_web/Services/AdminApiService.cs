@@ -224,11 +224,15 @@ namespace reka.bet_web.Services
     public class MatchDto
     {
         [JsonPropertyName("mac_id")] public int MacId { get; set; }
+        [JsonPropertyName("turnuva_id")] public int TurnuvaId { get; set; }
         [JsonPropertyName("turnuva_adi")] public string? TurnuvaAdi { get; set; }
+        [JsonPropertyName("takim1_id")] public int Takim1Id { get; set; }
         [JsonPropertyName("takim1_adi")] public string? Takim1Adi { get; set; }
+        [JsonPropertyName("takim2_id")] public int Takim2Id { get; set; }
         [JsonPropertyName("takim2_adi")] public string? Takim2Adi { get; set; }
         [JsonPropertyName("planlanan_tarih")] public DateTime PlanlananTarih { get; set; }
         [JsonPropertyName("mac_durumu")] public string MacDurumu { get; set; } = "";
+        [JsonPropertyName("format")] public string? Format { get; set; }
         [JsonPropertyName("onay_durumu")] public string OnayDurumu { get; set; } = "";
         [JsonPropertyName("canli_yayin_url")] public string? CanliYayinUrl { get; set; }
     }
