@@ -609,10 +609,107 @@ namespace reka.bet_web.Services
             }
         }
 
+        /// <summary>
+        /// Get matches list with 5 filters and pagination
+        /// </summary>
+        public async Task<MatchesListResponse> GetMatchesListAsync(MatchFilterModel filters)
+        {
+            try
+            {
+                var queryParams = new List<string>();
+                
+                if (filters.Game.HasValue)
+                    queryParams.Add($"game={filters.Game}");
+                if (!string.IsNullOrEmpty(filters.TeamCountry))
+                    queryParams.Add($"team_country={Uri.EscapeDataString(filters.TeamCountry)}");
+                if (filters.Team.HasValue)
+                    queryParams.Add($"team={filters.Team}");
+                if (filters.RivalTeam.HasValue)
+                    queryParams.Add($"rival_team={filters.RivalTeam}");
+                
+                queryParams.Add($"time={filters.Time}");
+                if (!string.IsNullOrEmpty(filters.TimeRange))
+                    queryParams.Add($"time_range={filters.TimeRange}");
+                
+                queryParams.Add($"sort_by={filters.SortBy}");
+                queryParams.Add($"sort_order={filters.SortOrder}");
+                queryParams.Add($"page={filters.Page}");
+                queryParams.Add($"limit={filters.Limit}");
+                
+                var queryString = string.Join("&", queryParams);
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/matches/list?{queryString}");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var result = JsonSerializer.Deserialize<MatchesListResponse>(json, options);
+                return result ?? new MatchesListResponse();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching matches list");
+                return new MatchesListResponse();
+            }
+        }
+
+        /// <summary>
+        /// Get teams list for filter dropdown
+        /// </summary>
+        public async Task<List<TeamOption>> GetTeamsListAsync()
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/teams/list");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var teams = JsonSerializer.Deserialize<List<TeamOption>>(json, options);
+                return teams ?? new List<TeamOption>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching teams list");
+                return new List<TeamOption>();
+            }
+        }
+
+        /// <summary>
+        /// Get top matches by viewer count
+        /// </summary>
+        public async Task<List<TopMatchItem>> GetTopMatchesAsync(int limit = 5)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_apiBaseUrl}/matches/top?limit={limit}");
+                response.EnsureSuccessStatusCode();
+
+                var json = await response.Content.ReadAsStringAsync();
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                
+                var topMatches = JsonSerializer.Deserialize<List<TopMatchItem>>(json, options);
+                return topMatches ?? new List<TopMatchItem>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching top matches");
+                return new List<TopMatchItem>();
+            }
+        }
+
         #endregion
     }
 
     #region Request/Response Models
+    
+    // Matches List Response
+    public class MatchesListResponse
+    {
+        public List<MatchListItem> Matches { get; set; } = new();
+        public MatchPaginationInfo Pagination { get; set; } = new();
+    }
     
     // Tournaments List Response
     public class TournamentsListResponse
