@@ -5,7 +5,6 @@
 }
 
 <div class="space-y-6">
-    <!-- Header -->
     <div class="flex items-center justify-between">
         <h1 class="text-2xl font-bold text-white">Kullanıcı Yönetimi</h1>
         <button onclick="openCreateUserModal()" class="bg-magma hover:bg-magma/90 text-white px-6 py-2 rounded-lg font-semibold transition-colors flex items-center space-x-2">
@@ -16,7 +15,6 @@
         </button>
     </div>
 
-    <!-- Users Table -->
     <div class="bg-tungsten border border-white/5 rounded-lg p-6">
         <table id="usersTable" class="w-full display">
             <thead>
@@ -43,9 +41,9 @@
                                 @user.Rol.ToUpper()
                             </span>
                         </td>
-                        <td class="font-mono">@user.CuzdanBakiyesi.ToString("N2") TL</td>
+                        <td class="font-mono">@((user.CuzdanBakiyesi ?? 0).ToString("N2")) TL</td>
                         <td>
-                            @if (user.AktifMi)
+                            @if (user.AktifMi == true)
                             {
                                 <span class="px-2 py-1 rounded text-xs font-bold bg-green-500/20 text-green-400">AKTİF</span>
                             }
@@ -54,15 +52,18 @@
                                 <span class="px-2 py-1 rounded text-xs font-bold bg-red-500/20 text-red-400">PASIF</span>
                             }
                         </td>
-                        <td>@user.KayitTarihi.ToString("dd.MM.yyyy")</td>
+                        <td>@(user.KayitTarihi.HasValue? user.KayitTarihi.Value.ToString("dd.MM.yyyy") : "-")</td>
                         <td>
                             <div class="flex space-x-2">
-                                <button onclick="editUser(@user.UserId)" class="text-blue-400 hover:text-blue-300" title="Düzenle">
+                                <button onclick="editUser(@user.UserId, '@user.KullaniciAdi', '@user.Email', '@user.Rol', '@((user.CuzdanBakiyesi ?? 0).ToString("N2"))')"
+                                        class="text-blue-400 hover:text-blue-300" title="Düzenle">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                     </svg>
                                 </button>
-                                <button onclick="toggleUserStatus(@user.UserId, @user.AktifMi.ToString().ToLower())" class="text-yellow-400 hover:text-yellow-300" title="@(user.AktifMi ? "Pasife Al" : "Aktif Et")">
+
+                                <button onclick="toggleUserStatus(@user.UserId, @((user.AktifMi == true).ToString().ToLower()))"
+                                        class="text-yellow-400 hover:text-yellow-300" title="@(user.AktifMi == true ? "Pasife Al" : "Aktif Et")">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
                                     </svg>
@@ -76,13 +77,12 @@
     </div>
 </div>
 
-<!-- Create/Edit User Modal -->
 <div id="userModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
     <div class="bg-tungsten rounded-lg p-6 max-w-md w-full mx-4">
         <h2 id="modalTitle" class="text-xl font-bold text-white mb-4">Yeni Kullanıcı</h2>
         <form id="userForm" class="space-y-4">
             <input type="hidden" id="userId">
-            
+
             <div>
                 <label class="block text-gray-400 text-sm mb-2">Kullanıcı Adı</label>
                 <input type="text" id="kullaniciAdi" class="w-full bg-void border border-white/10 rounded px-4 py-2 text-white" required>
@@ -128,15 +128,22 @@
 @section Scripts {
     <script>
         let usersTable;
-
         $(document).ready(function() {
             usersTable = $('#usersTable').DataTable({
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json'
-                },
+                language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json' },
                 order: [[0, 'desc']]
             });
         });
+
+                // Global Helper: Tarih formatını Input için çevirir
+        function formatDateForInput(dateStr) {
+            if (!dateStr || dateStr === '-' || dateStr.length < 10) return '';
+            // Gelen format: "23.12.2025 14:30" -> Hedef: "2025-12-23T14:30"
+            const [datePart, timePart] = dateStr.split(' ');
+            const [day, month, year] = datePart.split('.');
+            const time = timePart || '00:00';
+            return `${year}-${month}-${day}T${time}`;
+        }
 
         function openCreateUserModal() {
             document.getElementById('modalTitle').textContent = 'Yeni Kullanıcı';
@@ -149,59 +156,110 @@
             document.getElementById('userModal').classList.add('hidden');
         }
 
-        async function editUser(id) {
-            // TODO: Fetch user details and populate form
-            Swal.fire('Bilgi', 'Kullanıcı düzenleme özelliği yakında eklenecek', 'info');
+        // DÜZENLEME FONKSİYONU
+        function editUser(id, kAdi, email, rol, bakiye) {
+            document.getElementById('modalTitle').textContent = 'Kullanıcı Düzenle';
+            document.getElementById('userId').value = id;
+            document.getElementById('kullaniciAdi').value = kAdi;
+            document.getElementById('email').value = email;
+            document.getElementById('rol').value = rol;
+
+            // Bakiye formatını düzelt
+            let bakiyeStr = bakiye.toString();
+            if (bakiyeStr.includes(',')) {
+                bakiyeStr = bakiyeStr.replace(/\./g, '').replace(',', '.');
+            }
+
+            document.getElementById('bakiye').value = parseFloat(bakiyeStr) || 0;
+            document.getElementById('userModal').classList.remove('hidden');
         }
 
-        async function toggleUserStatus(id, isActive) {
-            const action = isActive ? 'pasife almak' : 'aktif etmek';
-            const confirmed = await confirmAction(`Bu kullanıcıyı ${action} istediğinizden emin misiniz?`);
-            
-            if (confirmed) {
-                // TODO: Toggle user status API call
-                showSuccess(`Kullanıcı başarıyla ${isActive ? 'pasife alındı' : 'aktif edildi'}`);
-                setTimeout(() => location.reload(), 1500);
+        // DURUM DEĞİŞTİRME (PASİF/AKTİF)
+        async function toggleUserStatus(id, currentStatus) {
+            const action = currentStatus ? 'pasife almak' : 'aktif etmek';
+            const newStatus = !currentStatus;
+
+            const confirmed = await Swal.fire({
+                title: 'Emin misiniz?',
+                text: `Bu kullanıcıyı ${action} istiyor musunuz?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Evet',
+                cancelButtonText: 'İptal'
+            });
+
+            if (confirmed.isConfirmed) {
+                try {
+                    const response = await fetch('/Admin/UpdateEntity', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            entityType: 'users',
+                            id: id,
+                            data: {
+                                user_id: id,
+                                aktif_mi: newStatus
+                            }
+                        })
+                    });
+
+                    const result = await response.json();
+                    if (result.success) {
+                        Swal.fire('Başarılı', 'Durum güncellendi', 'success');
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        Swal.fire('Hata', result.message || 'Bir hata oluştu', 'error');
+                    }
+                } catch (error) {
+                    Swal.fire('Hata', 'Bağlantı hatası: ' + error.message, 'error');
+                }
             }
         }
 
+        // FORM GÖNDERME (KAYDET/GÜNCELLE)
         document.getElementById('userForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const userId = document.getElementById('userId').value;
+            const isUpdate = userId ? true : false;
+
             const data = {
-                kullaniciAdi: document.getElementById('kullaniciAdi').value,
+                user_id: isUpdate ? parseInt(userId) : null,
+                kullanici_adi: document.getElementById('kullaniciAdi').value,
                 email: document.getElementById('email').value,
                 sifre: document.getElementById('sifre').value,
                 rol: document.getElementById('rol').value,
-                cuzdanBakiyesi: parseFloat(document.getElementById('bakiye').value)
+                bakiye: parseFloat(document.getElementById('bakiye').value),
+                uyelik_tipi: 'standart'
             };
 
             try {
-                const url = userId ? '/Admin/UpdateEntity' : '/Admin/CreateEntity';
-                const method = userId ? 'PUT' : 'POST';
-                
+                const url = isUpdate ? '/Admin/UpdateEntity' : '/Admin/CreateEntity';
+                const method = isUpdate ? 'PUT' : 'POST';
+
+                const payload = {
+                    entityType: 'users',
+                    id: isUpdate ? parseInt(userId) : undefined,
+                    data: data
+                };
+
                 const response = await fetch(url, {
                     method: method,
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        entityType: 'users',
-                        id: userId ? parseInt(userId) : undefined,
-                        data: data
-                    })
+                    body: JSON.stringify(payload)
                 });
 
                 const result = await response.json();
-                
+
                 if (result.success) {
-                    showSuccess(userId ? 'Kullanıcı güncellendi!' : 'Kullanıcı oluşturuldu!');
+                    Swal.fire('Başarılı', isUpdate ? 'Kullanıcı güncellendi!' : 'Kullanıcı oluşturuldu!', 'success');
                     closeUserModal();
                     setTimeout(() => location.reload(), 1500);
                 } else {
-                    showError(result.message || 'Bir hata oluştu');
+                    Swal.fire('Hata', result.message || 'Bir hata oluştu', 'error');
                 }
             } catch (error) {
-                showError('Bağlantı hatası: ' + error.message);
+                Swal.fire('Hata', 'Bağlantı hatası: ' + error.message, 'error');
             }
         });
     </script>

@@ -42,7 +42,7 @@ def login():
 
         # --- JWT TOKEN OLUŞTURMA ---
         token_payload = {
-            'sub': user['user_id'],              # Subject (Kullanıcı ID)
+            'sub': str(user['user_id']),              # Subject (Kullanıcı ID)
             'name': user['kullanici_adi'],       # Kullanıcı Adı
             'role': user['rol'],                 # Rol (admin, user vs.)
             'iat': datetime.datetime.utcnow(),   # Oluşturulma zamanı

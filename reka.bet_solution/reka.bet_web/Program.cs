@@ -2,32 +2,33 @@ using reka.bet_web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// 1. MVC Servislerini Ekle
 builder.Services.AddControllersWithViews();
 
-// Register HttpClient for API communication
-builder.Services.AddHttpClient<RekaBetApiService>();
-builder.Services.AddHttpClient<AdminApiService>();
+// 2. HttpContextAccessor Ekle (Session'a servislerden erişmek için ŞART)
+// Bunu en başlara eklemek en güvenlisidir.
+builder.Services.AddHttpContextAccessor();
 
-// Add session support
+// 3. Session Servisini Ekle
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromHours(2);
+    options.IdleTimeout = TimeSpan.FromMinutes(60); // 1 saat oturum süresi
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
 
-// Add HttpContextAccessor for session access in services
-builder.Services.AddHttpContextAccessor();
+// 4. API Servislerini HttpClient ile Kaydet (Dependency Injection)
+builder.Services.AddHttpClient<RekaBetApiService>();
+builder.Services.AddHttpClient<AdminApiService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// --- MIDDLEWARE SIRALAMASI (Çok Önemli) ---
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -36,9 +37,11 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Enable session
+// 5. Session Middleware (Auth'dan ÖNCE gelmeli)
 app.UseSession();
 
+// 6. Authentication ve Authorization
+app.UseAuthentication(); // Identity kullanmasak bile dursun
 app.UseAuthorization();
 
 app.MapControllerRoute(

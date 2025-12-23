@@ -1,5 +1,7 @@
-using System.Text.Json;
+using Microsoft.AspNetCore.Http;
 using reka.bet_web.ViewModels;
+using System.Net.Http.Headers;
+using System.Text.Json;
 
 namespace reka.bet_web.Services
 {
@@ -11,18 +13,36 @@ namespace reka.bet_web.Services
     {
         private readonly HttpClient _httpClient;
         private readonly ILogger<RekaBetApiService> _logger;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly string _apiBaseUrl;
 
-        public RekaBetApiService(HttpClient httpClient, IConfiguration configuration, ILogger<RekaBetApiService> logger)
+        public RekaBetApiService(
+    HttpClient httpClient,
+    IConfiguration configuration,
+    ILogger<RekaBetApiService> logger,
+    IHttpContextAccessor httpContextAccessor) // <--- BU PARAMETREYİ EKLEMELİSİN
         {
             _httpClient = httpClient;
             _logger = logger;
             _apiBaseUrl = configuration["ApiSettings:BaseUrl"] ?? "http://localhost:5000/api";
-            
-            // Configure JSON options for case-insensitive deserialization
+
+            // JSON ayarları
             _httpClient.DefaultRequestHeaders.Accept.Add(
                 new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json")
             );
+
+            // HATANIN ÇIKTIĞI SATIR ARTIK ÇALIŞACAK:
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        private void AddAuthorizationHeader()
+        {
+            var token = _httpContextAccessor.HttpContext?.Session.GetString("Token");
+            if (!string.IsNullOrEmpty(token))
+            {
+                _httpClient.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+            }
         }
 
         #region Match Operations
@@ -405,6 +425,7 @@ namespace reka.bet_web.Services
         /// </summary>
         public async Task<ApiResponse<int>> PlaceBetAsync(BetRequest request)
         {
+            AddAuthorizationHeader();
             try
             {
                 var json = JsonSerializer.Serialize(request);

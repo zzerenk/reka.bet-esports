@@ -294,15 +294,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- UPDATE
-CREATE OR REPLACE FUNCTION sp_update_tournament(p_role VARCHAR, p_id INT, p_isim VARCHAR) RETURNS BOOLEAN AS $$
-DECLARE v_status onay_durumu_enum;
-BEGIN
-    IF p_role = 'admin' THEN v_status := 'Onaylandi'; ELSE v_status := 'Beklemede'; END IF;
-    UPDATE turnuvalar SET isim = p_isim, onay_durumu = v_status WHERE turnuva_id = p_id;
-    RETURN FOUND;
-END;
-$$ LANGUAGE plpgsql;
+
 
 -- DELETE
 CREATE OR REPLACE FUNCTION sp_delete_tournament(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
@@ -332,15 +324,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- UPDATE
-CREATE OR REPLACE FUNCTION sp_update_team(p_role VARCHAR, p_id INT, p_isim VARCHAR, p_logo TEXT) RETURNS BOOLEAN AS $$
-DECLARE v_status onay_durumu_enum;
-BEGIN
-    IF p_role = 'admin' THEN v_status := 'Onaylandi'; ELSE v_status := 'Beklemede'; END IF;
-    UPDATE takimlar SET isim = COALESCE(p_isim, isim), logo_url = COALESCE(p_logo, logo_url), onay_durumu = v_status WHERE takim_id = p_id;
-    RETURN FOUND;
-END;
-$$ LANGUAGE plpgsql;
+
 
 -- DELETE
 CREATE OR REPLACE FUNCTION sp_delete_team(p_role VARCHAR, p_id INT) RETURNS BOOLEAN AS $$
@@ -491,25 +475,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- 3. GÜNCELLEME
-CREATE OR REPLACE FUNCTION sp_admin_update_user(
-    p_user_id INT, 
-    p_email VARCHAR, 
-    p_rol rol_enum, 
-    p_uyelik_tipi VARCHAR, 
-    p_aktif_mi BOOLEAN
-) RETURNS BOOLEAN AS $$
-BEGIN
-    UPDATE users 
-    SET 
-        email = COALESCE(p_email, email),
-        rol = COALESCE(p_rol, rol),
-        uyelik_tipi = COALESCE(p_uyelik_tipi, uyelik_tipi),
-        aktif_mi = COALESCE(p_aktif_mi, aktif_mi)
-    WHERE user_id = p_user_id;
-    RETURN FOUND;
-END;
-$$ LANGUAGE plpgsql;
+
 
 -- 4. BAKİYE GÜNCELLEME
 CREATE OR REPLACE FUNCTION sp_admin_update_balance(p_user_id INT, p_miktar DECIMAL) RETURNS DECIMAL AS $$
@@ -529,6 +495,104 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION sp_admin_delete_user(p_user_id INT) RETURNS BOOLEAN AS $$
 BEGIN
     UPDATE users SET aktif_mi = FALSE WHERE user_id = p_user_id;
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 1. KULLANICI GÜNCELLEME (Kullanıcı Adı ve Bakiye eklendi)
+CREATE OR REPLACE FUNCTION sp_admin_update_user(
+    p_user_id INT, 
+    p_email VARCHAR, 
+    p_rol rol_enum, 
+    p_uyelik_tipi VARCHAR, 
+    p_aktif_mi BOOLEAN,
+    p_kullanici_adi VARCHAR, -- Yeni
+    p_bakiye DECIMAL -- Yeni
+) RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE users 
+    SET 
+        email = COALESCE(p_email, email),
+        rol = COALESCE(p_rol, rol),
+        uyelik_tipi = COALESCE(p_uyelik_tipi, uyelik_tipi),
+        aktif_mi = COALESCE(p_aktif_mi, aktif_mi),
+        kullanici_adi = COALESCE(p_kullanici_adi, kullanici_adi), -- Değişen kısım
+        cuzdan_bakiyesi = COALESCE(p_bakiye, cuzdan_bakiyesi)     -- Değişen kısım
+    WHERE user_id = p_user_id;
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 2. TURNUVA GÜNCELLEME (Oyun/Seri, Başlangıç ve Bitiş Tarihleri eklendi)
+CREATE OR REPLACE FUNCTION sp_update_tournament(
+    p_role VARCHAR, 
+    p_id INT, 
+    p_isim VARCHAR,
+    p_seri_id INT, -- Yeni (Oyun değiştirmek için)
+    p_baslangic TIMESTAMP, -- Yeni
+    p_bitis TIMESTAMP -- Yeni
+) RETURNS BOOLEAN AS $$
+DECLARE v_status onay_durumu_enum;
+BEGIN
+    IF p_role = 'admin' THEN v_status := 'Onaylandi'; ELSE v_status := 'Beklemede'; END IF;
+    
+    UPDATE turnuvalar 
+    SET 
+        isim = COALESCE(p_isim, isim),
+        seri_id = COALESCE(p_seri_id, seri_id),
+        baslangic_tarihi = COALESCE(p_baslangic, baslangic_tarihi),
+        bitis_tarihi = COALESCE(p_bitis, bitis_tarihi),
+        onay_durumu = v_status 
+    WHERE turnuva_id = p_id;
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 3. TAKIM GÜNCELLEME (Kısaltma eklendi)
+CREATE OR REPLACE FUNCTION sp_update_team(
+    p_role VARCHAR, 
+    p_id INT, 
+    p_isim VARCHAR, 
+    p_logo TEXT,
+    p_kisaltma VARCHAR -- Yeni
+) RETURNS BOOLEAN AS $$
+DECLARE v_status onay_durumu_enum;
+BEGIN
+    IF p_role = 'admin' THEN v_status := 'Onaylandi'; ELSE v_status := 'Beklemede'; END IF;
+    
+    UPDATE takimlar 
+    SET 
+        isim = COALESCE(p_isim, isim),
+        logo_url = COALESCE(p_logo, logo_url),
+        kisaltma = COALESCE(p_kisaltma, kisaltma),
+        slug = LOWER(COALESCE(p_kisaltma, kisaltma)), -- Slug'ı da güncelleyelim
+        onay_durumu = v_status 
+    WHERE takim_id = p_id;
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 4. MAÇ GÜNCELLEME (Bu yeni bir fonksiyon olabilir veya eskisini güncelle)
+CREATE OR REPLACE FUNCTION sp_update_match(
+    p_role VARCHAR,
+    p_mac_id INT,
+    p_turnuva_id INT,
+    p_takim1_id INT,
+    p_takim2_id INT,
+    p_tarih TIMESTAMP,
+    p_format VARCHAR,
+    p_url VARCHAR
+) RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE maclar 
+    SET 
+        turnuva_id = COALESCE(p_turnuva_id, turnuva_id),
+        takim1_id = COALESCE(p_takim1_id, takim1_id),
+        takim2_id = COALESCE(p_takim2_id, takim2_id),
+        planlanan_tarih = COALESCE(p_tarih, planlanan_tarih),
+        format = COALESCE(p_format, format),
+        canli_yayin_url = COALESCE(p_url, canli_yayin_url)
+    WHERE mac_id = p_mac_id;
     RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql;

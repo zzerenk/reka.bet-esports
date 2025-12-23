@@ -162,6 +162,45 @@ namespace reka.bet_web.Controllers
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GetSeries()
+        {
+            if (!CheckAdminAuth()) return Json(new List<object>()); // Yetkisizse boş dön
+
+            try
+            {
+                // AdminApiService içinde 'GetSeriesAsync' olmadığı için generic GetListAsync kullanıyoruz.
+                // "series" endpoint'i admin.py'de tanımlı olmalı (önceki adımlarda ekledik).
+                var data = await _adminService.GetListAsync<object>("series");
+                return Json(data);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching series");
+                return Json(new List<object>());
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetTournamentsList()
+        {
+            if (!CheckAdminAuth()) return Json(new List<object>());
+
+            // Servisten turnuvaları çekip JSON olarak döndürür
+            var data = await _adminService.GetTournamentsAsync();
+            return Json(data);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetTeamsList()
+        {
+            if (!CheckAdminAuth()) return Json(new List<object>());
+
+            // Servisten takımları çekip JSON olarak döndürür
+            var data = await _adminService.GetTeamsAsync();
+            return Json(data);
+        }
+
         #endregion
     }
 
