@@ -35,7 +35,9 @@ CREATE TABLE oyunlar (
     oyun_id INT PRIMARY KEY,
     isim VARCHAR(100) NOT NULL,
     slug VARCHAR(100) NOT NULL,
-    guncel_versiyon VARCHAR(50)
+    guncel_versiyon VARCHAR(50),
+    peak_izleyici INT DEFAULT 0,
+    logo_url TEXT
 );
 
 -- [3] LİGLER (Statik ID kalabilir)
@@ -59,14 +61,26 @@ CREATE TABLE seriler (
     guncellenme_tarihi TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- [4.5] ORGANİZATÖRLER (YENİ TABLO)
+CREATE TABLE organizatorler (
+    organizator_id SERIAL PRIMARY KEY,
+    isim VARCHAR(100) NOT NULL,
+    logo_url TEXT,
+    website VARCHAR(255),
+    aktif_mi BOOLEAN DEFAULT TRUE,
+    guncellenme_tarihi TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- [5] TURNUVALAR (SERIAL YAPILDI)
 CREATE TABLE turnuvalar (
     turnuva_id SERIAL PRIMARY KEY, -- Değişti: INT -> SERIAL
     seri_id INT REFERENCES seriler(seri_id),
+    organizator_id INT REFERENCES organizatorler(organizator_id),
     isim VARCHAR(100),
     baslangic_tarihi TIMESTAMP NOT NULL,
     bitis_tarihi TIMESTAMP NOT NULL,
     canli_mi BOOLEAN DEFAULT FALSE,
+    peak_izleyici INT DEFAULT 0,
     onay_durumu onay_durumu_enum DEFAULT 'Onaylandi',
     aktif_mi BOOLEAN DEFAULT TRUE,
     guncellenme_tarihi TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -412,6 +426,61 @@ BEGIN
     RETURN TRUE;
 END;
 $$ LANGUAGE plpgsql;
+
+-- =========================================================
+-- 6. TRİGGER'LAR (Otomatik Güncelleme Tarihleri)
+-- =========================================================
+
+-- Trigger fonksiyonu: guncellenme_tarihi'ni otomatik günceller
+CREATE OR REPLACE FUNCTION update_guncellenme_tarihi()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.guncellenme_tarihi = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger'ları ilgili tablolara uygula
+CREATE TRIGGER trigger_update_users_timestamp
+    BEFORE UPDATE ON users
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_ligler_timestamp
+    BEFORE UPDATE ON ligler
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_seriler_timestamp
+    BEFORE UPDATE ON seriler
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_organizatorler_timestamp
+    BEFORE UPDATE ON organizatorler
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_turnuvalar_timestamp
+    BEFORE UPDATE ON turnuvalar
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_takimlar_timestamp
+    BEFORE UPDATE ON takimlar
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_oyuncular_timestamp
+    BEFORE UPDATE ON oyuncular
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
+CREATE TRIGGER trigger_update_maclar_timestamp
+    BEFORE UPDATE ON maclar
+    FOR EACH ROW
+    EXECUTE FUNCTION update_guncellenme_tarihi();
+
 
 -- ---------------------------------------------------------
 -- F. KULLANICI (AUTH & YÖNETİM)

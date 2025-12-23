@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "jludLSIJkpjoiavnZrMHwU1QXpMu5147TpZAkhimQ5U=",
+  "Hash": "qdDrifWDd1Yeqw1xH72rOdOdYx8Lbnno/JEhkT3QZbs=",
   "Source": "reka.bet_web",
   "BasePath": "_content/reka.bet_web",
   "Mode": "Default",
@@ -99,6 +99,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\img\\ui\\logo.png",
+      "SourceId": "reka.bet_web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\",
+      "BasePath": "_content/reka.bet_web",
+      "RelativePath": "img/ui/logo#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "azvbx7u1n9",
+      "Integrity": "ptNtPe3T0oVh/IusHGORYy/pPHNJ1e6vm0Mw0rIdFIs=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\ui\\logo.png"
     },
     {
       "Identity": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\js\\site.js",
@@ -1317,27 +1338,6 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\LICENSE.txt"
-    },
-    {
-      "Identity": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\svg\\ui\\siyah renkli.svg",
-      "SourceId": "reka.bet_web",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\",
-      "BasePath": "_content/reka.bet_web",
-      "RelativePath": "svg/ui/siyah renkli#[.{fingerprint}]?.svg",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "Fingerprint": "9u4541l5v1",
-      "Integrity": "wV9LS3UOElsVFOIdr48jPhygaxHSvMmADShmZml1jH0=",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\svg\\ui\\siyah renkli.svg"
     }
   ],
   "Endpoints": [
@@ -1502,6 +1502,88 @@
         {
           "Name": "integrity",
           "Value": "sha256-Jtxf9L+5ITKRc1gIRl4VbUpGkRNfOBXjYTdhJD4facM="
+        }
+      ]
+    },
+    {
+      "Route": "img/ui/logo.azvbx7u1n9.png",
+      "AssetFile": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\img\\ui\\logo.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "176004"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ptNtPe3T0oVh/IusHGORYy/pPHNJ1e6vm0Mw0rIdFIs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 23 Dec 2025 05:32:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "azvbx7u1n9"
+        },
+        {
+          "Name": "label",
+          "Value": "img/ui/logo.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ptNtPe3T0oVh/IusHGORYy/pPHNJ1e6vm0Mw0rIdFIs="
+        }
+      ]
+    },
+    {
+      "Route": "img/ui/logo.png",
+      "AssetFile": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\img\\ui\\logo.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "176004"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ptNtPe3T0oVh/IusHGORYy/pPHNJ1e6vm0Mw0rIdFIs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 23 Dec 2025 05:32:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ptNtPe3T0oVh/IusHGORYy/pPHNJ1e6vm0Mw0rIdFIs="
         }
       ]
     },
@@ -6284,7 +6366,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 22 Dec 2025 22:36:21 GMT"
+          "Value": "Tue, 23 Dec 2025 06:31:53 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6321,7 +6403,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 22 Dec 2025 22:36:21 GMT"
+          "Value": "Tue, 23 Dec 2025 06:31:53 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6358,7 +6440,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 22 Dec 2025 22:36:21 GMT"
+          "Value": "Tue, 23 Dec 2025 06:31:53 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6403,7 +6485,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 22 Dec 2025 22:36:21 GMT"
+          "Value": "Tue, 23 Dec 2025 06:31:53 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6422,88 +6504,6 @@
         {
           "Name": "integrity",
           "Value": "sha256-rVu5h4MG7idPcvfGgjMvKon8PdrPpPsDbr5KT7CCHQM="
-        }
-      ]
-    },
-    {
-      "Route": "svg/ui/siyah renkli.9u4541l5v1.svg",
-      "AssetFile": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\svg\\ui\\siyah renkli.svg",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "371330"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "image/svg+xml"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"wV9LS3UOElsVFOIdr48jPhygaxHSvMmADShmZml1jH0=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sun, 21 Dec 2025 15:58:52 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "9u4541l5v1"
-        },
-        {
-          "Name": "label",
-          "Value": "svg/ui/siyah renkli.svg"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-wV9LS3UOElsVFOIdr48jPhygaxHSvMmADShmZml1jH0="
-        }
-      ]
-    },
-    {
-      "Route": "svg/ui/siyah renkli.svg",
-      "AssetFile": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\svg\\ui\\siyah renkli.svg",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "371330"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "image/svg+xml"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"wV9LS3UOElsVFOIdr48jPhygaxHSvMmADShmZml1jH0=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sun, 21 Dec 2025 15:58:52 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=3600, must-revalidate"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-wV9LS3UOElsVFOIdr48jPhygaxHSvMmADShmZml1jH0="
         }
       ]
     }

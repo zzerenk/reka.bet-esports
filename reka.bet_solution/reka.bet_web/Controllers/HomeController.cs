@@ -27,7 +27,12 @@ namespace reka.bet_web.Controllers
                     UpcomingTournaments = await _apiService.GetUpcomingTournamentsAsync(),
                     RecentTournaments = await _apiService.GetRecentTournamentsAsync(),
                     TopTeams = await _apiService.GetTopTeamsAsync(10),
-                    RecentMatches = await _apiService.GetRecentMatchesAsync() // ⭐ NEW
+                    RecentMatches = await _apiService.GetRecentMatchesAsync(),
+                    
+                    // ⭐ NEW: Ana sayfa için yeni veriler
+                    TopOrganizations = await _apiService.GetTopOrganizationsAsync(5),
+                    TopGames = await _apiService.GetTopGamesAsync(5),
+                    UpcomingMatches = await _apiService.GetUpcomingMatchesAsync(10)
                 };
 
                 return View(model);
@@ -44,7 +49,10 @@ namespace reka.bet_web.Controllers
                     UpcomingTournaments = new List<TournamentViewModel>(),
                     RecentTournaments = new List<TournamentViewModel>(),
                     TopTeams = new List<TeamStatsViewModel>(),
-                    RecentMatches = new List<MatchViewModel>() // ⭐ NEW
+                    RecentMatches = new List<MatchViewModel>(),
+                    TopOrganizations = new List<OrganizationViewModel>(),
+                    TopGames = new List<GameViewModel>(),
+                    UpcomingMatches = new List<UpcomingMatchViewModel>()
                 };
                 
                 return View(emptyModel);

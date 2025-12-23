@@ -6,322 +6,643 @@
 <div class="space-y-6">
     <!-- Hero Section -->
     <div class="bg-gradient-to-r from-magma/20 to-transparent border border-magma/30 rounded-xl p-6">
-        <h1 class="text-3xl font-bold text-white font-mono mb-2">E-SPOR BAHİS MERKEZİ</h1>
-        <p class="text-gray-400">En yüksek oranlar, anlık maçlar, güvenli ödeme sistemi</p>
+        <h1 class="text-3xl font-bold text-white font-mono mb-2">E-SPOR VERİ MERKEZİ</h1>
+        <p class="text-gray-400">Anlık maç bilgileri, istatistikler ve güncel veriler</p>
     </div>
 
-    <!-- LIVE MATCHES Section -->
-    <section>
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-2xl font-bold text-white flex items-center">
-                <span class="w-3 h-3 bg-magma rounded-full mr-3 animate-pulse-magma"></span>
-                CANLI MAÇLAR
-            </h2>
-            <a href="/matches/live" class="text-magma hover:text-magma/80 text-sm font-semibold">Tümünü Gör →</a>
-        </div>
-
-        @if (Model.LiveMatches != null && Model.LiveMatches.Any())
-        {
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                @foreach (var match in Model.LiveMatches.Take(6))
-                {
-                    <div class="bg-tungsten border border-white/5 rounded-lg p-4 hover:border-magma/30 transition-all">
-                        <!-- Tournament Header -->
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs text-gray-400 uppercase tracking-wider">@match.TurnuvaAdi</span>
-                            @if (match.MacDurumu == "Canli")
-                            {
-                                <span class="bg-magma text-white text-xs px-2 py-1 rounded font-bold animate-pulse-magma">CANLI</span>
-                            }
-                        </div>
-
-                        <!-- Teams -->
-                        <div class="flex items-center justify-between mb-4">
-                            <!-- Team 1 -->
-                            <div class="flex-1 flex flex-col items-center">
-                                <div class="w-16 h-16 bg-void rounded-lg flex items-center justify-center mb-2 border border-white/10">
-                                    @if (!string.IsNullOrEmpty(match.Takim1Logo))
-                                    {
-                                        <img src="@match.Takim1Logo" alt="@match.Takim1Adi" class="w-12 h-12 object-contain" />
-                                    }
-                                    else
-                                    {
-                                        <span class="text-2xl font-bold text-magma">@match.Takim1Adi.Substring(0, 1)</span>
-                                    }
-                                </div>
-                                <span class="text-white font-semibold text-sm text-center">@match.Takim1Adi</span>
-                                @if (match.SkorTakim1.HasValue)
-                                {
-                                    <span class="text-magma font-mono text-2xl font-bold mt-1">@match.SkorTakim1</span>
-                                }
-                            </div>
-
-                            <!-- VS -->
-                            <div class="px-4">
-                                <span class="text-gray-500 font-bold text-xl">VS</span>
-                            </div>
-
-                            <!-- Team 2 -->
-                            <div class="flex-1 flex flex-col items-center">
-                                <div class="w-16 h-16 bg-void rounded-lg flex items-center justify-center mb-2 border border-white/10">
-                                    @if (!string.IsNullOrEmpty(match.Takim2Logo))
-                                    {
-                                        <img src="@match.Takim2Logo" alt="@match.Takim2Adi" class="w-12 h-12 object-contain" />
-                                    }
-                                    else
-                                    {
-                                        <span class="text-2xl font-bold text-magma">@match.Takim2Adi.Substring(0, 1)</span>
-                                    }
-                                </div>
-                                <span class="text-white font-semibold text-sm text-center">@match.Takim2Adi</span>
-                                @if (match.SkorTakim2.HasValue)
-                                {
-                                    <span class="text-magma font-mono text-2xl font-bold mt-1">@match.SkorTakim2</span>
-                                }
-                            </div>
-                        </div>
-
-                        <!-- Betting Options (Only 2 options - NO DRAW) -->
-                        <div class="grid grid-cols-2 gap-2">
-                            <button 
-                                onclick="addToSlip(@match.MacId, '1', @match.Oran1, '@match.Takim1Adi vs @match.Takim2Adi')"
-                                class="bg-black hover:bg-magma transition-all py-3 rounded border border-white/10 hover:border-magma group">
-                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">@match.Takim1Adi Kazanır</div>
-                                <div class="font-mono font-bold text-white">@match.Oran1.ToString("F2")</div>
-                            </button>
-                            <button 
-                                onclick="addToSlip(@match.MacId, '2', @match.Oran2, '@match.Takim1Adi vs @match.Takim2Adi')"
-                                class="bg-black hover:bg-magma transition-all py-3 rounded border border-white/10 hover:border-magma group">
-                                <div class="text-xs text-gray-400 group-hover:text-white mb-1">@match.Takim2Adi Kazanır</div>
-                                <div class="font-mono font-bold text-white">@match.Oran2.ToString("F2")</div>
-                            </button>
-                        </div>
+    <!-- 70/30 Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
+        
+        <!-- Ana Kısım (70%) -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- İlk Satır: Yan Yana Turnuvalar -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Yakın Zamandaki Turnuvalar -->
+                <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-white">Yakın Zamandaki Turnuvalar</h2>
+                        <a href="/tournaments?filter=recent" class="text-magma hover:text-magma/80 text-xs font-semibold">Tümünü Gör →</a>
                     </div>
-                }
-            </div>
-        }
-        else
-        {
-            <div class="bg-tungsten border border-white/5 rounded-lg p-12 text-center">
-                <p class="text-gray-400">Şu anda canlı maç bulunmamaktadır.</p>
-            </div>
-        }
-    </section>
-
-    <!-- ONGOING TOURNAMENTS Section -->
-    <section>
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-2xl font-bold text-white">DEVAM EDEN TURNUVALAR</h2>
-            <a href="/tournaments" class="text-magma hover:text-magma/80 text-sm font-semibold">Tümünü Gör →</a>
-        </div>
-
-        @if (Model.OngoingTournaments != null && Model.OngoingTournaments.Any())
-        {
-            <div class="flex overflow-x-auto space-x-4 pb-4 scrollbar-thin">
-                @foreach (var tournament in Model.OngoingTournaments)
-                {
-                    <a href="/tournaments/@tournament.TurnuvaId" class="flex-none w-64 bg-tungsten border border-white/5 rounded-lg p-4 hover:border-magma/30 transition-all">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-12 h-12 bg-void rounded-lg flex items-center justify-center border border-white/10">
-                                @if (!string.IsNullOrEmpty(tournament.Logo))
-                                {
-                                    <img src="@tournament.Logo" alt="@tournament.TurnuvaAdi" class="w-10 h-10 object-contain" />
-                                }
-                                else
-                                {
-                                    <span class="text-lg font-bold text-magma">@tournament.TurnuvaAdi.Substring(0, 1)</span>
-                                }
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-white font-semibold text-sm">@tournament.TurnuvaAdi</h3>
-                                <p class="text-gray-400 text-xs">@tournament.OyunAdi</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            @if (tournament.CanliMi)
+                    
+                    @if (Model.RecentTournaments != null && Model.RecentTournaments.Any())
+                    {
+                        <div class="space-y-3">
+                            @foreach (var tournament in Model.RecentTournaments.Take(3))
                             {
-                                <span class="text-xs px-2 py-1 rounded bg-magma text-white font-bold animate-pulse-magma">CANLI</span>
-                            }
-                            else
-                            {
-                                <span class="text-xs text-gray-500">Turnuva</span>
-                            }
-                            <span class="text-xs text-gray-400">@tournament.ToplamMacSayisi Maç</span>
-                        </div>
-                    </a>
-                }
-            </div>
-        }
-        else
-        {
-            <div class="bg-tungsten border border-white/5 rounded-lg p-8 text-center">
-                <p class="text-gray-400">Devam eden turnuva bulunmamaktadır.</p>
-            </div>
-        }
-    </section>
-
-    <!-- SCHEDULE Section (Two Columns) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- UPCOMING MATCHES -->
-        <section>
-            <h2 class="text-xl font-bold text-white mb-4 flex items-center">
-                <svg class="w-5 h-5 mr-2 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                YAKLAŞAN MAÇLAR
-            </h2>
-            <div class="bg-tungsten border border-white/5 rounded-lg p-4 space-y-3">
-                @if (Model.UpcomingTournaments != null && Model.UpcomingTournaments.Any())
-                {
-                    @foreach (var tournament in Model.UpcomingTournaments.Take(5))
-                    {
-                        <div class="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-                            <div class="flex items-center space-x-3">
-                                <span class="text-magma font-mono text-sm font-semibold">@tournament.BaslangicTarihi.ToString("HH:mm")</span>
-                                <span class="text-white text-sm">@tournament.TurnuvaAdi</span>
-                            </div>
-                            <span class="text-xs text-gray-400">@tournament.OyunAdi</span>
-                        </div>
-                    }
-                }
-                else
-                {
-                    <p class="text-gray-400 text-center py-4">Yaklaşan maç bulunmamaktadır.</p>
-                }
-            </div>
-        </section>
-
-        <!-- RECENT MATCHES -->
-        <section>
-            <h2 class="text-xl font-bold text-white mb-4 flex items-center">
-                <svg class="w-5 h-5 mr-2 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                SON SONUÇLAR
-            </h2>
-            <div class="bg-tungsten border border-white/5 rounded-lg p-4 space-y-3">
-                @if (Model.RecentMatches != null && Model.RecentMatches.Any())
-                {
-                    @foreach (var match in Model.RecentMatches)
-                    {
-                        <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
-                            <div class="flex-1">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs text-gray-400">@match.TurnuvaAdi</span>
-                                    <span class="text-xs text-gray-500">@match.MacTarihi.ToString("dd MMM")</span>
+                                <div class="flex items-center gap-3 p-3 bg-void/50 rounded hover:bg-void transition-colors">
+                                    <!-- Oyun Logosu -->
+                                    <div class="w-12 h-12 bg-tungsten rounded flex items-center justify-center flex-shrink-0">
+                                        @if (!string.IsNullOrEmpty(tournament.Logo))
+                                        {
+                                            <img src="@tournament.Logo" alt="@tournament.OyunAdi" class="w-10 h-10 object-contain" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-magma font-bold">@tournament.OyunAdi.Substring(0, 1)</span>
+                                        }
+                                    </div>
+                                    
+                                    <!-- Turnuva Bilgisi -->
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="font-bold text-white text-sm truncate">@tournament.TurnuvaAdi</h3>
+                                        <p class="text-xs text-gray-400 truncate">@tournament.OyunAdi</p>
+                                    </div>
+                                    
+                                    <!-- Tarih Aralığı -->
+                                    <div class="text-right text-xs text-gray-500">
+                                        <div>@tournament.BaslangicTarihi.ToString("dd.MM")</div>
+                                        <div>@tournament.BitisTarihi?.ToString("dd.MM")</div>
+                                    </div>
                                 </div>
-                                <div class="flex items-center space-x-2">
-                                    <!-- Team 1 -->
-                                    <div class="flex items-center space-x-2 flex-1">
-                                        <span class="text-white text-sm @(match.SkorTakim1 > match.SkorTakim2 ? "font-bold" : "")">
-                                            @match.Takim1Adi
-                                        </span>
-                                    </div>
-                                    
-                                    <!-- Score -->
-                                    <div class="flex items-center space-x-2 px-3">
-                                        <span class="font-mono font-bold @(match.SkorTakim1 > match.SkorTakim2 ? "text-green-400" : "text-gray-400")">
-                                            @match.SkorTakim1
-                                        </span>
-                                        <span class="text-gray-500">-</span>
-                                        <span class="font-mono font-bold @(match.SkorTakim2 > match.SkorTakim1 ? "text-green-400" : "text-gray-400")">
-                                            @match.SkorTakim2
-                                        </span>
-                                    </div>
-                                    
-                                    <!-- Team 2 -->
-                                    <div class="flex items-center space-x-2 flex-1 justify-end">
-                                        <span class="text-white text-sm @(match.SkorTakim2 > match.SkorTakim1 ? "font-bold" : "")">
-                                            @match.Takim2Adi
-                                        </span>
-                                    </div>
-                                    
-                                    <!-- Winner Icon -->
-                                    @if (match.SkorTakim1 != match.SkorTakim2)
-                                    {
-                                        <svg class="w-4 h-4 text-green-500 ml-2" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                        </svg>
-                                    }
-                                </div>
-                            </div>
+                            }
                         </div>
-                    }
-                }
-                else
-                {
-                    <p class="text-gray-400 text-center py-4">Son sonuç bulunmamaktadır.</p>
-                }
-            </div>
-        </section>
-    </div>
-
-    <!-- TOP TEAMS LEADERBOARD -->
-    <section>
-        <h2 class="text-xl font-bold text-white mb-4 flex items-center">
-            <svg class="w-5 h-5 mr-2 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
-            </svg>
-            PUAN DURUMU
-        </h2>
-        <div class="bg-tungsten border border-white/5 rounded-lg overflow-hidden">
-            <table class="w-full">
-                <thead class="bg-black/50 border-b border-white/10">
-                    <tr>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-400 uppercase">#</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-400 uppercase">Takım</th>
-                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">O</th>
-                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">G</th>
-                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">M</th>
-                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase">Averaj</th>
-                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-400 uppercase">Puan</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.TopTeams != null && Model.TopTeams.Any())
-                    {
-                        @for (int i = 0; i < Model.TopTeams.Count; i++)
-                        {
-                            var team = Model.TopTeams[i];
-                            <tr class="border-b border-white/5 hover:bg-magma/5 transition-colors">
-                                <td class="px-4 py-3">
-                                    <span class="font-mono font-bold text-magma">@(i + 1)</span>
-                                </td>
-                                <td class="px-4 py-3">
-                                    <div class="flex items-center space-x-3">
-                                        <div class="w-8 h-8 bg-void rounded flex items-center justify-center border border-white/10">
-                                            @if (!string.IsNullOrEmpty(team.Logo))
-                                            {
-                                                <img src="@team.Logo" alt="@team.TakimAdi" class="w-6 h-6 object-contain" />
-                                            }
-                                            else
-                                            {
-                                                <span class="text-xs font-bold text-magma">@team.TakimAdi.Substring(0, 1)</span>
-                                            }
-                                        </div>
-                                        <span class="text-white font-semibold">@team.TakimAdi</span>
-                                    </div>
-                                </td>
-                                <td class="px-4 py-3 text-center text-gray-300">@team.OynananMac</td>
-                                <td class="px-4 py-3 text-center text-green-400">@team.Galibiyet</td>
-                                <td class="px-4 py-3 text-center text-red-400">@team.Maglubiyet</td>
-                                <td class="px-4 py-3 text-center text-gray-300">@team.Averaj</td>
-                                <td class="px-4 py-3 text-right">
-                                    <span class="font-mono font-bold text-white bg-magma/20 px-3 py-1 rounded">@team.Puan</span>
-                                </td>
-                            </tr>
-                        }
                     }
                     else
                     {
-                        <tr>
-                            <td colspan="7" class="px-4 py-8 text-center text-gray-400">
-                                Puan durumu verisi bulunmamaktadır.
-                            </td>
-                        </tr>
+                        <p class="text-gray-500 text-sm text-center py-8">Yakın zamanda turnuva bulunmamaktadır.</p>
                     }
-                </tbody>
-            </table>
+                </div>
+                
+                <!-- Yaklaşan Turnuvalar -->
+                <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-white">Yaklaşan Turnuvalar</h2>
+                        <a href="/tournaments?filter=upcoming" class="text-magma hover:text-magma/80 text-xs font-semibold">Tümünü Gör →</a>
+                    </div>
+                    
+                    @if (Model.UpcomingTournaments != null && Model.UpcomingTournaments.Any())
+                    {
+                        <div class="space-y-3">
+                            @foreach (var tournament in Model.UpcomingTournaments.Take(3))
+                            {
+                                <div class="flex items-center gap-3 p-3 bg-void/50 rounded hover:bg-void transition-colors">
+                                    <!-- Oyun Logosu -->
+                                    <div class="w-12 h-12 bg-tungsten rounded flex items-center justify-center flex-shrink-0">
+                                        @if (!string.IsNullOrEmpty(tournament.Logo))
+                                        {
+                                            <img src="@tournament.Logo" alt="@tournament.OyunAdi" class="w-10 h-10 object-contain" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-magma font-bold">@tournament.OyunAdi.Substring(0, 1)</span>
+                                        }
+                                    </div>
+                                    
+                                    <!-- Turnuva Bilgisi -->
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="font-bold text-white text-sm truncate">@tournament.TurnuvaAdi</h3>
+                                        <p class="text-xs text-gray-400 truncate">@tournament.OyunAdi</p>
+                                    </div>
+                                    
+                                    <!-- Tarih Aralığı -->
+                                    <div class="text-right text-xs text-gray-500">
+                                        <div>@tournament.BaslangicTarihi.ToString("dd.MM")</div>
+                                        <div>@tournament.BitisTarihi?.ToString("dd.MM")</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-gray-500 text-sm text-center py-8">Yaklaşan turnuva bulunmamaktadır.</p>
+                    }
+                </div>
+                
+            </div>
+            
+            <!-- İkinci Satır: Bar Chart'lar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- En İyi Organizatörler -->
+                <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-lg font-bold text-white">En İyi Organizasyonlar</h2>
+                                <p class="text-xs text-gray-500">Turnuva Sayısı</p>
+                            </div>
+                            <span class="text-xs text-gray-500">@DateTime.Now.Year</span>
+                        </div>
+                    </div>
+                    
+                    @if (Model.TopOrganizations != null && Model.TopOrganizations.Any())
+                    {
+                        var maxOrgCount = Model.TopOrganizations.Max(o => o.TournamentCount);
+                        
+                        <!-- Bar Chart -->
+                        <div class="flex items-end justify-between h-32 mb-4 gap-1">
+                            @foreach (var org in Model.TopOrganizations.Take(5))
+                            {
+                                var heightPercent = maxOrgCount > 0 ? (org.TournamentCount * 100.0 / maxOrgCount) : 0;
+                                <div class="flex-1 flex flex-col items-center group">
+                                    <div class="w-full bg-magma/20 hover:bg-magma/40 rounded-t transition-colors cursor-pointer relative"
+                                         style="height: @(heightPercent)%" title="@org.OrganizatorName">
+                                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                            @org.TournamentCount
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 mt-2 truncate w-full text-center" title="@org.OrganizatorName">
+                                        @(org.OrganizatorName.Length > 8 ? org.OrganizatorName.Substring(0, 8) + "..." : org.OrganizatorName)
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                        
+                        <!-- Liste -->
+                        <div class="space-y-2 text-xs">
+                            @for (int i = 0; i < Math.Min(5, Model.TopOrganizations.Count); i++)
+                            {
+                                var org = Model.TopOrganizations[i];
+                                <div class="flex items-center justify-between p-2 bg-void/30 rounded">
+                                    <span class="text-gray-300">#@(i + 1) @org.OrganizatorName</span>
+                                    <span class="text-magma font-bold">@org.TournamentCount</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-gray-500 text-xs text-center py-8">Veri bulunamadı</p>
+                    }
+                </div>
+                
+                <!-- En İyi Takımlar -->
+                <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-lg font-bold text-white">En İyi Takımlar</h2>
+                                <p class="text-xs text-gray-500">Oynanan Maç</p>
+                            </div>
+                            <span class="text-xs text-gray-500">@DateTime.Now.Year</span>
+                        </div>
+                    </div>
+                    
+                    @if (Model.TopTeams != null && Model.TopTeams.Any())
+                    {
+                        var maxTeamMatches = Model.TopTeams.Max(t => t.OynananMac);
+                        
+                        <!-- Bar Chart -->
+                        <div class="flex items-end justify-between h-32 mb-4 gap-1">
+                            @foreach (var team in Model.TopTeams.Take(5))
+                            {
+                                var heightPercent = maxTeamMatches > 0 ? (team.OynananMac * 100.0 / maxTeamMatches) : 0;
+                                <div class="flex-1 flex flex-col items-center group">
+                                    <div class="w-full bg-magma/20 hover:bg-magma/40 rounded-t transition-colors cursor-pointer relative"
+                                         style="height: @(heightPercent)%" title="@team.TakimAdi">
+                                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                            @team.OynananMac
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 mt-2 truncate w-full text-center" title="@team.TakimAdi">
+                                        @(team.TakimAdi.Length > 8 ? team.TakimAdi.Substring(0, 8) + "..." : team.TakimAdi)
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                        
+                        <!-- Liste -->
+                        <div class="space-y-2 text-xs">
+                            @for (int i = 0; i < Math.Min(5, Model.TopTeams.Count); i++)
+                            {
+                                var team = Model.TopTeams[i];
+                                <div class="flex items-center justify-between p-2 bg-void/30 rounded">
+                                    <span class="text-gray-300">#@(i + 1) @team.TakimAdi</span>
+                                    <span class="text-magma font-bold">@team.OynananMac</span>
+                                </div>
+                            }
+                        </div>
+                        
+                        <!-- Tümünü Gör Butonu -->
+                        <div class="mt-4 pt-3 border-t border-white/5">
+                            <a href="/teams" class="text-magma hover:text-magma/80 text-xs font-semibold flex items-center justify-center">
+                                Tümünü Gör →
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-gray-500 text-xs text-center py-8">Veri bulunamadı</p>
+                    }
+                </div>
+                
+                <!-- En İyi Oyunlar -->
+                <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-lg font-bold text-white">En İyi Oyunlar</h2>
+                                <p class="text-xs text-gray-500">Peak İzleyici</p>
+                            </div>
+                            <span class="text-xs text-gray-500">@DateTime.Now.Year</span>
+                        </div>
+                    </div>
+                    
+                    @if (Model.TopGames != null && Model.TopGames.Any())
+                    {
+                        var maxGameViewers = Model.TopGames.Max(g => g.PeakViewers);
+                        
+                        <!-- Bar Chart -->
+                        <div class="flex items-end justify-between h-32 mb-4 gap-1">
+                            @foreach (var game in Model.TopGames.Take(5))
+                            {
+                                var heightPercent = maxGameViewers > 0 ? (game.PeakViewers * 100.0 / maxGameViewers) : 0;
+                                <div class="flex-1 flex flex-col items-center group">
+                                    <div class="w-full bg-magma/20 hover:bg-magma/40 rounded-t transition-colors cursor-pointer relative"
+                                         style="height: @(heightPercent)%" title="@game.GameName">
+                                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                            @(game.PeakViewers / 1000)K
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 mt-2 truncate w-full text-center" title="@game.GameName">
+                                        @(game.GameName.Length > 8 ? game.GameName.Substring(0, 8) + "..." : game.GameName)
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                        
+                        <!-- Liste -->
+                        <div class="space-y-2 text-xs">
+                            @for (int i = 0; i < Math.Min(5, Model.TopGames.Count); i++)
+                            {
+                                var game = Model.TopGames[i];
+                                <div class="flex items-center justify-between p-2 bg-void/30 rounded">
+                                    <span class="text-gray-300">#@(i + 1) @game.GameName</span>
+                                    <span class="text-magma font-bold">@(game.PeakViewers / 1000)K</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-gray-500 text-xs text-center py-8">Veri bulunamadı</p>
+                    }
+                </div>
+                
+            </div>
+            
         </div>
-    </section>
+        
+        <!-- Sidebar (30%) -->
+        <div class="lg:col-span-3 space-y-6">
+            
+            <!-- Devam Eden Popüler Etkinlikler -->
+            <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-white">Popüler Etkinlikler</h2>
+                    <a href="/tournaments?filter=ongoing" class="text-magma hover:text-magma/80 text-xs font-semibold">Tümünü Gör →</a>
+                </div>
+                
+                @if (Model.OngoingTournaments != null && Model.OngoingTournaments.Any())
+                {
+                    <div class="space-y-3">
+                        @foreach (var tournament in Model.OngoingTournaments.OrderByDescending(t => t.PeakIzleyici).Take(3))
+                        {
+                            <div class="flex items-center gap-3 p-3 bg-void/50 rounded hover:bg-void transition-colors">
+                                <!-- Oyun Logosu -->
+                                <div class="w-12 h-12 bg-tungsten rounded flex items-center justify-center flex-shrink-0">
+                                    @if (!string.IsNullOrEmpty(tournament.Logo))
+                                    {
+                                        <img src="@tournament.Logo" alt="@tournament.OyunAdi" class="w-10 h-10 object-contain" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-magma font-bold">@tournament.OyunAdi.Substring(0, 1)</span>
+                                    }
+                                </div>
+                                
+                                <!-- Turnuva Bilgisi -->
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-white text-sm truncate">@tournament.TurnuvaAdi</h3>
+                                    <p class="text-xs text-gray-400">
+                                        @tournament.BaslangicTarihi.ToString("dd.MM") - @tournament.BitisTarihi?.ToString("dd.MM")
+                                    </p>
+                                </div>
+                                
+                                <!-- İzleyici Sayısı -->
+                                <div class="text-right">
+                                    <div class="text-xs text-magma font-bold">@(tournament.PeakIzleyici / 1000)K</div>
+                                    <div class="text-[10px] text-gray-500">izleyici</div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-gray-500 text-sm text-center py-8">Devam eden etkinlik bulunmamaktadır.</p>
+                }
+            </div>
+            
+            <!-- Yaklaşan Maçlar -->
+            <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-white">Yaklaşan Maçlar</h2>
+                    <p class="text-xs text-gray-500 mt-1">UTC+0</p>
+                </div>
+                
+                @if (Model.UpcomingMatches != null && Model.UpcomingMatches.Any())
+                {
+                    <div class="space-y-4">
+                        @foreach (var match in Model.UpcomingMatches.Take(5))
+                        {
+                            <div class="p-3 bg-void/50 rounded hover:bg-void transition-colors">
+                                <!-- Takımlar -->
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2 flex-1 min-w-0">
+                                        <div class="w-8 h-8 bg-tungsten rounded flex items-center justify-center flex-shrink-0">
+                                            @if (!string.IsNullOrEmpty(match.Takim1Logo))
+                                            {
+                                                <img src="@match.Takim1Logo" alt="@match.Takim1Adi" class="w-6 h-6 object-contain" />
+                                            }
+                                            else
+                                            {
+                                                <span class="text-xs text-magma font-bold">@match.Takim1Adi.Substring(0, 1)</span>
+                                            }
+                                        </div>
+                                        <span class="font-bold text-white text-sm truncate">@match.Takim1Adi</span>
+                                    </div>
+                                    
+                                    <span class="text-gray-500 text-xs mx-2">VS</span>
+                                    
+                                    <div class="flex items-center gap-2 flex-1 min-w-0 justify-end">
+                                        <span class="font-bold text-white text-sm truncate">@match.Takim2Adi</span>
+                                        <div class="w-8 h-8 bg-tungsten rounded flex items-center justify-center flex-shrink-0">
+                                            @if (!string.IsNullOrEmpty(match.Takim2Logo))
+                                            {
+                                                <img src="@match.Takim2Logo" alt="@match.Takim2Adi" class="w-6 h-6 object-contain" />
+                                            }
+                                            else
+                                            {
+                                                <span class="text-xs text-magma font-bold">@match.Takim2Adi.Substring(0, 1)</span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Lig & Tarih -->
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <div class="flex-1 overflow-hidden">
+                                        <div class="marquee-container">
+                                            <span class="text-gray-400 inline-block whitespace-nowrap">@match.LigAdi</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-gray-500 ml-2 flex-shrink-0">
+                                        @match.PlanlananTarih.ToString("dd.MM HH:mm")
+                                    </span>
+                                </div>
+                                
+                                <!-- Bahis Oranları -->
+                                <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/5">
+                                    <button 
+                                        onclick="addToCoupon(@match.MacId, 'MS 1', 1.65, '@match.Takim1Adi vs @match.Takim2Adi')"
+                                        class="bg-black hover:bg-magma/20 border border-white/10 hover:border-magma rounded py-2 px-3 transition-all group">
+                                        <div class="text-[10px] text-gray-400 group-hover:text-white mb-1">MS 1</div>
+                                        <div class="font-mono font-bold text-white text-sm">1.65</div>
+                                    </button>
+                                    <button 
+                                        onclick="addToCoupon(@match.MacId, 'MS 2', 2.20, '@match.Takim1Adi vs @match.Takim2Adi')"
+                                        class="bg-black hover:bg-magma/20 border border-white/10 hover:border-magma rounded py-2 px-3 transition-all group">
+                                        <div class="text-[10px] text-gray-400 group-hover:text-white mb-1">MS 2</div>
+                                        <div class="font-mono font-bold text-white text-sm">2.20</div>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-gray-500 text-sm text-center py-8">Yaklaşan maç bulunmamaktadır.</p>
+                }
+            </div>
+            
+        </div>
+        
+    </div>
 </div>
+
+<!-- Marquee CSS for scrolling text -->
+<style>
+    .marquee-container {
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .marquee-container span {
+        animation: marquee 10s linear infinite;
+    }
+    
+    @@keyframes marquee {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-100%); }
+    }
+    
+    .marquee-container:hover span {
+        animation-play-state: paused;
+    }
+</style>
+
+<!-- Betting Slip JavaScript -->
+<script>
+    // Kupon Array'i - Global olarak saklanır
+    let currentCoupon = [];
+
+    // Kupona Bahis Ekle
+    function addToCoupon(macId, secenek, oran, macAdi) {
+        // Aynı maçtan zaten bahis var mı kontrol et
+        const existing = currentCoupon.find(bet => bet.macId === macId);
+        
+        if (existing) {
+            // Eğer aynı seçenek ise, çıkar (toggle)
+            if (existing.secenek === secenek) {
+                removeFromCoupon(macId);
+                showNotification('Bahis kupondan çıkarıldı', 'info');
+                return;
+            }
+            // Farklı seçenek ise, güncelle
+            existing.secenek = secenek;
+            existing.oran = oran;
+            showNotification('Bahis güncellendi', 'info');
+        } else {
+            // Yeni bahis ekle
+            currentCoupon.push({
+                macId: macId,
+                secenek: secenek,
+                oran: oran,
+                macAdi: macAdi
+            });
+            showNotification('Bahis kupona eklendi', 'success');
+        }
+        
+        updateCouponUI();
+    }
+
+    // Kupondan Bahis Çıkar
+    function removeFromCoupon(macId) {
+        currentCoupon = currentCoupon.filter(bet => bet.macId !== macId);
+        updateCouponUI();
+    }
+
+    // Kuponu Temizle
+    function clearCoupon() {
+        if (currentCoupon.length === 0) return;
+        
+        if (confirm('Kuponu temizlemek istediğinize emin misiniz?')) {
+            currentCoupon = [];
+            updateCouponUI();
+            showNotification('Kupon temizlendi', 'info');
+        }
+    }
+
+    // Kupon UI'ını Güncelle
+    function updateCouponUI() {
+        const betList = document.getElementById('bet-list');
+        const emptyCoupon = document.getElementById('empty-coupon');
+        const couponSummary = document.getElementById('coupon-summary');
+        const betCountBadge = document.getElementById('bet-count-badge');
+        
+        // Badge güncelle
+        if (currentCoupon.length > 0) {
+            betCountBadge.textContent = currentCoupon.length;
+            betCountBadge.classList.remove('hidden');
+        } else {
+            betCountBadge.classList.add('hidden');
+        }
+        
+        // Kupon boş ise
+        if (currentCoupon.length === 0) {
+            betList.innerHTML = '';
+            emptyCoupon.classList.remove('hidden');
+            couponSummary.classList.add('hidden');
+            return;
+        }
+        
+        // Kupon dolu
+        emptyCoupon.classList.add('hidden');
+        couponSummary.classList.remove('hidden');
+        
+        // Bahis listesini oluştur
+        betList.innerHTML = currentCoupon.map(bet => `
+            <div class="bg-void/50 border border-white/5 rounded-lg p-3">
+                <div class="flex items-start justify-between mb-2">
+                    <div class="flex-1">
+                        <p class="text-white text-sm font-semibold">${bet.macAdi}</p>
+                        <p class="text-gray-400 text-xs mt-1">${bet.secenek}</p>
+                    </div>
+                    <button 
+                        onclick="removeFromCoupon(${bet.macId})"
+                        class="text-gray-500 hover:text-magma transition-colors ml-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-500 text-xs">Oran:</span>
+                    <span class="text-magma font-mono font-bold">${bet.oran.toFixed(2)}</span>
+                </div>
+            </div>
+        `).join('');
+        
+        // Toplam oran hesapla
+        calculateTotalOdds();
+    }
+
+    // Toplam Oranı Hesapla
+    function calculateTotalOdds() {
+        const totalOdds = currentCoupon.reduce((acc, bet) => acc * bet.oran, 1);
+        document.getElementById('total-odds').textContent = totalOdds.toFixed(2);
+        calculatePotentialWin();
+    }
+
+    // Olası Kazancı Hesapla
+    function calculatePotentialWin() {
+        const amount = parseFloat(document.getElementById('bet-amount').value) || 0;
+        const totalOddsText = document.getElementById('total-odds').textContent;
+        const totalOdds = parseFloat(totalOddsText) || 0;
+        const potentialWin = amount * totalOdds;
+        
+        document.getElementById('potential-win').textContent = potentialWin.toFixed(2) + ' TL';
+    }
+
+    // Kuponu Oyna (POST Request)
+    async function placeBet() {
+        const amount = parseFloat(document.getElementById('bet-amount').value);
+        
+        // Validasyonlar
+        if (!amount || amount <= 0) {
+            showNotification('Lütfen geçerli bir tutar girin', 'error');
+            return;
+        }
+        
+        if (currentCoupon.length === 0) {
+            showNotification('Kuponunuzda bahis bulunmuyor', 'error');
+            return;
+        }
+        
+        // API isteği için formatla
+        const betData = {
+            tutar: amount,
+            kupon: currentCoupon.map(bet => ({
+                macId: bet.macId,
+                secenek: bet.secenek,
+                oran: bet.oran
+            }))
+        };
+        
+        try {
+            // Session'dan JWT token al
+            const token = '@(Context.Session.GetString("JwtToken"))';
+            
+            const response = await fetch('/api/bets/place', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(betData)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                showNotification('Kupon başarıyla oynandı! 🎉', 'success');
+                clearCoupon();
+                toggleBetSlip(); // Drawer'ı kapat
+                
+                // Opsiyonel: Bakiye güncellemesi için sayfayı yenile
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } else {
+                showNotification(result.message || 'Kupon oynanırken bir hata oluştu', 'error');
+            }
+        } catch (error) {
+            console.error('Bet placement error:', error);
+            showNotification('Bir hata oluştu. Lütfen tekrar deneyin.', 'error');
+        }
+    }
+
+    // Bildirim Göster
+    function showNotification(message, type = 'info') {
+        // Toast bildirimi için basit bir implementasyon
+        const toast = document.createElement('div');
+        toast.className = `fixed bottom-24 right-6 z-[100] px-6 py-3 rounded-lg shadow-lg text-white font-semibold animate-fade-in ${
+            type === 'success' ? 'bg-green-600' : 
+            type === 'error' ? 'bg-red-600' : 
+            'bg-magma'
+        }`;
+        toast.textContent = message;
+        
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'transition-opacity');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+</script>

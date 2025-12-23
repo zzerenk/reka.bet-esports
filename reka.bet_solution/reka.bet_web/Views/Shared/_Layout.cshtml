@@ -107,28 +107,115 @@
         <!-- Main Content Area -->
         <main class="flex-1 ml-16 mt-16">
             <div class="flex">
-                <!-- Center Content -->
-                <div class="@(ViewBag.HideBetSlip == true ? "flex-1" : "flex-1 lg:mr-80")">
+                <!-- Center Content (Full Width since drawer is floating) -->
+                <div class="flex-1">
                     <div class="container mx-auto px-4 py-6">
                         @RenderBody()
                     </div>
                 </div>
                 
-                <!-- Right Sidebar (Bet Slip) - Hidden on Admin/Profile Pages -->
+                <!-- Floating "Kuponlarım" Badge Button -->
                 @if (ViewBag.HideBetSlip != true)
                 {
-                    <aside class="hidden lg:block fixed right-0 top-16 w-80 h-[calc(100vh-4rem)] bg-tungsten border-l border-white/10 overflow-y-auto">
+                    <button 
+                        id="bet-slip-toggle"
+                        onclick="toggleBetSlip()"
+                        class="fixed right-6 bottom-6 z-50 bg-magma hover:bg-magma/90 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center space-x-3 px-5 py-4 group">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span class="font-bold">Kuponlarım</span>
+                        <span id="bet-count-badge" class="hidden absolute -top-2 -right-2 bg-white text-magma rounded-full w-7 h-7 flex items-center justify-center text-xs font-bold shadow-lg">0</span>
+                    </button>
+                    
+                    <!-- Backdrop Overlay -->
+                    <div 
+                        id="bet-slip-backdrop"
+                        onclick="toggleBetSlip()"
+                        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none">
+                    </div>
+                    
+                    <!-- Bet Slip Drawer (Slide-in from right) -->
+                    <aside 
+                        id="bet-slip-drawer"
+                        class="fixed right-0 top-0 w-96 h-screen bg-tungsten border-l border-white/10 overflow-y-auto z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+                        <!-- Drawer Header -->
+                        <div class="sticky top-0 bg-tungsten border-b border-white/10 p-4 flex items-center justify-between z-10">
+                            <h2 class="text-xl font-bold text-white flex items-center">
+                                <svg class="w-6 h-6 mr-2 text-magma" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Bahis Kuponum
+                            </h2>
+                            <button 
+                                onclick="toggleBetSlip()"
+                                class="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/5 rounded-lg">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Bet Slip Content -->
                         <div class="p-4">
-                            <!-- Bet Slip Container -->
-                            <div id="bet-slip-container">
-                                <!-- Populated by JavaScript -->
-                                <div class="text-center py-12">
-                                    <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                    </svg>
-                                    <p class="text-gray-400 text-sm">Kuponunuz boş</p>
-                                    <p class="text-gray-500 text-xs mt-2">Bahis eklemek için<br/>maçlara oran seçin</p>
+                            <!-- Seçilen Bahisler Listesi -->
+                            <div id="bet-list" class="space-y-3 mb-4">
+                                <!-- JavaScript ile doldurulacak -->
+                            </div>
+                            
+                            <!-- Empty State -->
+                            <div id="empty-coupon" class="text-center py-12">
+                                <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <p class="text-gray-400 text-sm">Kuponunuz boş</p>
+                                <p class="text-gray-500 text-xs mt-2">Bahis eklemek için<br/>maçlara oran seçin</p>
+                            </div>
+                            
+                            <!-- Kupon Özeti (Gizli, bahis eklenince görünür) -->
+                            <div id="coupon-summary" class="hidden">
+                                <!-- Toplam Oran -->
+                                <div class="bg-void/50 rounded-lg p-4 mb-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-gray-400 text-sm">Toplam Oran</span>
+                                        <span id="total-odds" class="text-magma font-mono font-bold text-xl">0.00</span>
+                                    </div>
                                 </div>
+                                
+                                <!-- Yatırılacak Tutar -->
+                                <div class="mb-4">
+                                    <label class="text-gray-400 text-sm mb-2 block">Yatırılacak Tutar (TL)</label>
+                                    <input 
+                                        type="number" 
+                                        id="bet-amount" 
+                                        placeholder="0.00" 
+                                        min="1" 
+                                        step="0.01"
+                                        oninput="calculatePotentialWin()"
+                                        class="w-full bg-void border border-white/10 rounded-lg px-4 py-3 text-white font-mono text-lg focus:outline-none focus:border-magma transition-colors">
+                                </div>
+                                
+                                <!-- Olası Kazanç -->
+                                <div class="bg-magma/10 border border-magma/30 rounded-lg p-4 mb-4">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-300 text-sm">Olası Kazanç</span>
+                                        <span id="potential-win" class="text-magma font-mono font-bold text-2xl">0.00 TL</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Kuponu Oyna Butonu -->
+                                <button 
+                                    onclick="placeBet()"
+                                    class="w-full bg-magma hover:bg-magma/90 text-white font-bold py-4 rounded-lg transition-all hover:scale-105 active:scale-95 shadow-lg">
+                                    KUPONU OYNA
+                                </button>
+                                
+                                <!-- Temizle Butonu -->
+                                <button 
+                                    onclick="clearCoupon()"
+                                    class="w-full mt-2 bg-transparent border border-white/10 hover:border-magma text-gray-400 hover:text-white font-semibold py-2 rounded-lg transition-all text-sm">
+                                    Kuponu Temizle
+                                </button>
                             </div>
                         </div>
                     </aside>
@@ -138,6 +225,50 @@
     </div>
     
     <!-- Scripts -->
+    <script>
+        // Toggle Bet Slip Drawer
+        function toggleBetSlip() {
+            const drawer = document.getElementById('bet-slip-drawer');
+            const backdrop = document.getElementById('bet-slip-backdrop');
+            
+            if (drawer && backdrop) {
+                const isOpen = !drawer.classList.contains('translate-x-full');
+                
+                if (isOpen) {
+                    // Close
+                    drawer.classList.add('translate-x-full');
+                    backdrop.classList.add('opacity-0', 'pointer-events-none');
+                } else {
+                    // Open
+                    drawer.classList.remove('translate-x-full');
+                    backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                }
+            }
+        }
+        
+        // Update bet count badge
+        function updateBetCount(count) {
+            const badge = document.getElementById('bet-count-badge');
+            if (badge) {
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+        
+        // Close drawer on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const drawer = document.getElementById('bet-slip-drawer');
+                if (drawer && !drawer.classList.contains('translate-x-full')) {
+                    toggleBetSlip();
+                }
+            }
+        });
+    </script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

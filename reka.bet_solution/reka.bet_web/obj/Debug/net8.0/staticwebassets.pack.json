@@ -13,6 +13,10 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
+      "Id": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\img\\ui\\logo.png",
+      "PackagePath": "staticwebassets\\img\\ui\\logo.png"
+    },
+    {
       "Id": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },
@@ -243,10 +247,6 @@
     {
       "Id": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
-    },
-    {
-      "Id": "C:\\zerenKavaz_mesudeTürkmen_VTYS_proje\\reka.bet-esports\\reka.bet_solution\\reka.bet_web\\wwwroot\\svg\\ui\\siyah renkli.svg",
-      "PackagePath": "staticwebassets\\svg\\ui\\siyah renkli.svg"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.reka.bet_web.props",
