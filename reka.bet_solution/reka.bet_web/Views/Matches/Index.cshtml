@@ -1,0 +1,369 @@
+@using reka.bet_web.ViewModels
+@model reka.bet_web.ViewModels.MatchesViewModel
+@{
+    ViewData["Title"] = "Maçlar";
+}
+
+<!-- Page Header -->
+<div class="mb-6">
+    <h1 class="text-3xl font-bold text-white font-mono">E-SPOR MAÇLARI</h1>
+    <p class="text-gray-400 mt-2">Tüm e-spor maçlarını keşfedin, canlı skorları takip edin ve bahis oranlarını görüntüleyin</p>
+</div>
+
+<!-- Main Grid: 70/30 Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
+    
+    <!-- Ana İçerik (70%) -->
+    <div class="lg:col-span-7">
+        
+        <!-- 5 Filter Dropdowns -->
+        <div class="bg-tungsten border border-white/5 rounded-lg p-6 mb-6">
+            <form method="get" action="/Matches/Index" id="filter-form">
+                
+                <!-- Filter Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    
+                    <!-- Game Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Oyun</label>
+                        <select name="Game" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tüm Oyunlar</option>
+                            @foreach (var game in Model.Games)
+                            {
+                                @if (Model.Filters.Game == game.OyunId)
+                                {
+                                    <option value="@game.OyunId" selected>@game.Isim</option>
+                                }
+                                else
+                                {
+                                    <option value="@game.OyunId">@game.Isim</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <!-- Team Country Filter -->
+                     <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Ülke</label>
+                        <select name="TeamCountry" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tüm Ülkeler</option>
+                            <option value="TR" selected="@(Model.Filters.TeamCountry == "TR")">🇹🇷 Türkiye</option>
+                            <option value="US" selected="@(Model.Filters.TeamCountry == "US")">🇺🇸 ABD</option>
+                            <option value="KR" selected="@(Model.Filters.TeamCountry == "KR")">🇰🇷 Güney Kore</option>
+                            <option value="CN" selected="@(Model.Filters.TeamCountry == "CN")">🇨🇳 Çin</option>
+                            <option value="DE" selected="@(Model.Filters.TeamCountry == "DE")">🇩🇪 Almanya</option>
+                            <option value="BR" selected="@(Model.Filters.TeamCountry == "BR")">🇧🇷 Brezilya</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Team Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Takım</label>
+                        <select name="Team" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tüm Takımlar</option>
+                            @foreach (var team in Model.Teams.Take(20))
+                            {
+                                @if (Model.Filters.Team == team.TakimId)
+                                {
+                                    <option value="@team.TakimId" selected>@team.Isim</option>
+                                }
+                                else
+                                {
+                                    <option value="@team.TakimId">@team.Isim</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <!-- Rival Team Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Rakip</label>
+                        <select name="RivalTeam" onchange="document.getElementById('filter-form').submit()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="">Tüm Takımlar</option>
+                            @foreach (var team in Model.Teams.Take(20))
+                            {
+                                @if (Model.Filters.RivalTeam == team.TakimId)
+                                {
+                                    <option value="@team.TakimId" selected>@team.Isim</option>
+                                }
+                                else
+                                {
+                                    <option value="@team.TakimId">@team.Isim</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <!-- Match Time Filter -->
+                    <div>
+                        <label class="text-gray-400 text-sm mb-2 block">Durum</label>
+                        <select name="Time" onchange="handleTimeChange()" class="w-full bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="past" selected="@(Model.Filters.Time == "past")">Geçmiş Maçlar</option>
+                            <option value="live" selected="@(Model.Filters.Time == "live")">Canlı Maçlar</option>
+                            <option value="upcoming" selected="@(Model.Filters.Time == "upcoming")">Yaklaşan Maçlar</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Time Range (Only for Past Matches) -->
+                @if (Model.Filters.Time == "past")
+                {
+                    <div class="mt-4">
+                        <label class="text-gray-400 text-sm mb-2 block">Zaman Aralığı</label>
+                        <select name="TimeRange" onchange="document.getElementById('filter-form').submit()" class="bg-void border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-magma">
+                            <option value="last_week" selected="@(Model.Filters.TimeRange == "last_week")">Son Hafta</option>
+                            <option value="last_month" selected="@(Model.Filters.TimeRange == "last_month")">Son Ay</option>
+                            <option value="last_year" selected="@(Model.Filters.TimeRange == "last_year")">Son Yıl</option>
+                        </select>
+                        <a href="/Matches/Index" class="ml-4 text-gray-400 hover:text-white text-sm">Filtreleri Temizle</a>
+                    </div>
+                }
+                
+            </form>
+        </div>
+        
+        <!-- Match Cards List -->
+        <div class="space-y-4">
+            @if (Model.Matches != null && Model.Matches.Any())
+            {
+                @foreach (var match in Model.Matches)
+                {
+                    <div class="bg-tungsten border border-white/5 rounded-lg p-4 hover:border-magma/30 transition-all">
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                            
+                            <!-- Left: Time + Status Bar -->
+                            <div class="col-span-2 flex items-center gap-2">
+                                <div class="text-center">
+                                    <div class="text-sm text-gray-400">@match.MacTarihi.ToString("HH:mm")</div>
+                                    <div class="text-xs text-gray-600">@match.MacTarihi.ToString("dd.MM")</div>
+                                </div>
+                                <div class="@(match.Durum == "Canli" ? "bg-magma" : "bg-gray-600") w-1 h-12 rounded-full"></div>
+                            </div>
+                            
+                            <!-- Center: Teams + Score/VS -->
+                            <div class="col-span-7">
+                                <div class="flex items-center justify-between">
+                                    <!-- Team 1 -->
+                                    <div class="flex items-center gap-2 flex-1 justify-end">
+                                        @if (!string.IsNullOrEmpty(match.Takim1.Logo))
+                                        {
+                                            <img src="@match.Takim1.Logo" alt="@match.Takim1.Adi" class="w-8 h-8 object-contain" />
+                                        }
+                                        <span class="font-semibold text-white">@match.Takim1.Adi</span>
+                                    </div>
+                                    
+                                    <!-- Score or VS -->
+                                    <div class="mx-6 text-center min-w-[80px]">
+                                        @if (match.Durum == "Canli" || match.Durum == "Bitti")
+                                        {
+                                            <div class="text-2xl font-mono font-bold text-magma">
+                                                @match.SkorTakim1 - @match.SkorTakim2
+                                            </div>
+                                            @if (match.Durum == "Canli")
+                                            {
+                                                <div class="text-xs text-magma uppercase animate-pulse">LIVE</div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div class="text-xl font-bold text-gray-500">VS</div>
+                                        }
+                                    </div>
+                                    
+                                    <!-- Team 2 -->
+                                    <div class="flex items-center gap-2 flex-1">
+                                        <span class="font-semibold text-white">@match.Takim2.Adi</span>
+                                        @if (!string.IsNullOrEmpty(match.Takim2.Logo))
+                                        {
+                                            <img src="@match.Takim2.Logo" alt="@match.Takim2.Adi" class="w-8 h-8 object-contain" />
+                                        }
+                                    </div>
+                                </div>
+                                
+                                <!-- Tournament + Game Info -->
+                                <div class="text-xs text-gray-400 mt-2 text-center">
+                                    @match.TurnuvaAdi • @match.OyunAdi
+                                    @if (match.AnlikIzleyici > 0)
+                                    {
+                                        <span class="ml-2">👁️ @(match.AnlikIzleyici / 1000)K</span>
+                                    }
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Betting Odds -->
+                            <div class="col-span-3">
+                                <div class="flex gap-2 justify-end">
+                                    <button 
+                                        onclick="addToCoupon(@match.MacId, 'MS 1', @match.Oranlar.Takim1, '@match.Takim1.Adi vs @match.Takim2.Adi')"
+                                        class="bg-void hover:bg-magma/20 border border-white/10 hover:border-magma px-3 py-1 rounded text-sm font-mono font-bold text-white transition-all">
+                                        @match.Oranlar.Takim1.ToString("F2")
+                                    </button>
+                                    <button 
+                                        onclick="addToCoupon(@match.MacId, 'MS 2', @match.Oranlar.Takim2, '@match.Takim1.Adi vs @match.Takim2.Adi')"
+                                        class="bg-void hover:bg-magma/20 border border-white/10 hover:border-magma px-3 py-1 rounded text-sm font-mono font-bold text-white transition-all">
+                                        @match.Oranlar.Takim2.ToString("F2")
+                                    </button>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="bg-tungsten border border-white/5 rounded-lg p-12 text-center">
+                    <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <p class="text-gray-400">Maç bulunamadı</p>
+                </div>
+            }
+        </div>
+        
+        <!-- Pagination -->
+        @if (Model.Pagination != null && Model.Pagination.TotalPages > 1)
+        {
+            <div class="flex items-center justify-between mt-6">
+                <div class="text-sm text-gray-400">
+                    Toplam @Model.Pagination.TotalCount maç (Sayfa @Model.Pagination.Page / @Model.Pagination.TotalPages)
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    @if (Model.Pagination.Page > 1)
+                    {
+                        <a href="?@GetQueryString(Model.Filters, Model.Pagination.Page - 1)" 
+                           class="bg-void hover:bg-void/70 border border-white/10 text-white px-4 py-2 rounded-lg transition-colors">
+                            ← Önceki
+                        </a>
+                    }
+                    
+                    <span class="text-gray-400 px-4">@Model.Pagination.Page</span>
+                    
+                    @if (Model.Pagination.Page < Model.Pagination.TotalPages)
+                    {
+                        <a href="?@GetQueryString(Model.Filters, Model.Pagination.Page + 1)" 
+                           class="bg-magma hover:bg-magma/90 text-white px-4 py-2 rounded-lg transition-colors">
+                            Sonraki →
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+        
+    </div>
+    
+    <!-- Sidebar (30%) -->
+    <div class="lg:col-span-3 space-y-6">
+        
+        <!-- Live Now Widget (Featured) -->
+        @if (Model.LiveMatches != null && Model.LiveMatches.Any())
+        {
+            var liveMatch = Model.LiveMatches.First();
+            <div class="bg-gradient-to-br from-magma/20 to-transparent border border-magma/50 rounded-lg p-6 relative overflow-hidden">
+                <div class="absolute top-4 right-4 bg-magma text-white text-xs px-3 py-1 rounded-full font-bold animate-pulse">
+                    🔴 LIVE
+                </div>
+                
+                <h3 class="text-lg font-bold text-white mb-4">Canlı Maç</h3>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            @if (!string.IsNullOrEmpty(liveMatch.Takim1Logo))
+                            {
+                                <img src="@liveMatch.Takim1Logo" alt="@liveMatch.Takim1Adi" class="w-10 h-10 object-contain" />
+                            }
+                            <span class="text-white font-semibold">@liveMatch.Takim1Adi</span>
+                        </div>
+                        <span class="text-2xl font-mono font-bold text-magma">@liveMatch.SkorTakim1</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            @if (!string.IsNullOrEmpty(liveMatch.Takim2Logo))
+                            {
+                                <img src="@liveMatch.Takim2Logo" alt="@liveMatch.Takim2Adi" class="w-10 h-10 object-contain" />
+                            }
+                            <span class="text-white font-semibold">@liveMatch.Takim2Adi</span>
+                        </div>
+                        <span class="text-2xl font-mono font-bold text-magma">@liveMatch.SkorTakim2</span>
+                    </div>
+                    
+                    <div class="text-xs text-gray-400 pt-2 border-t border-white/10">
+                        @liveMatch.TurnuvaAdi
+                    </div>
+                </div>
+            </div>
+        }
+        
+        <!-- Top Matches Widget -->
+        @if (Model.TopMatches != null && Model.TopMatches.Any())
+        {
+            <div class="bg-tungsten border border-white/5 rounded-lg p-4">
+                <h3 class="text-lg font-bold text-white mb-4">En Çok İzlenen</h3>
+                
+                <div class="space-y-3">
+                    @foreach (var topMatch in Model.TopMatches)
+                    {
+                        <div class="p-3 bg-void/50 rounded hover:bg-void transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2 flex-1">
+                                    <span class="text-sm text-white">@topMatch.Takim1Adi</span>
+                                </div>
+                                @if (topMatch.Durum == "Canli" || topMatch.Durum == "Bitti")
+                                {
+                                    <span class="text-sm font-mono font-bold text-magma mx-2">@topMatch.SkorTakim1 - @topMatch.SkorTakim2</span>
+                                }
+                                else
+                                {
+                                    <span class="text-sm text-gray-500 mx-2">vs</span>
+                                }
+                                <div class="flex items-center gap-2 flex-1 justify-end">
+                                    <span class="text-sm text-white">@topMatch.Takim2Adi</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-gray-400">
+                                <span>@topMatch.TurnuvaAdi</span>
+                                <span>👁️ @(topMatch.IzleyiciSayisi / 1000)K</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        
+    </div>
+    
+</div>
+
+@functions {
+    string GetQueryString(MatchFilterModel filters, int page)
+    {
+        var queryParams = new List<string>();
+        
+        if (filters.Game.HasValue)
+            queryParams.Add($"Game={filters.Game}");
+        if (!string.IsNullOrEmpty(filters.TeamCountry))
+            queryParams.Add($"TeamCountry={Uri.EscapeDataString(filters.TeamCountry)}");
+        if (filters.Team.HasValue)
+            queryParams.Add($"Team={filters.Team}");
+        if (filters.RivalTeam.HasValue)
+            queryParams.Add($"RivalTeam={filters.RivalTeam}");
+        
+        queryParams.Add($"Time={filters.Time}");
+        if (!string.IsNullOrEmpty(filters.TimeRange))
+            queryParams.Add($"TimeRange={filters.TimeRange}");
+        
+        queryParams.Add($"Page={page}");
+        
+        return string.Join("&", queryParams);
+    }
+}
+
+<script>
+function handleTimeChange() {
+    // When time filter changes, submit the form
+    document.getElementById('filter-form').submit();
+}
+</script>
