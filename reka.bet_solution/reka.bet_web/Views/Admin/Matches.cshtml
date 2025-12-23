@@ -41,9 +41,16 @@
                             </span>
                         </td>
                         <td>
-                            <button onclick="deleteMatch(@item.MacId)" class="text-red-400 hover:text-red-300" title="Sil">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
+                            <div class="flex space-x-2">
+                                <button onclick="editMatch(@item.MacId, @item.TurnuvaId, @item.Takim1Id, @item.Takim2Id, '@item.PlanlananTarih.ToString("dd.MM.yyyy HH:mm")', '@item.Format', '@(item.CanliYayinUrl ?? "")')" class="text-blue-400 hover:text-blue-300" title="Düzenle">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="deleteMatch(@item.MacId)" class="text-red-400 hover:text-red-300" title="Sil">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 }
@@ -141,6 +148,26 @@
         // 2. MODAL KAPATMA FONKSİYONU
         function closeMatchModal() {
             document.getElementById('matchModal').classList.add('hidden');
+        }
+
+        // 2b. DÜZENLEME İÇİN MODAL AÇMA
+        function editMatch(id, turnuvaId, takim1Id, takim2Id, tarih, format, url) {
+            document.getElementById('modalTitle').textContent = 'Maç Düzenle';
+            document.getElementById('matchId').value = id;
+            
+            // Dropdown'ları seç
+            document.getElementById('turnuvaId').value = turnuvaId;
+            document.getElementById('takim1Id').value = takim1Id;
+            document.getElementById('takim2Id').value = takim2Id;
+            
+            // Tarihi input formatına çevir: "23.12.2025 14:30" -> "2025-12-23T14:30"
+            document.getElementById('planlananTarih').value = formatDateForInput(tarih);
+            
+            // Format ve URL
+            document.getElementById('format').value = format || 'BO3';
+            document.getElementById('canliYayinUrl').value = url || '';
+            
+            document.getElementById('matchModal').classList.remove('hidden');
         }
 
         // 3. DROPDOWN DOLDURMA (AdminController üzerinden)

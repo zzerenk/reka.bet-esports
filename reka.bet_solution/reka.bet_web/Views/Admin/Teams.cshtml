@@ -57,9 +57,16 @@
                             </span>
                         </td>
                         <td>
-                            <button onclick="deleteTeam(@team.TakimId)" class="text-red-400 hover:text-red-300">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
+                            <div class="flex space-x-2">
+                                <button onclick="editTeam(@team.TakimId, '@team.Isim', '@team.Kisaltma', '@team.LogoUrl')" class="text-blue-400 hover:text-blue-300" title="Düzenle">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="deleteTeam(@team.TakimId)" class="text-red-400 hover:text-red-300" title="Sil">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 }
@@ -110,10 +117,21 @@
         }
 
         function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Yeni Takım';
             document.getElementById('teamForm').reset();
             document.getElementById('teamId').value = '';
             document.getElementById('teamModal').classList.remove('hidden');
         }
+        
+        function editTeam(id, isim, kisaltma, logoUrl) {
+            document.getElementById('modalTitle').textContent = 'Takımı Düzenle';
+            document.getElementById('teamId').value = id;
+            document.getElementById('isim').value = isim || '';
+            document.getElementById('kisaltma').value = kisaltma || '';
+            document.getElementById('logoUrl').value = logoUrl || '';
+            document.getElementById('teamModal').classList.remove('hidden');
+        }
+        
         function closeModal() { document.getElementById('teamModal').classList.add('hidden'); }
 
         async function deleteTeam(id) {
@@ -132,21 +150,37 @@
 
         document.getElementById('teamForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            
+            const teamId = document.getElementById('teamId').value;
+            const isUpdate = teamId ? true : false;
+            
             const data = {
                 isim: document.getElementById('isim').value,
-                kisaltma: document.getElementById('kisaltma').value, // DEĞİŞTİ: bolge -> kisaltma
+                kisaltma: document.getElementById('kisaltma').value,
                 logoUrl: document.getElementById('logoUrl').value
             };
+            
             try {
-                const endpoint = isAdmin ? '/Admin/CreateEntity' : '/Moderator/CreateEntity';
+                const endpoint = isUpdate 
+                    ? (isAdmin ? '/Admin/UpdateEntity' : '/Moderator/UpdateEntity')
+                    : (isAdmin ? '/Admin/CreateEntity' : '/Moderator/CreateEntity');
+                const method = isUpdate ? 'PUT' : 'POST';
+                
+                const payload = {
+                    entityType: 'teams',
+                    id: isUpdate ? parseInt(teamId) : undefined,
+                    data: data
+                };
+                
                 const response = await fetch(endpoint, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ entityType: 'teams', data: data })
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
                 });
                 const result = await response.json();
                 if (result.success) {
                     closeModal();
-                    showSuccess('Takım oluşturuldu!');
+                    showSuccess(isUpdate ? 'Takım güncellendi!' : 'Takım oluşturuldu!');
                     setTimeout(() => location.reload(), 1500);
                 } else { showError(result.message); }
             } catch (error) { showError(error.message); }
